@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "fetch-lastfm-rankings": "tsx --env-file=../.env src/jobs/fetch-lastfm-rankings.ts",
+    "fetch-spotify-rankings": "tsx --env-file=../.env src/jobs/fetch-spotify-rankings.ts",
     "fetch-youtube-rankings": "tsx --env-file=../.env src/jobs/fetch-youtube-rankings.ts",
     "resolve-song-clips": "tsx --env-file=../.env src/jobs/resolve-song-clips.ts",
     "download-song-clips": "tsx --env-file=../.env src/jobs/download-song-clips.ts",

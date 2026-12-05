@@ -151,7 +151,7 @@ const MIN_CHANNEL_SUBSCRIBERS = 10_000;
 // handle is the artist's (see matchesArtist) with real subscriber counts,
 // and take the biggest. Returns null when nothing qualifies — common for
 // older or underground artists with no official channel — rather than
-// guessing; the pipeline uses the Last.fm ranking for them instead.
+// guessing; the pipeline uses a Spotify ranking for them instead.
 export async function searchOfficialChannel(artistName: string): Promise<string | null> {
   const url = new URL(`${DATA_API_BASE}/search`);
   url.search = new URLSearchParams({

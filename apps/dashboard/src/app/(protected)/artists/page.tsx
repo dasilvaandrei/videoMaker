@@ -25,7 +25,7 @@ function pct(n: number): string {
   return `${Math.round(n * 100)}%`;
 }
 
-const SOURCES = ["lastfm", "youtube", "personal"] as const;
+const SOURCES = ["spotify", "youtube", "personal"] as const;
 
 export default async function ArtistsPage() {
   const supabase = await createClient();
@@ -104,7 +104,7 @@ export default async function ArtistsPage() {
           <thead className="bg-neutral-900 text-neutral-400">
             <tr>
               <th className="px-4 py-2 font-medium">Artist</th>
-              <th className="px-4 py-2 font-medium">Latest Last.fm ranking</th>
+              <th className="px-4 py-2 font-medium">Latest Spotify ranking</th>
               <th className="px-4 py-2 font-medium">Latest YouTube ranking</th>
               <th className="px-4 py-2 font-medium">Latest personal ranking</th>
             </tr>

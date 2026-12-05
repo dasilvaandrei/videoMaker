@@ -10,31 +10,24 @@ import { activeSponsors, type Sponsor } from "../config/sponsors.js";
 import { generateText } from "../lib/anthropic.js";
 import { supabase } from "../lib/supabase.js";
 
-// Title text stays clean of source jargon ("Last.fm" means nothing to a
-// casual viewer) — the source is named in the caption instead. YouTube's
-// "Views" label is plain-English enough to keep in the title. Title Case
+// The source is named in the title ("YouTube Views", "Spotify Streams"),
+// since both are plain English to a casual viewer. Title Case
 // not all-caps is based on a real data point: pulling a working
 // countdown-ranking channel's upload history via the Data API showed its
 // highest-performing titles consistently follow "Ranking The Best X" in
 // Title Case, never all-caps.
-// "Top 5 Songs" for youtube (its view-count numbers are real, verifiable
-// totals, safe to imply precision) vs. "Top 5 Most Popular Songs" for
-// lastfm — Last.fm's playcount only reflects its own (much smaller)
-// scrobbling user base, not real-world stream totals, so a specific
-// number reads as misleadingly tiny for a genuine hit. "Most popular"
-// makes a qualitative claim instead of an implied precise one.
 const SOURCE_TITLE_WORDING: Record<string, string> = {
-  lastfm: "Top 5 Most Popular Songs",
+  spotify: "Top 5 Songs (Spotify Streams)",
   youtube: "Top 5 Songs (YouTube Views)",
 };
 
 const SOURCE_CAPTION_LINE: Record<string, string> = {
-  lastfm: "Ranked by overall popularity on Last.fm.",
+  spotify: "Ranked by all-time Spotify streams.",
   youtube: "Ranked by official YouTube view counts.",
 };
 
 const SOURCE_HASHTAGS: Record<string, string[]> = {
-  lastfm: ["lastfm", "topsongs", "musicranking"],
+  spotify: ["spotify", "moststreamed", "musicranking"],
   youtube: ["youtube", "mostviewed", "musicranking"],
   personal: ["top5", "musicranking", "debate"],
 };
@@ -46,7 +39,7 @@ const SOURCE_HASHTAGS: Record<string, string[]> = {
 // the channel's monetization.
 const GAMEPLAY_HASHTAGS = ["gta", "gta5"];
 
-// Automated rankings (Last.fm playcount / YouTube view count) only ever
+// Automated rankings (Spotify streams / YouTube view count) only ever
 // see songs primarily credited to the artist — a feature/collab hit like
 // a Bzrp Music Session gets credited to the producer, not the featured
 // vocalist, so it silently never appears here even if it's the artist's

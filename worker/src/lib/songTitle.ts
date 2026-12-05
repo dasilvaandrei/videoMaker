@@ -1,7 +1,7 @@
 // Shared song-title normalization for deduping near-identical entries
 // that are really the same underlying song before they get treated as
 // distinct ranking slots. Discovered from two real cases: Dua Lipa's
-// Last.fm top tracks listed "Levitating" and "Levitating (feat. DaBaby)"
+// Top-track lists can list "Levitating" and "Levitating (feat. DaBaby)"
 // as two separate entries (same song, same official video), and Calvin
 // Harris's YouTube ranking separately listed "Satisfy (Official
 // Visualiser)" and "Satisfy (Official Audio)" — same underlying song,

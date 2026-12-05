@@ -11,13 +11,14 @@ import path from "node:path";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export interface ArtistConfig {
-  // Last.fm's artist.getTopTracks looks artists up by this exact name
-  // string (no separate Last.fm ID needed).
   name: string;
   // Find via the channel's youtube.com/channel/<id> URL (resolve an
   // @handle to a channel id with the Data API's channels.list?forHandle=
   // if needed).
   youtubeChannelId: string | null;
+  // Spotify artist id — fetch-spotify-rankings.ts looks up the artist's
+  // most-streamed songs by it. Set by expand-artist-roster.ts.
+  spotifyId?: string;
   // One original sentence on genre/style — shown at the top of the
   // YouTube caption, "about the artist" style. Hand-written per artist
   // rather than pulled from Spotify/Wikipedia/etc. to avoid reproducing

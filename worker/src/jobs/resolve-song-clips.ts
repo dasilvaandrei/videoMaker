@@ -1,4 +1,4 @@
-// For songs missing a youtube_video_id (Last.fm- or personal-sourced),
+// For songs missing a youtube_video_id (Spotify- or personal-sourced),
 // finds the official video via YouTube search. For any song with a
 // youtube_video_id but no song_clips row yet, computes a start/end
 // window with a percentage-based heuristic (skip the intro and outro,
@@ -14,7 +14,7 @@ import { supabase } from "../lib/supabase.js";
 // display — see render-ranking-videos.ts's STANDARD_DISPLAY_SECONDS) and
 // let the render step decide how much of it to actually show per
 // ranking. A song's rank can differ across rankings it appears in (e.g.
-// #1 on Last.fm but not on YouTube), and song_clips is shared/reused
+// #1 on Spotify but not on YouTube), and song_clips is shared/reused
 // across all of them (one download per song, not per ranking) — so the
 // "how long to display" decision has to live at render time, per
 // ranking_item, not baked into the download itself.

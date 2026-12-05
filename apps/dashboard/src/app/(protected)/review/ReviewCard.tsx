@@ -24,6 +24,7 @@ interface ReviewVideo {
 
 const SOURCE_LABEL: Record<string, string> = {
   lastfm: "Last.fm",
+  spotify: "Spotify",
   youtube: "YouTube",
   personal: "My picks",
 };

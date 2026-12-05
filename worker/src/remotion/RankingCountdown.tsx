@@ -50,7 +50,7 @@ export type RankingCountdownProps = {
   artistName: string;
   sourceBadge: string;
   // Small print shown under the header — the "primary artist credit
-  // only, no features" caveat on automated (Last.fm/YouTube) rankings,
+  // only, no features" caveat on automated (Spotify/YouTube) rankings,
   // since those sources rank by the artist's *own* catalog and silently
   // miss their biggest feature/collab hits (e.g. a Bzrp Music Session
   // credited to the producer, not the featured vocalist). Personal

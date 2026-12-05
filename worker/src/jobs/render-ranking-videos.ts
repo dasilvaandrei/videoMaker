@@ -62,11 +62,8 @@ async function signGameplayLoop(): Promise<string> {
   throw new Error("no GTA gameplay loop available in Storage — run resolve-bg-loops");
 }
 
-// No on-screen badge for Last.fm — "LAST.FM" reads as unfamiliar jargon
-// to a casual viewer (the source is named in the caption instead).
-// "MOST VIEWED" is plain English, so it stays on-screen for YouTube.
 const SOURCE_BADGE: Record<string, string> = {
-  lastfm: "",
+  spotify: "MOST STREAMED",
   youtube: "MOST VIEWED",
   personal: "MY PICKS",
 };
@@ -269,12 +266,10 @@ export async function renderRankingVideos() {
                   : STANDARD_DISPLAY_SECONDS;
           const durationInSeconds = Math.max(0, Math.min(fullClipDuration, targetSeconds));
 
-          // Last.fm's playcount only reflects its own small scrobbling
-          // user base, not real-world stream totals — showing the raw
-          // number on-screen reads as absurdly low for a genuine hit.
-          // YouTube's view count is a real, verifiable total, so it
-          // stays. The number is still recorded in ranking_items for
-          // reference; this only suppresses the on-screen display.
+          // Old Last.fm rankings keep their playcount off-screen: it only
+          // counted Last.fm's own small user base, so it read as absurdly
+          // low for a genuine hit. Spotify streams and YouTube views are
+          // real totals and are shown.
           const metricLabel = ranking.source === "lastfm" ? null : item.metric_label ?? item.note ?? null;
 
           return {

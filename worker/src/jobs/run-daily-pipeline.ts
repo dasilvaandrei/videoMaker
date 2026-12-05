@@ -30,7 +30,7 @@
 // and let /review gate it like every other pipeline does.
 
 import { loadArtistRoster } from "../config/artists.js";
-import { fetchLastfmRankings } from "./fetch-lastfm-rankings.js";
+import { fetchSpotifyRankings } from "./fetch-spotify-rankings.js";
 import { fetchYoutubeRankings } from "./fetch-youtube-rankings.js";
 import { syncPersonalRankings } from "./sync-personal-rankings.js";
 import { resolveSongClips } from "./resolve-song-clips.js";
@@ -60,6 +60,13 @@ function rotationPeriodsSinceEpoch(): number {
   return Math.floor(Date.now() / ROTATION_PERIOD_MS);
 }
 
+type RotationSource = "spotify" | "youtube";
+
+// How many other artists to try when the pick can't fill a top 5 (no
+// official YouTube channel, or fewer than 5 songs they lead on Spotify)
+// before the run gives up.
+const MAX_FALLBACK_ARTISTS = 5;
+
 async function countYoutubeUploadsLast24h(): Promise<number> {
   const { data: platform, error: platformError } = await supabase
     .from("platforms")
@@ -87,7 +94,7 @@ async function countYoutubeUploadsLast24h(): Promise<number> {
   return count ?? 0;
 }
 
-async function rankingExistsToday(artistName: string, source: "lastfm" | "youtube"): Promise<boolean> {
+async function rankingExistsToday(artistName: string, source: RotationSource): Promise<boolean> {
   const { data: artist, error: artistError } = await supabase
     .from("artists")
     .select("id")
@@ -111,12 +118,12 @@ async function rankingExistsToday(artistName: string, source: "lastfm" | "youtub
 // run today (when a delayed run and an on-time run share a period).
 async function pickRotationPair<T extends { name: string }>(
   roster: T[]
-): Promise<{ artistIndex: number; artist: T; source: "lastfm" | "youtube" }> {
+): Promise<{ artistIndex: number; artist: T; source: RotationSource }> {
   const base = rotationPeriodsSinceEpoch();
   for (let step = 0; ; step++) {
     const pairIndex = (base + step) % (roster.length * 2);
     const artistIndex = Math.floor(pairIndex / 2);
-    const source = pairIndex % 2 === 1 ? "youtube" : "lastfm";
+    const source: RotationSource = pairIndex % 2 === 1 ? "youtube" : "spotify";
     const artist = roster[artistIndex];
     if (step >= 10 || !(await rankingExistsToday(artist.name, source))) {
       return { artistIndex, artist, source };
@@ -281,21 +288,15 @@ export async function runDailyPipeline() {
 
     console.log(`Today's pick: ${artist.name} (${source})`);
 
-    if (source === "youtube") {
-      const queued = await fetchYoutubeRankings([artist.name]);
-      if (queued === 0) {
-        // No official channel (common for older or underground artists) or
-        // too few eligible videos. Falling back to this same artist's
-        // Last.fm ranking would do nothing: its Last.fm turn ran in the
-        // previous slot, almost always the same UTC day, so that ranking (and
-        // its video) already exists. Use an artist half the roster away
-        // instead — their own turns are far off, so no collision.
-        const fallback = roster[(artistIndex + Math.floor(roster.length / 2)) % roster.length];
-        console.log(`${artist.name}: no usable YouTube channel — falling back to ${fallback.name} (lastfm)`);
-        await fetchLastfmRankings([fallback.name]);
-      }
-    } else {
-      await fetchLastfmRankings([artist.name]);
+    let queued = source === "youtube" ? await fetchYoutubeRankings([artist.name]) : await fetchSpotifyRankings([artist.name]);
+    // Fallbacks start half the roster away: their own rotation turns are
+    // far off, so they can't collide with a ranking that already exists.
+    // (Retrying this same artist on the other source wouldn't work — its
+    // other turn is the neighbouring slot, almost always the same UTC day.)
+    for (let k = 0; queued === 0 && k < MAX_FALLBACK_ARTISTS; k++) {
+      const fallback = roster[(artistIndex + Math.floor(roster.length / 2) + k) % roster.length];
+      console.log(`${artist.name}: couldn't build a ${source} top 5 — trying ${fallback.name} (spotify)`);
+      queued = await fetchSpotifyRankings([fallback.name]);
     }
   }
 

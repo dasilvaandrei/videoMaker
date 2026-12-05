@@ -15,10 +15,8 @@
 // ~15,000-artist auto-discovered roster (fine for a handful of
 // mainstream acts, risky for the long tail). Likewise, "Stream Count
 // Flex" (needs a real aggregate stream count) was left out of the
-// automated set for the same reason Last.fm's raw playcount was already
-// hidden on-screen (see generate-ranking-render-metadata.ts) — reading
-// out an unreliable big number in the VO would reintroduce that same
-// problem through audio instead of text.
+// automated set when the second source was Last.fm, whose playcounts were
+// too small to read out. Spotify stream totals would now support it.
 //
 // Every remaining template mentions the artist's name within its first
 // few words, satisfying the "name in the first second" rule the user
@@ -76,11 +74,9 @@ const DATA_TEMPLATES: Template[] = [
 ];
 
 // Same plain-language framing already used in the caption (see
-// generate-ranking-render-metadata.ts's SOURCE_CAPTION_LINE) — Last.fm's
-// playcount only reflects its own small scrobbling base, so the VO
-// claims "popularity", not a precise stream count.
+// generate-ranking-render-metadata.ts's SOURCE_CAPTION_LINE).
 const SOURCE_METRIC: Record<string, string> = {
-  lastfm: "overall popularity",
+  spotify: "all-time Spotify streams",
   youtube: "official YouTube views",
 };
 

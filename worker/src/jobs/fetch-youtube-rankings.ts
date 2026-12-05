@@ -39,10 +39,10 @@ function todayLabel(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-// See fetch-lastfm-rankings.ts's onlyArtistNames for why this exists.
+// `onlyArtistNames` scopes this to the pipeline's one pick for the run;
+// omit it to process the whole roster.
 // Returns how many rankings were queued — 0 when an artist has no official
-// channel or too few eligible videos, so the caller can fall back to
-// Last.fm.
+// channel or too few eligible videos, so the caller can pick someone else.
 export async function fetchYoutubeRankings(onlyArtistNames?: string[]): Promise<number> {
   let queued = 0;
   const roster = loadArtistRoster().filter((a) => !onlyArtistNames || onlyArtistNames.includes(a.name));

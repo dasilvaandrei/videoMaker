@@ -36,8 +36,7 @@ If that's ever unwanted, delete the `autoApproveReadyVideos()` call in
 `run-daily-pipeline.ts` and let the dashboard gate it like the personal-
 picks path still does.
 
-Needs a `LASTFM_API_KEY` repo secret in addition to the existing
-Supabase/YouTube ones. The render step needs Chrome Headless Shell's
+Needs the Supabase/YouTube repo secrets. The render step needs Chrome Headless Shell's
 Linux dependencies on the runner (installed in the workflow per
 [Remotion's docs](https://www.remotion.dev/docs/miscellaneous/linux-dependencies));
 this hasn't been verified against a real GitHub Actions run yet, so
@@ -52,7 +51,7 @@ watch the first scheduled/manual run.
   a `ranking_video` that hasn't been approved/edited by a human).
 - **Worker** (`worker/`): the ranking pipeline, run roughly in this
   order:
-  - `npm run fetch-lastfm-rankings` / `npm run fetch-youtube-rankings` —
+  - `npm run fetch-spotify-rankings` / `npm run fetch-youtube-rankings` —
     pull each roster artist's top 5 songs for that source (roster is
     `worker/src/config/artists.json`) into `rankings`/`ranking_items`.
   - `npm run sync-personal-rankings` — reads the personal-picks Google
@@ -120,7 +119,7 @@ job skips an artist missing `youtubeChannelId`.
 
 ```bash
 cd worker
-npm run fetch-lastfm-rankings
+npm run fetch-spotify-rankings
 npm run fetch-youtube-rankings
 npm run resolve-song-clips
 npm run download-song-clips
