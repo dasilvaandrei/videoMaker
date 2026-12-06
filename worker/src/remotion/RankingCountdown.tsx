@@ -1,8 +1,7 @@
-// The countdown composition every ranking video goes through: a brief
-// spoken-hook intro (see IntroHook — reintroduced specifically to carry
-// the ElevenLabs intro voiceover; the video used to start immediately on
-// song #5 with no intro scene at all, before VO came back), then the
-// persistent, multi-color title header for the rest of the video, with a
+// The countdown composition every ranking video goes through: it opens
+// straight on song #5, with the spoken hook (ElevenLabs intro VO, see
+// IntroHookBanner) played over it rather than as a scene before the
+// music, and a persistent, multi-color title header throughout, with a
 // "scoreboard" sidebar (see ScoreboardSidebar) that fills in with each
 // song's title as it's revealed and keeps every prior one visible — by
 // the final segment the whole board is lit up. Visual language (gradient
@@ -58,15 +57,12 @@ export type RankingCountdownProps = {
   disclaimer?: string | null;
   // Bold hook text shown during the intro (e.g. "THE NUMBERS DON'T LIE"),
   // spoken by introVoSrc — see generate-intro-vo.ts for where both come
-  // from. null/undefined skips the intro scene entirely (e.g. an older
+  // from. null/undefined skips the spoken hook entirely (e.g. an older
   // ranking generated before this feature, or a Studio preview with no
   // VO wired up).
   introText?: string | null;
   introVoSrc?: string | null;
   introDurationInSeconds?: number | null;
-  // Artist photo for the intro's top half; falls back to a plain dark half
-  // if unresolved (see generate-intro-vo.ts).
-  introAvatarUrl?: string | null;
   // GTA gameplay filling the bottom half for the whole video, intro
   // through #1 (see config/gameplayLoops.ts). Muted. Loops every
   // gameplayLoopSeconds in case the video outlasts the clip. Falls back to
@@ -183,20 +179,11 @@ export function sponsorDurationInSeconds(voSeconds: number): number {
   return voSeconds + SPONSOR_BUFFER_SECONDS;
 }
 
-// Spoken-hook intro (see generate-intro-vo.ts): a recognizable artist
-// photo in the top half, with the hook text banner straddling the seam.
-// The bottom half is the GTA gameplay layer that RankingCountdown runs
-// under the whole video. Each half is a plain absolutely-positioned div
-// using exactly two of top/bottom/height, never all three — mixing e.g.
-// `top` with AbsoluteFill's default `height: 100%` once pushed a whole
-// block invisibly off-canvas, so this composition avoids that pattern.
-const IntroHook: React.FC<{
-  artistName: string;
-  sourceBadge: string;
-  introText: string;
-  introVoSrc?: string | null;
-  introAvatarUrl?: string | null;
-}> = ({ artistName, sourceBadge, introText, introVoSrc, introAvatarUrl }) => {
+// The spoken hook's text (see generate-intro-vo.ts), shown over song #5
+// while the intro VO plays, so viewers with sound off still get it. A
+// banner straddling the seam between the song (top) and the gameplay
+// (bottom) so it reads over either.
+const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
 
@@ -204,61 +191,40 @@ const IntroHook: React.FC<{
   const opacity = interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill>
-      {introVoSrc && <Audio src={introVoSrc} />}
-
-      {/* Top half — artist photo, or a plain dark gradient if none resolved. */}
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "50%", overflow: "hidden" }}>
-        {introAvatarUrl ? (
-          <Img src={introAvatarUrl} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        ) : (
-          <AbsoluteFill style={{ background: "linear-gradient(160deg, #1a1a1a 0%, #050505 100%)" }} />
-        )}
-        {/* Scrim so the header title stays legible over a bright photo. */}
-        <AbsoluteFill
-          style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 55%, rgba(0,0,0,0.55) 100%)" }}
-        />
-      </div>
-
-      <Header artistName={artistName} sourceBadge={sourceBadge} disclaimer={null} />
-
-      {/* Hook text banner, straddling the seam between the two halves so
-          it reads clearly regardless of what's behind it on either side. */}
+    <div
+      style={{
+        position: "absolute",
+        top: "42%",
+        left: 0,
+        right: 0,
+        height: "16%",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "rgba(0,0,0,0.6)",
+      }}
+    >
       <div
         style={{
-          position: "absolute",
-          top: "42%",
-          left: 0,
-          right: 0,
-          height: "16%",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor: "rgba(0,0,0,0.6)",
+          transform: `scale(${scale})`,
+          opacity,
+          fontFamily: rankFontFamily,
+          fontSize: width * 0.068,
+          color: "white",
+          WebkitTextStroke: "3px black",
+          textAlign: "center",
+          lineHeight: 1.05,
+          padding: `0 ${width * 0.06}px`,
         }}
       >
-        <div
-          style={{
-            transform: `scale(${scale})`,
-            opacity,
-            fontFamily: rankFontFamily,
-            fontSize: width * 0.068,
-            color: "white",
-            WebkitTextStroke: "3px black",
-            textAlign: "center",
-            lineHeight: 1.05,
-            padding: `0 ${width * 0.06}px`,
-          }}
-        >
-          {introText}
-        </div>
+        {introText}
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
 
 // Affiliate sponsor segment (see config/sponsors.ts) — same split-screen
-// language as IntroHook (recognizable content up top, kinetic B-roll
+// language as the ranking scenes (recognizable content up top, kinetic B-roll
 // below) so it reads as a continuation of the video's visual style
 // rather than a jarring ad interruption. "AD" badge is a legal
 // requirement (FTC disclosure for affiliate content), not optional
@@ -357,7 +323,7 @@ const SponsorSegment: React.FC<{
         AD
       </div>
 
-      {/* Sponsor name + CTA banner, straddling the seam like IntroHook's hook text. */}
+      {/* Sponsor name + CTA banner, straddling the seam like IntroHookBanner. */}
       <div
         style={{
           position: "absolute",
@@ -650,7 +616,6 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
   introText,
   introVoSrc,
   introDurationInSeconds: introVoSeconds,
-  introAvatarUrl,
   gameplayLoopSrc,
   gameplayLoopSeconds,
   segments,
@@ -663,11 +628,12 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
 }) => {
   const { fps } = useVideoConfig();
 
-  // Rank 5 (index 0) gets its audio from the continuous cross-fade Audio
-  // element below instead of its own embedded video audio, so the song
-  // doesn't audibly restart from 0:00 the moment the intro ends — only
-  // when there's actually an intro for it to continue from.
-  const firstSongMuted = Boolean(introText);
+  // The video opens straight on song #5 — a spoken intro before any
+  // music lost viewers in the first second. The intro VO plays over #5
+  // instead, so #5's sound comes from the Audio element below, which
+  // dips the music while the voice speaks.
+  const hasIntroVo = Boolean(introText && introVoSrc);
+  const firstSongMuted = hasIntroVo;
 
   const songSequences = segments.map((segment, index) => {
     const isLast = index === segments.length - 1;
@@ -710,12 +676,11 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
     );
   }
 
-  const introFrames = introText ? Math.round(introDurationInSeconds(introVoSeconds) * fps) : 0;
+  const introVoFrames = hasIntroVo ? Math.round(introDurationInSeconds(introVoSeconds) * fps) : 0;
   const firstSongFrames = segments.length > 0 ? Math.round(segmentDurationInSeconds(segments[0]) * fps) : 0;
-  // Half-second swell into full volume, timed to land right as the
-  // countdown visually starts on #5 — feels like the song "arriving"
-  // rather than an abrupt jump the instant the scene cuts.
+  // Music back up to full over half a second once the voice is done.
   const volumeRampFrames = Math.round(0.5 * fps);
+  const DUCKED_MUSIC_VOLUME = 0.35;
 
   const gameplayLoopFrames = Math.max(1, Math.round((gameplayLoopSeconds ?? 0) * fps));
 
@@ -735,42 +700,37 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
         )}
       </div>
 
-      {/* One continuous Audio spanning the intro + song #5, instead of
-          each scene playing its own copy from 0:00 — quiet under the
-          spoken hook, swelling to full right as #5 begins, so the song
-          feels like it's been playing the whole time rather than
-          restarting. Sits outside the Series (which resets each child's
-          local frame count to 0, incompatible with one audio element
-          spanning two of its sequences) as a plain Sequence overlay;
-          renders no pixels, so it doesn't interfere with the Series'
-          visuals underneath. */}
-      {introText && segments.length > 0 && (
-        <Sequence from={0} durationInFrames={introFrames + firstSongFrames} layout="none">
-          <Audio
-            src={segments[0].videoSrc}
-            volume={(f) =>
-              interpolate(f, [0, introFrames - volumeRampFrames, introFrames], [0.15, 0.15, 1], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              })
-            }
-          />
-        </Sequence>
+      {/* Song #5's sound, dipped under the intro VO and then back to
+          full. Outside the Series so it isn't tied to a scene's local
+          frame count; renders no pixels. */}
+      {hasIntroVo && segments.length > 0 && (
+        <>
+          <Sequence from={0} durationInFrames={firstSongFrames} layout="none">
+            <Audio
+              src={segments[0].videoSrc}
+              volume={(f) =>
+                interpolate(
+                  f,
+                  [0, introVoFrames, introVoFrames + volumeRampFrames],
+                  [DUCKED_MUSIC_VOLUME, DUCKED_MUSIC_VOLUME, 1],
+                  { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+                )
+              }
+            />
+          </Sequence>
+          <Sequence from={0} durationInFrames={introVoFrames} layout="none">
+            <Audio src={introVoSrc!} />
+          </Sequence>
+        </>
       )}
       <Series>
-        {introText && (
-          <Series.Sequence durationInFrames={introFrames}>
-            <IntroHook
-              artistName={artistName}
-              sourceBadge={sourceBadge}
-              introText={introText}
-              introVoSrc={introVoSrc}
-              introAvatarUrl={introAvatarUrl}
-            />
-          </Series.Sequence>
-        )}
         {songSequences}
       </Series>
+      {hasIntroVo && (
+        <Sequence from={0} durationInFrames={introVoFrames}>
+          <IntroHookBanner introText={introText!} />
+        </Sequence>
+      )}
     </AbsoluteFill>
   );
 };

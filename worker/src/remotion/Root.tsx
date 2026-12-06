@@ -38,13 +38,12 @@ const calculateMetadata: CalculateMetadataFunction<Props> = async ({ props }) =>
     const isLast = index === props.segments.length - 1;
     return sum + Math.round(segmentDurationInSeconds(segment) * FPS) + (isLast ? FREEZE_FRAMES : 0);
   }, 0);
-  const introFrames = props.introText ? Math.round(introDurationInSeconds(props.introDurationInSeconds) * FPS) : 0;
   const sponsorFrames =
     props.sponsorName && props.sponsorVoSrc
       ? Math.round(sponsorDurationInSeconds(props.sponsorVoDurationSeconds ?? 0) * FPS)
       : 0;
   return {
-    durationInFrames: Math.max(1, introFrames + segmentFrames + sponsorFrames),
+    durationInFrames: Math.max(1, segmentFrames + sponsorFrames),
   };
 };
 
@@ -63,7 +62,6 @@ const defaultProps: Props = {
   introText: "THE NUMBERS DON'T LIE 📊",
   introVoSrc: null,
   introDurationInSeconds: null,
-  introAvatarUrl: null,
   gameplayLoopSrc: null,
   gameplayLoopSeconds: null,
   sponsorName: null,

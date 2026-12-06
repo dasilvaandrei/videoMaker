@@ -8,7 +8,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { renderRankingCountdown, type AspectRatio } from "../remotion/render.js";
-import { FOLLOW_POPUP_SECONDS, introDurationInSeconds } from "../remotion/RankingCountdown.js";
+import { FOLLOW_POPUP_SECONDS } from "../remotion/RankingCountdown.js";
 import { probeDurationSeconds, trimToMaxDuration } from "../lib/ffmpeg.js";
 import { SPONSORS } from "../config/sponsors.js";
 import { GAMEPLAY_LOOPS } from "../config/gameplayLoops.js";
@@ -18,27 +18,15 @@ const MEDIA_BUCKET = "media";
 const SIGNED_URL_TTL_SECONDS = 60 * 30;
 // Every song_clips download is the same length (see
 // resolve-song-clips.ts) regardless of rank, since one download is
-// reused across every ranking a song appears in. This is what actually
-// varies the on-screen length per ranking: rank 1 in *this* ranking gets
-// the full downloaded clip; every other rank is capped down to the
-// standard length, even if the underlying clip has more available.
+// reused across every ranking a song appears in. These set how much of
+// it each rank shows.
 //
-// 10.9s (up from 9.5s) — kept in sync with resolve-song-clips.ts's
-// CLIP_WINDOW_SECONDS bump (exactly 2.0s below it, same margin as
-// before, so rank 2's STANDARD_DISPLAY_SECONDS + FOLLOW_POPUP_SECONDS
-// never exceeds the downloaded window and gets clamped down). With no
-// sponsor segment and rank 3 no longer shrunk for one, every rank's
-// duration is a hard upper bound on the master's total length (every
-// clamp in the per-rank math below can only ever reduce a segment below
-// its theoretical max, never exceed it) — so this value was picked by
-// solving total = 2*CLIP_WINDOW_SECONDS + 3*STANDARD_DISPLAY_SECONDS +
-// FOLLOW_POPUP_SECONDS + (0.5s trailing hold) for a target just above
-// 60s and comfortably under 61s (the intro's own length cancels out of
-// that formula, since rank 5's on-screen time is the shared clip minus
-// however much the intro already consumed). This pushes the total just
-// over YouTube Shorts' <60s limit, which is what the ffmpeg trim below
-// is for — by design now just a small trim, not several seconds off.
-const STANDARD_DISPLAY_SECONDS = 10.9;
+// Short on purpose (~34s total, was ~60s): every video stalled at the
+// ~1.2k-view Shorts test batch, and a 60s countdown meant most viewers
+// left before #1 — and the YouTube copy was trimmed to 59s, cutting #1
+// itself short. #1 gets a little longer as the payoff.
+const STANDARD_DISPLAY_SECONDS = 6;
+const NUMBER_ONE_DISPLAY_SECONDS = 8;
 // YouTube Shorts requires under 60s — rather than a second render
 // pipeline, the master render gets ffmpeg-trimmed down to this ceiling
 // for the YouTube-specific copy when it runs over. 59s, not 59.9s, for
@@ -107,7 +95,7 @@ interface RankingRow {
   intro_on_screen_text: string | null;
   intro_vo_storage_path: string | null;
   intro_vo_duration_seconds: number | null;
-  artists: { name: string; avatar_url: string | null } | { name: string; avatar_url: string | null }[] | null;
+  artists: { name: string } | { name: string }[] | null;
 }
 
 function oneOf<T>(value: T | T[] | null): T | null {
@@ -162,7 +150,7 @@ export async function renderRankingVideos() {
       const { data: ranking, error: rankingError } = await supabase
         .from("rankings")
         .select(
-          "source, intro_script, intro_on_screen_text, intro_vo_storage_path, intro_vo_duration_seconds, artists(name, avatar_url)"
+          "source, intro_script, intro_on_screen_text, intro_vo_storage_path, intro_vo_duration_seconds, artists(name)"
         )
         .eq("id", video.ranking_id)
         .single<RankingRow>();
@@ -222,17 +210,6 @@ export async function renderRankingVideos() {
         throw new Error(`ranking ${video.ranking_id} has ${items?.length ?? 0} items, need 5`);
       }
 
-      // Rank 5's video shares the same downloaded clip file as the
-      // intro's continuous background audio (see RankingCountdown.tsx) —
-      // that audio plays from the file's start through the intro *and*
-      // into #5, so #5 can only show however much of the clip is left
-      // after the intro's own portion. Capping #5's on-screen length to
-      // match is what "cuts the clip off when the music stops" instead
-      // of running silent video after the shared file runs out.
-      const introSeconds = ranking.intro_vo_storage_path
-        ? introDurationInSeconds(ranking.intro_vo_duration_seconds)
-        : 0;
-
       const segments = await Promise.all(
         items.map(async (item) => {
           const song = oneOf(item.songs);
@@ -257,11 +234,9 @@ export async function renderRankingVideos() {
           // by a shorter rank 3, by explicit choice over cutting a song
           // short to make room for an ad.
           const targetSeconds =
-            item.rank === 5
-              ? fullClipDuration - introSeconds
-              : item.rank === 1
-                ? fullClipDuration
-                : item.rank === 2
+            item.rank === 1
+              ? NUMBER_ONE_DISPLAY_SECONDS
+              : item.rank === 2
                   ? STANDARD_DISPLAY_SECONDS + FOLLOW_POPUP_SECONDS
                   : STANDARD_DISPLAY_SECONDS;
           const durationInSeconds = Math.max(0, Math.min(fullClipDuration, targetSeconds));
@@ -285,18 +260,6 @@ export async function renderRankingVideos() {
       const artist = oneOf(ranking.artists);
       const artistName = artist?.name ?? "";
 
-      // artists.avatar_url is our own Storage path (see generate-intro-vo.ts
-      // for why the raw YouTube CDN URL isn't hotlinked directly into the
-      // render), so it needs signing like every other asset here.
-      let introAvatarSignedUrl: string | null = null;
-      if (artist?.avatar_url) {
-        const { data: avatarSigned, error: avatarSignError } = await supabase.storage
-          .from(MEDIA_BUCKET)
-          .createSignedUrl(artist.avatar_url, SIGNED_URL_TTL_SECONDS);
-        if (avatarSignError) throw avatarSignError;
-        introAvatarSignedUrl = avatarSigned.signedUrl;
-      }
-
       await withRetry(() =>
         renderRankingCountdown(
           video.aspect_ratio,
@@ -316,7 +279,6 @@ export async function renderRankingVideos() {
             introText: ranking.intro_on_screen_text,
             introVoSrc: introVoSignedUrl,
             introDurationInSeconds: ranking.intro_vo_duration_seconds,
-            introAvatarUrl: introAvatarSignedUrl,
             gameplayLoopSrc,
             gameplayLoopSeconds,
             sponsorName: sponsorVoSignedUrl ? sponsor?.name ?? null : null,
