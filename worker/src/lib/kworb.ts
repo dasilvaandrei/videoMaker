@@ -81,3 +81,17 @@ export async function getArtistSongs(spotifyId: string): Promise<KworbSong[]> {
   }
   return songs.sort((a, b) => b.streams - a.streams);
 }
+
+// Spotify ids of every artist with a song that has ever been in the
+// country's weekly top 200 (kworb's all-time "weekly totals" page, one
+// per country). Country codes are kworb's lowercase ISO codes ("us").
+export async function getArtistIdsChartingIn(countryCodes: string[]): Promise<Set<string>> {
+  const ids = new Set<string>();
+  for (const code of countryCodes) {
+    const url = `https://kworb.net/spotify/country/${code}_weekly_totals.html`;
+    const html = await fetchPage(url);
+    if (html === null) throw new Error(`${url} returned 404 — kworb may not cover country "${code}"`);
+    for (const [, id] of html.matchAll(/artist\/([A-Za-z0-9]+)\.html/g)) ids.add(id);
+  }
+  return ids;
+}

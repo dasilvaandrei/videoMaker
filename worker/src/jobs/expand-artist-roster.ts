@@ -1,6 +1,7 @@
 // One-off (run by hand, not part of the daily pipeline): rebuilds
 // artists.json from Spotify monthly listeners — every artist at or above
-// MIN_MONTHLY_LISTENERS, plus MUST_INCLUDE. Re-run every month or two so
+// MIN_MONTHLY_LISTENERS with an audience in TARGET_MARKETS, plus
+// MUST_INCLUDE. Re-run every month or two so
 // the roster follows who is popular now.
 //
 // The numbers come from kworb.net (see lib/kworb.ts). Each entry also
@@ -19,17 +20,34 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type { ArtistConfig } from "../config/artists.js";
-import { getArtistsByMonthlyListeners } from "../lib/kworb.js";
+import { getArtistIdsChartingIn, getArtistsByMonthlyListeners } from "../lib/kworb.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ARTISTS_JSON_PATH = path.join(__dirname, "../config/artists.json");
 
 const MIN_MONTHLY_LISTENERS = 5_000_000;
 
+// Only artists with an audience in the markets the channel targets: the
+// US, Europe and Latin America. "Has an audience" = at least one song has
+// charted in that country's Spotify weekly top 200. This keeps, say,
+// Drake or BTS (they chart in the US) and drops artists whose 5M+
+// listeners are almost all in India or Southeast Asia.
+const TARGET_MARKETS = [
+  // US
+  "us",
+  // Europe
+  "gb", "ie", "de", "fr", "es", "it", "pt", "nl", "be", "lu", "ch", "at",
+  "dk", "se", "no", "fi", "is", "pl", "cz", "sk", "hu", "ro", "bg", "gr",
+  "ee", "lv", "lt", "cy", "mt",
+  // Latin America
+  "mx", "br", "ar", "cl", "co", "pe", "ec", "bo", "py", "uy", "ve", "cr",
+  "pa", "gt", "hn", "sv", "ni", "do",
+];
+
 // Artists we want regardless of the cutoff (e.g. scene favourites just
 // under it). Their Spotify ids come from Spotify's search API, since
 // they aren't in kworb's listeners table.
-const MUST_INCLUDE = ["2hollis", "it's murph"];
+const MUST_INCLUDE = ["2hollis", "it's murph", "Mau P", "Dom Dolla", "John Summit"];
 
 // Non-artists that rank high on Spotify but can't make a ranking video:
 // cast recordings, orchestras, record labels, kids' brands.
@@ -66,10 +84,12 @@ export async function expandArtistRoster() {
   const existing = JSON.parse(readFileSync(ARTISTS_JSON_PATH, "utf-8")) as ArtistConfig[];
   const existingByName = new Map(existing.map((a) => [a.name.toLowerCase(), a]));
 
+  const inTargetMarkets = await getArtistIdsChartingIn(TARGET_MARKETS);
   const ranked = (await getArtistsByMonthlyListeners())
     .filter(
       (a) =>
         a.monthlyListeners >= MIN_MONTHLY_LISTENERS &&
+        inTargetMarkets.has(a.spotifyId) &&
         !EXCLUDED_NAMES.has(a.name.toLowerCase()) &&
         !EXCLUDED_NAME_PATTERN.test(a.name)
     )
