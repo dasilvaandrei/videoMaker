@@ -1,4 +1,4 @@
-// One-off, run manually (not part of the daily cron): cuts the GTA 5
+// One-off, run manually (not part of the daily cron): cuts the GTA 6
 // gameplay windows listed in config/gameplayLoops.ts from their source
 // videos, compresses them (720p, silent), and uploads them to Storage for
 // the bottom half of every ranking video. Re-run after changing that list.

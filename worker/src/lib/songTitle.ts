@@ -43,3 +43,26 @@ export function dedupeByNormalizedTitle<T>(items: T[], getTitle: (item: T) => st
   }
   return result;
 }
+
+// The title as shown on screen: just the song name. YouTube upload titles
+// carry the artist and upload labels ("Juice WRLD - Lucid Dreams
+// (Official Music Video)"), which at a big font size would wrap onto
+// several lines; this gives "Lucid Dreams". Features are dropped too.
+export function displaySongTitle(title: string, artistName: string): string {
+  let t = title;
+  // "Artist - Song" / "Artist – Song" / "Artist: Song"
+  const prefix = new RegExp(`^\\s*${artistName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[-–—:|]\\s*`, "i");
+  t = t.replace(prefix, "");
+  t = t
+    .replace(/[([][^)\]]*[)\]]/g, "")
+    .replace(/\b(feat\.?|ft\.?)\s+.*$/i, "")
+    .replace(/\b(official\s+(music\s+)?video|official\s+audio|official\s+m\/?v|lyric\s+video|visuali[sz]er|music\s+video|m\/v)\b.*$/i, "")
+    .replace(/\s*[|]\s*.*$/, "")
+    .replace(/\s+/g, " ")
+    .replace(/[\s\-–—:]+$/, "")
+    .trim();
+  // K-pop style: "BTS 'Dynamite'" — the song is the quoted part.
+  const quoted = t.match(/['‘"“]([^'’"”]+)['’"”]/);
+  if (quoted && t.toLowerCase().startsWith(artistName.toLowerCase())) t = quoted[1].trim();
+  return t || title;
+}

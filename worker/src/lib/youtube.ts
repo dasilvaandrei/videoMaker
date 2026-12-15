@@ -190,7 +190,7 @@ export async function searchOfficialChannel(artistName: string): Promise<string 
 }
 
 // The artist's channel profile photo — used as the intro's split-screen
-// top half (see jobs/generate-intro-vo.ts). Cached once per artist in
+// top half (no longer used by the pipeline). Cached once per artist in
 // artists.avatar_url, same as searchOfficialChannel's channel id.
 export async function getChannelThumbnailUrl(channelId: string): Promise<string | null> {
   const url = new URL(`${DATA_API_BASE}/channels`);

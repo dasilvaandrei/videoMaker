@@ -10,7 +10,6 @@ import { Composition, Folder } from "remotion";
 import {
   RankingCountdown,
   segmentDurationInSeconds,
-  introDurationInSeconds,
   sponsorDurationInSeconds,
   type RankingCountdownProps,
 } from "./RankingCountdown.js";
@@ -60,8 +59,6 @@ const defaultProps: Props = {
   // shows something the real pipeline wouldn't.
   disclaimer: "Primary artist credit only",
   introText: "THE NUMBERS DON'T LIE 📊",
-  introVoSrc: null,
-  introDurationInSeconds: null,
   gameplayLoopSrc: null,
   gameplayLoopSeconds: null,
   sponsorName: null,

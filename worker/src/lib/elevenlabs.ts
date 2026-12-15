@@ -1,5 +1,5 @@
-// Minimal ElevenLabs TTS client — used only for the single intro hook
-// line per ranking video (see jobs/generate-intro-vo.ts). A raw fetch
+// Minimal ElevenLabs TTS client — used only by the one-off
+// resolve-sponsor-assets.ts job (the daily pipeline has no voice). A raw fetch
 // call is simpler than the SDK for this one endpoint.
 
 const API_BASE = "https://api.elevenlabs.io/v1/text-to-speech";

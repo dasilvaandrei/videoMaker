@@ -216,12 +216,11 @@ async function initDirectPost(
         disable_duet: false,
         disable_comment: false,
         disable_stitch: false,
-        // Deliberately not disclosed as AI-generated content — only the
-        // ~9s intro voiceover is synthetic (ElevenLabs TTS); the actual
-        // song footage is real official video and the ranking data is
-        // real playcounts/view counts, not AI-generated. A conscious
-        // choice, not an oversight — revisit if TikTok's AIGC policy
-        // scope changes.
+        // Not AI-generated content: there's no synthetic voice any more
+        // (the intro hook is on-screen text only), the song footage is
+        // real official video and the ranking data is real stream/view
+        // counts. Only the optional sponsor segment's voiceover is TTS —
+        // revisit this if a sponsor goes live.
         is_aigc: false,
         ...(options.videoCoverTimestampMs != null
           ? { video_cover_timestamp_ms: options.videoCoverTimestampMs }

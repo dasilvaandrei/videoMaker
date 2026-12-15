@@ -35,7 +35,7 @@ import { fetchYoutubeRankings } from "./fetch-youtube-rankings.js";
 import { syncPersonalRankings } from "./sync-personal-rankings.js";
 import { resolveSongClips } from "./resolve-song-clips.js";
 import { downloadSongClips } from "./download-song-clips.js";
-import { generateIntroVo } from "./generate-intro-vo.js";
+import { generateIntroHook } from "./generate-intro-hook.js";
 import { generateRankingRenderMetadata } from "./generate-ranking-render-metadata.js";
 import { renderRankingVideos } from "./render-ranking-videos.js";
 import { publishApprovedClips } from "./publish-post.js";
@@ -163,7 +163,7 @@ function seededShuffle<T>(items: T[], seed: number): T[] {
 }
 
 // A ranking whose song_clips include even one permanently 'failed' entry
-// can never reach render_status='ready' — generate-intro-vo.ts and
+// can never reach render_status='ready' — generate-intro-hook.ts and
 // generate-ranking-render-metadata.ts both gate on *all* items being
 // 'downloaded', and download-song-clips.ts only ever retries clips still
 // in 'pending' (a 'failed' one is a dead end, not a queue). Discovered
@@ -302,7 +302,7 @@ export async function runDailyPipeline() {
 
   await resolveSongClips();
   await downloadSongClips();
-  await generateIntroVo();
+  await generateIntroHook();
   await generateRankingRenderMetadata();
   await renderRankingVideos();
   await autoApproveReadyVideos();

@@ -1,7 +1,7 @@
 // The countdown composition every ranking video goes through: it opens
-// straight on song #5, with the spoken hook (ElevenLabs intro VO, see
-// IntroHookBanner) played over it rather than as a scene before the
-// music, and a persistent, multi-color title header throughout, with a
+// straight on song #5 with the music at full volume, a text-only hook
+// (IntroHookBanner) over the gameplay half for the first couple of
+// seconds, then a giant per-song card (NowPlayingCard), and a persistent, multi-color title header throughout, with a
 // "scoreboard" sidebar (see ScoreboardSidebar) that fills in with each
 // song's title as it's revealed and keeps every prior one visible — by
 // the final segment the whole board is lit up. Visual language (gradient
@@ -55,14 +55,11 @@ export type RankingCountdownProps = {
   // credited to the producer, not the featured vocalist). Personal
   // rankings have no need for this.
   disclaimer?: string | null;
-  // Bold hook text shown during the intro (e.g. "THE NUMBERS DON'T LIE"),
-  // spoken by introVoSrc — see generate-intro-vo.ts for where both come
-  // from. null/undefined skips the spoken hook entirely (e.g. an older
-  // ranking generated before this feature, or a Studio preview with no
-  // VO wired up).
+  // Bold hook text shown over the first seconds of song #5 (e.g. "CAN YOU
+  // GUESS #1?") — see generate-intro-hook.ts. null/undefined skips it.
+  // There's no spoken intro any more: the voice got drowned out by the
+  // music, so the hook is text only and the music plays at full volume.
   introText?: string | null;
-  introVoSrc?: string | null;
-  introDurationInSeconds?: number | null;
   // GTA gameplay filling the bottom half for the whole video, intro
   // through #1 (see config/gameplayLoops.ts). Muted. Loops every
   // gameplayLoopSeconds in case the video outlasts the clip. Falls back to
@@ -156,18 +153,9 @@ const FollowPopup: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-// Small trailing buffer after the VO line finishes, before cutting to
-// song #5 — keeps the cut from feeling like it's stepping on the last
-// word.
-export const INTRO_BUFFER_SECONDS = 0.4;
-// Floor for the intro's on-screen time even if a VO duration is missing
-// (shouldn't happen for a real render — generate-intro-vo.ts always sets
-// one — but keeps Studio previews sane without it).
-const INTRO_FALLBACK_SECONDS = 2.5;
-
-export function introDurationInSeconds(vo?: number | null): number {
-  return (vo ?? INTRO_FALLBACK_SECONDS - INTRO_BUFFER_SECONDS) + INTRO_BUFFER_SECONDS;
-}
+// How long the hook text holds the card area before song #5's card
+// replaces it — long enough to read four or five words.
+export const INTRO_HOOK_SECONDS = 2.5;
 
 // Slightly more trailing room than the intro's buffer — the sponsor
 // segment introduces an entirely new visual mid-video (unlike the
@@ -179,13 +167,11 @@ export function sponsorDurationInSeconds(voSeconds: number): number {
   return voSeconds + SPONSOR_BUFFER_SECONDS;
 }
 
-// The spoken hook's text (see generate-intro-vo.ts), shown over song #5
-// while the intro VO plays, so viewers with sound off still get it. A
-// banner straddling the seam between the song (top) and the gameplay
-// (bottom) so it reads over either.
+// The hook text (see generate-intro-hook.ts), filling the card area over
+// the gameplay half for the first INTRO_HOOK_SECONDS of song #5.
 const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
   const frame = useCurrentFrame();
-  const { fps, width } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
 
   const scale = spring({ frame, fps, config: { damping: 10, stiffness: 160, mass: 0.6 } });
   const opacity = interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" });
@@ -194,14 +180,13 @@ const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
     <div
       style={{
         position: "absolute",
-        top: "42%",
+        top: height * CARD_TOP,
+        height: height * CARD_HEIGHT,
         left: 0,
         right: 0,
-        height: "16%",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "rgba(0,0,0,0.6)",
       }}
     >
       <div
@@ -209,12 +194,13 @@ const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
           transform: `scale(${scale})`,
           opacity,
           fontFamily: rankFontFamily,
-          fontSize: width * 0.068,
-          color: "white",
-          WebkitTextStroke: "3px black",
+          fontSize: width * 0.15,
+          color: "#FFD700",
+          WebkitTextStroke: "6px black",
+          textShadow: "0 0 30px rgba(255,215,0,0.6), 0 8px 18px black",
           textAlign: "center",
-          lineHeight: 1.05,
-          padding: `0 ${width * 0.06}px`,
+          lineHeight: 1.0,
+          padding: `0 ${width * 0.05}px`,
         }}
       >
         {introText}
@@ -389,16 +375,16 @@ const Header: React.FC<{ artistName: string; sourceBadge: string; disclaimer?: s
     <div
       style={{
         position: "absolute",
-        top: height * 0.135,
-        left: width * 0.05,
-        right: width * 0.05,
+        top: height * 0.07,
+        left: width * 0.04,
+        right: width * 0.04,
         textAlign: "center",
       }}
     >
       <div
         style={{
           fontFamily: rankFontFamily,
-          fontSize: width * 0.062,
+          fontSize: width * 0.08,
           textTransform: "uppercase",
           WebkitTextStroke: "3px black",
           lineHeight: 1.05,
@@ -416,7 +402,7 @@ const Header: React.FC<{ artistName: string; sourceBadge: string; disclaimer?: s
           style={{
             fontFamily: bodyFontFamily,
             fontWeight: 700,
-            fontSize: width * 0.028,
+            fontSize: width * 0.03,
             color: "#efefef",
             marginTop: 6,
             textShadow: "0 2px 4px black",
@@ -451,17 +437,19 @@ const ScoreboardSidebar: React.FC<{ activeRank: number; segments: RankingSegment
   const byRank = new Map(segments.map((s) => [s.rank, s]));
 
   // Sized to sit between the header and the halfway seam — the bottom half
-  // is GTA gameplay. Five rows at these sizes run ~23%-47% of the height.
+  // is GTA gameplay with the big NowPlayingCard over it. Five rows at these
+  // sizes run ~20%-48% of the height. The view/stream count lives in the
+  // card, not here, so each row is one line.
   return (
     <div
       style={{
         position: "absolute",
         left: width * 0.05,
         right: width * 0.05,
-        top: height * 0.235,
+        top: height * 0.2,
         display: "flex",
         flexDirection: "column",
-        gap: height * 0.006,
+        gap: height * 0.004,
       }}
     >
       {RANKS_TOP_TO_BOTTOM.map((n) => {
@@ -488,56 +476,143 @@ const ScoreboardSidebar: React.FC<{ activeRank: number; segments: RankingSegment
             <span
               style={{
                 fontFamily: rankFontFamily,
-                fontSize: width * 0.074,
+                fontSize: width * 0.095,
                 color,
-                WebkitTextStroke: "3px black",
+                WebkitTextStroke: "4px black",
                 textShadow: glow,
                 textDecoration: isCompleted ? "line-through" : "none",
                 lineHeight: 1.1,
                 flexShrink: 0,
-                minWidth: width * 0.1,
+                minWidth: width * 0.11,
               }}
             >
               {n}
             </span>
             {isRevealed && segment && (
-              <div style={{ minWidth: 0, flex: 1 }}>
-                {/* One line, cut off with "…" — a wrapped title would push
-                    the rows past the halfway seam into the gameplay. */}
-                <div
-                  style={{
-                    fontFamily: bodyFontFamily,
-                    fontWeight: 900,
-                    fontSize: width * 0.04,
-                    color: isCompleted ? "#e2e2e2" : "white",
-                    textShadow: "0 2px 4px black, 0 0 10px rgba(0,0,0,0.9)",
-                    lineHeight: 1.15,
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {segment.songTitle}
-                </div>
-                {segment.metricLabel && (
-                  <div
-                    style={{
-                      fontFamily: bodyFontFamily,
-                      fontWeight: 800,
-                      fontSize: width * 0.028,
-                      color: isCompleted ? "#c4c4c4" : "#39FF14",
-                      textShadow: "0 2px 4px black",
-                      marginTop: 2,
-                    }}
-                  >
-                    {segment.metricLabel}
-                  </div>
-                )}
+              // One line, cut off with "…" — a wrapped title would push the
+              // rows past the halfway seam into the gameplay.
+              <div
+                style={{
+                  minWidth: 0,
+                  flex: 1,
+                  fontFamily: rankFontFamily,
+                  fontSize: width * 0.068,
+                  textTransform: "uppercase",
+                  color: isCompleted ? "#d0d0d0" : "white",
+                  WebkitTextStroke: "3px black",
+                  textShadow: "0 3px 6px black",
+                  lineHeight: 1.1,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {segment.songTitle}
               </div>
             )}
           </div>
         );
       })}
+    </div>
+  );
+};
+
+// "503,559,013 views" -> "503M VIEWS". Anything without a number (a
+// personal ranking's note) is shown as-is.
+function compactMetric(label: string): string {
+  const match = label.match(/^([\d,]+)\s*(.*)$/);
+  if (!match) return label.toUpperCase();
+  const value = Number(match[1].replace(/,/g, ""));
+  const unit = match[2].toUpperCase();
+  const compact =
+    value >= 1e9
+      ? `${(value / 1e9).toFixed(1).replace(/\.0$/, "")}B`
+      : value >= 1e6
+        ? `${Math.round(value / 1e6)}M`
+        : value >= 1e3
+          ? `${Math.round(value / 1e3)}K`
+          : String(value);
+  return `${compact} ${unit}`.trim();
+}
+
+// Where the big card sits: over the gameplay half, under the seam.
+export const CARD_TOP = 0.53;
+export const CARD_HEIGHT = 0.4;
+
+// The current song, in letters big enough to read at a glance, over the
+// gameplay half: a giant rank number, the song title (wraps, up to three
+// lines) and its view/stream count. Pops in when the song starts.
+const NowPlayingCard: React.FC<{ rank: number; songTitle: string; metricLabel: string | null; frame: number }> = ({
+  rank,
+  songTitle,
+  metricLabel,
+  frame,
+}) => {
+  const { fps, width, height } = useVideoConfig();
+  const scale = spring({ frame, fps, config: { damping: 11, stiffness: 170, mass: 0.6 } });
+  const isFinal = rank === 1;
+  const rankColor = isFinal ? "#FFD700" : "#00e5ff";
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: height * CARD_TOP,
+        height: height * CARD_HEIGHT,
+        left: width * 0.04,
+        right: width * 0.04,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        textAlign: "center",
+        transform: `scale(${scale})`,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: rankFontFamily,
+          fontSize: width * 0.3,
+          lineHeight: 0.95,
+          color: rankColor,
+          WebkitTextStroke: "8px black",
+          textShadow: `0 0 40px ${rankColor}, 0 8px 18px black`,
+        }}
+      >
+        #{rank}
+      </div>
+      <div
+        style={{
+          fontFamily: rankFontFamily,
+          fontSize: width * (songTitle.length > 22 ? 0.095 : 0.12),
+          lineHeight: 1.02,
+          color: "white",
+          textTransform: "uppercase",
+          WebkitTextStroke: "5px black",
+          textShadow: "0 6px 14px black",
+          marginTop: height * 0.01,
+          display: "-webkit-box",
+          WebkitLineClamp: 3,
+          WebkitBoxOrient: "vertical",
+          overflow: "hidden",
+        }}
+      >
+        {songTitle}
+      </div>
+      {metricLabel && (
+        <div
+          style={{
+            fontFamily: rankFontFamily,
+            fontSize: width * 0.075,
+            color: isFinal ? "#FFD700" : "#39FF14",
+            WebkitTextStroke: "4px black",
+            textShadow: "0 5px 12px black",
+            marginTop: height * 0.012,
+          }}
+        >
+          {compactMetric(metricLabel)}
+        </div>
+      )}
     </div>
   );
 };
@@ -554,10 +629,14 @@ const RankingSegment: React.FC<
     // FIRST_SONG_CONTINUOUS_AUDIO below), so its own embedded video
     // audio is muted here to avoid doubling up.
     muted?: boolean;
+    // Rank 5 only: the intro hook text holds the card's spot first.
+    cardDelayFrames?: number;
   }
 > = ({
   videoSrc,
   rank,
+  songTitle,
+  metricLabel,
   durationInSeconds,
   artistName,
   sourceBadge,
@@ -565,6 +644,7 @@ const RankingSegment: React.FC<
   holdLastFrame,
   allSegments,
   muted,
+  cardDelayFrames = 0,
 }) => {
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
@@ -604,6 +684,10 @@ const RankingSegment: React.FC<
       <Header artistName={artistName} sourceBadge={sourceBadge} disclaimer={disclaimer} />
       <ScoreboardSidebar activeRank={rank} segments={allSegments} />
 
+      {frame >= cardDelayFrames && !showFollowPopup && (
+        <NowPlayingCard rank={rank} songTitle={songTitle} metricLabel={metricLabel} frame={frame - cardDelayFrames} />
+      )}
+
       {showFollowPopup && <FollowPopup frame={popupLocalFrame} />}
     </AbsoluteFill>
   );
@@ -614,8 +698,6 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
   sourceBadge,
   disclaimer,
   introText,
-  introVoSrc,
-  introDurationInSeconds: introVoSeconds,
   gameplayLoopSrc,
   gameplayLoopSeconds,
   segments,
@@ -628,12 +710,9 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
 }) => {
   const { fps } = useVideoConfig();
 
-  // The video opens straight on song #5 — a spoken intro before any
-  // music lost viewers in the first second. The intro VO plays over #5
-  // instead, so #5's sound comes from the Audio element below, which
-  // dips the music while the voice speaks.
-  const hasIntroVo = Boolean(introText && introVoSrc);
-  const firstSongMuted = hasIntroVo;
+  // The video opens straight on song #5 at full volume; the hook is text
+  // only, and #5's card waits until the hook is off screen.
+  const hookFrames = introText ? Math.round(INTRO_HOOK_SECONDS * fps) : 0;
 
   const songSequences = segments.map((segment, index) => {
     const isLast = index === segments.length - 1;
@@ -647,7 +726,7 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
           disclaimer={disclaimer}
           holdLastFrame={isLast}
           allSegments={segments}
-          muted={index === 0 ? firstSongMuted : undefined}
+          cardDelayFrames={index === 0 ? hookFrames : 0}
         />
       </Series.Sequence>
     );
@@ -676,12 +755,6 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
     );
   }
 
-  const introVoFrames = hasIntroVo ? Math.round(introDurationInSeconds(introVoSeconds) * fps) : 0;
-  const firstSongFrames = segments.length > 0 ? Math.round(segmentDurationInSeconds(segments[0]) * fps) : 0;
-  // Music back up to full over half a second once the voice is done.
-  const volumeRampFrames = Math.round(0.5 * fps);
-  const DUCKED_MUSIC_VOLUME = 0.35;
-
   const gameplayLoopFrames = Math.max(1, Math.round((gameplayLoopSeconds ?? 0) * fps));
 
   return (
@@ -700,34 +773,11 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
         )}
       </div>
 
-      {/* Song #5's sound, dipped under the intro VO and then back to
-          full. Outside the Series so it isn't tied to a scene's local
-          frame count; renders no pixels. */}
-      {hasIntroVo && segments.length > 0 && (
-        <>
-          <Sequence from={0} durationInFrames={firstSongFrames} layout="none">
-            <Audio
-              src={segments[0].videoSrc}
-              volume={(f) =>
-                interpolate(
-                  f,
-                  [0, introVoFrames, introVoFrames + volumeRampFrames],
-                  [DUCKED_MUSIC_VOLUME, DUCKED_MUSIC_VOLUME, 1],
-                  { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-                )
-              }
-            />
-          </Sequence>
-          <Sequence from={0} durationInFrames={introVoFrames} layout="none">
-            <Audio src={introVoSrc!} />
-          </Sequence>
-        </>
-      )}
       <Series>
         {songSequences}
       </Series>
-      {hasIntroVo && (
-        <Sequence from={0} durationInFrames={introVoFrames}>
+      {hookFrames > 0 && (
+        <Sequence from={0} durationInFrames={hookFrames}>
           <IntroHookBanner introText={introText!} />
         </Sequence>
       )}

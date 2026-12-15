@@ -32,12 +32,18 @@ const SOURCE_HASHTAGS: Record<string, string[]> = {
   personal: ["top5", "musicranking", "debate"],
 };
 
-// Every video's bottom half is GTA 5 gameplay (config/gameplayLoops.ts),
-// so these describe what's actually on screen. Add "gtavi"/"gta6" once
-// the footage is real GTA 6 — tagging a game that isn't in the video
-// counts as misleading metadata under YouTube's spam policy, a risk to
-// the channel's monetization.
-const GAMEPLAY_HASHTAGS = ["gta", "gta5"];
+// Every video's bottom half is real GTA 6 gameplay (config/gameplayLoops.ts),
+// so these describe what's actually on screen. Keep them in step with that
+// file — tagging a game that isn't in the video counts as misleading
+// metadata under YouTube's spam policy, a risk to the channel's
+// monetization.
+const GAMEPLAY_HASHTAGS = ["gta", "gta6", "gtavi"];
+
+// The gameplay loops are CC BY, which requires crediting the creators.
+// The loop is picked at render time (after this caption is written), so
+// this names every channel in config/gameplayLoops.ts.
+const GAMEPLAY_CREDIT_LINE =
+  "GTA 6 gameplay: Orbital - No Copyright Gameplay, Dope Gameplays, Ftug - No Copyright Gameplay (CC BY).";
 
 // Automated rankings (Spotify streams / YouTube view count) only ever
 // see songs primarily credited to the artist — a feature/collab hit like
@@ -102,7 +108,7 @@ function slug(name: string): string {
 }
 
 // Deterministic per-ranking pick (same hash-rotation shape as
-// generate-intro-vo.ts's template picker) among sponsors that actually
+// generate-intro-hook.ts's template picker) among sponsors that actually
 // have a real asset+VO ready (see config/sponsors.ts's activeSponsors) —
 // returns null (no sponsor segment at all) when none are active yet,
 // e.g. right now, before SongBox's creative asset is sourced.
@@ -144,17 +150,17 @@ function buildCaption(
   if (source === "personal") {
     const base = `My ranking of ${artistName}'s best songs — let me know if you'd flip any of these.`;
     const middle = note ? `${base}\n\n${note}` : base;
-    return `${bio}\n\n${middle}\n\n${COPYRIGHT_CREDIT_LINE}${disclosure}`;
+    return `${bio}\n\n${middle}\n\n${COPYRIGHT_CREDIT_LINE}\n${GAMEPLAY_CREDIT_LINE}${disclosure}`;
   }
   const sourceLine = SOURCE_CAPTION_LINE[source] ?? "";
-  return `${bio}\n\n${artistName}'s top 5 songs right now, ranked 5 to 1.\n\n${sourceLine}\n${FEATURE_DISCLAIMER}\n\n${COPYRIGHT_CREDIT_LINE}${disclosure}`;
+  return `${bio}\n\n${artistName}'s top 5 songs right now, ranked 5 to 1.\n\n${sourceLine}\n${FEATURE_DISCLAIMER}\n\n${COPYRIGHT_CREDIT_LINE}\n${GAMEPLAY_CREDIT_LINE}${disclosure}`;
 }
 
 interface DraftRanking {
   id: string;
   source: string;
   note: string | null;
-  intro_vo_storage_path: string | null;
+  intro_on_screen_text: string | null;
   artists: { id: string; name: string } | { id: string; name: string }[] | null;
 }
 
@@ -183,16 +189,16 @@ export async function generateRankingRenderMetadata() {
 
   const { data: draftRankings, error } = await supabase
     .from("rankings")
-    .select("id, source, note, intro_vo_storage_path, artists(id, name)")
+    .select("id, source, note, intro_on_screen_text, artists(id, name)")
     .eq("status", "draft")
     .returns<DraftRanking[]>();
   if (error) throw error;
 
   for (const ranking of draftRankings ?? []) {
-    // generate-intro-vo.ts runs against the same "all clips downloaded"
+    // generate-intro-hook.ts runs against the same "all clips downloaded"
     // gate below and fills this in — a video shouldn't queue for render
     // without its intro hook line ready.
-    if (!ranking.intro_vo_storage_path) continue;
+    if (!ranking.intro_on_screen_text) continue;
 
     const { data: items, error: itemsError } = await supabase
       .from("ranking_items")

@@ -13,6 +13,7 @@ import { probeDurationSeconds, trimToMaxDuration } from "../lib/ffmpeg.js";
 import { SPONSORS } from "../config/sponsors.js";
 import { GAMEPLAY_LOOPS } from "../config/gameplayLoops.js";
 import { supabase } from "../lib/supabase.js";
+import { displaySongTitle } from "../lib/songTitle.js";
 
 const MEDIA_BUCKET = "media";
 const SIGNED_URL_TTL_SECONDS = 60 * 30;
@@ -93,8 +94,6 @@ interface RankingRow {
   source: string;
   intro_script: string | null;
   intro_on_screen_text: string | null;
-  intro_vo_storage_path: string | null;
-  intro_vo_duration_seconds: number | null;
   artists: { name: string } | { name: string }[] | null;
 }
 
@@ -150,20 +149,11 @@ export async function renderRankingVideos() {
       const { data: ranking, error: rankingError } = await supabase
         .from("rankings")
         .select(
-          "source, intro_script, intro_on_screen_text, intro_vo_storage_path, intro_vo_duration_seconds, artists(name)"
+          "source, intro_script, intro_on_screen_text, artists(name)"
         )
         .eq("id", video.ranking_id)
         .single<RankingRow>();
       if (rankingError) throw rankingError;
-
-      let introVoSignedUrl: string | null = null;
-      if (ranking.intro_vo_storage_path) {
-        const { data: introSigned, error: introSignError } = await supabase.storage
-          .from(MEDIA_BUCKET)
-          .createSignedUrl(ranking.intro_vo_storage_path, SIGNED_URL_TTL_SECONDS);
-        if (introSignError) throw introSignError;
-        introVoSignedUrl = introSigned.signedUrl;
-      }
 
       // GTA gameplay for the bottom half of the whole video.
       const gameplayLoopSrc = await signGameplayLoop();
@@ -210,6 +200,9 @@ export async function renderRankingVideos() {
         throw new Error(`ranking ${video.ranking_id} has ${items?.length ?? 0} items, need 5`);
       }
 
+      const artist = oneOf(ranking.artists);
+      const artistName = artist?.name ?? "";
+
       const segments = await Promise.all(
         items.map(async (item) => {
           const song = oneOf(item.songs);
@@ -250,15 +243,14 @@ export async function renderRankingVideos() {
           return {
             videoSrc: signed.signedUrl,
             rank: item.rank,
-            songTitle: song?.title ?? "",
+            // YouTube-sourced titles carry "Artist - ... (Official Video)"
+            // noise that wastes the big on-screen letters.
+            songTitle: displaySongTitle(song?.title ?? "", artistName),
             metricLabel,
             durationInSeconds,
           };
         })
       );
-
-      const artist = oneOf(ranking.artists);
-      const artistName = artist?.name ?? "";
 
       await withRetry(() =>
         renderRankingCountdown(
@@ -277,8 +269,6 @@ export async function renderRankingVideos() {
             // Header's {disclaimer && ...} check, so it actually suppresses.
             disclaimer: ranking.source === "personal" ? null : FEATURE_DISCLAIMER,
             introText: ranking.intro_on_screen_text,
-            introVoSrc: introVoSignedUrl,
-            introDurationInSeconds: ranking.intro_vo_duration_seconds,
             gameplayLoopSrc,
             gameplayLoopSeconds,
             sponsorName: sponsorVoSignedUrl ? sponsor?.name ?? null : null,
