@@ -50,8 +50,11 @@ export function dedupeByNormalizedTitle<T>(items: T[], getTitle: (item: T) => st
 // several lines; this gives "Lucid Dreams". Features are dropped too.
 export function displaySongTitle(title: string, artistName: string): string {
   let t = title;
-  // "Artist - Song" / "Artist – Song" / "Artist: Song"
-  const prefix = new RegExp(`^\\s*${artistName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[-–—:|]\\s*`, "i");
+  // "Artist - Song" / "Artist – Song" / "Artist: Song", including a
+  // collab credit like "Faouzia & John Legend - Minefields": anything
+  // before the first dash/colon that starts with the artist's name.
+  const escaped = artistName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const prefix = new RegExp(`^\\s*${escaped}\\b[^-–—:|]*?\\s*[-–—:|]\\s*`, "i");
   t = t.replace(prefix, "");
   t = t
     .replace(/[([][^)\]]*[)\]]/g, "")
