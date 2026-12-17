@@ -284,9 +284,22 @@ export async function runDailyPipeline() {
     const roster = seededShuffle(loadArtistRoster(), 0x5eed);
     if (roster.length === 0) throw new Error("artists.json is empty — add at least one artist");
 
-    const { artistIndex, artist, source } = await pickRotationPair(roster);
+    // FORCE_ARTIST (set from the workflow's manual-run "artist" input)
+    // overrides the rotation, e.g. to test a layout change on a known
+    // artist. FORCE_SOURCE picks spotify (default) or youtube.
+    const forcedName = process.env.FORCE_ARTIST?.trim();
+    const forcedIndex = forcedName ? roster.findIndex((a) => a.name.toLowerCase() === forcedName.toLowerCase()) : -1;
+    if (forcedName && forcedIndex === -1) throw new Error(`FORCE_ARTIST "${forcedName}" isn't in artists.json`);
+    const { artistIndex, artist, source } =
+      forcedIndex >= 0
+        ? {
+            artistIndex: forcedIndex,
+            artist: roster[forcedIndex],
+            source: (process.env.FORCE_SOURCE === "youtube" ? "youtube" : "spotify") as RotationSource,
+          }
+        : await pickRotationPair(roster);
 
-    console.log(`Today's pick: ${artist.name} (${source})`);
+    console.log(`Today's pick: ${artist.name} (${source})${forcedIndex >= 0 ? " [forced]" : ""}`);
 
     let queued = source === "youtube" ? await fetchYoutubeRankings([artist.name]) : await fetchSpotifyRankings([artist.name]);
     // Fallbacks start half the roster away: their own rotation turns are

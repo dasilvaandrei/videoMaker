@@ -108,22 +108,19 @@ const FollowPopup: React.FC<{ frame: number }> = ({ frame }) => {
   });
   const opacity = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
 
-  // Top half only, so the gameplay keeps running underneath.
+  // Centred on the whole screen, like the song cards, so both halves keep
+  // playing around it.
   return (
     <div
       style={{
         position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: "50%",
-        backgroundColor: "black",
+        inset: 0,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
       }}
     >
-      <div style={{ transform: `scale(${scale})`, opacity, textAlign: "center" }}>
+      <div style={{ transform: `scale(${scale})`, opacity, textAlign: "center", ...CARD_BACKING_STYLE(width) }}>
         <div
           style={{
             fontFamily: rankFontFamily,
@@ -167,11 +164,11 @@ export function sponsorDurationInSeconds(voSeconds: number): number {
   return voSeconds + SPONSOR_BUFFER_SECONDS;
 }
 
-// The hook text (see generate-intro-hook.ts), filling the card area over
-// the gameplay half for the first INTRO_HOOK_SECONDS of song #5.
+// The hook text (see generate-intro-hook.ts), popped up in the middle of
+// the screen for the first INTRO_HOOK_SECONDS of song #5, before #5's card.
 const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width } = useVideoConfig();
 
   const scale = spring({ frame, fps, config: { damping: 10, stiffness: 160, mass: 0.6 } });
   const opacity = interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" });
@@ -180,10 +177,7 @@ const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
     <div
       style={{
         position: "absolute",
-        top: height * CARD_TOP,
-        height: height * CARD_HEIGHT,
-        left: 0,
-        right: 0,
+        inset: 0,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -194,13 +188,13 @@ const IntroHookBanner: React.FC<{ introText: string }> = ({ introText }) => {
           transform: `scale(${scale})`,
           opacity,
           fontFamily: rankFontFamily,
-          fontSize: width * 0.15,
+          fontSize: width * 0.14,
           color: "#FFD700",
           WebkitTextStroke: "6px black",
           textShadow: "0 0 30px rgba(255,215,0,0.6), 0 8px 18px black",
           textAlign: "center",
           lineHeight: 1.0,
-          padding: `0 ${width * 0.05}px`,
+          ...CARD_BACKING_STYLE(width),
         }}
       >
         {introText}
@@ -429,40 +423,40 @@ const RANKS_TOP_TO_BOTTOM = [1, 2, 3, 4, 5];
 // transitions happen as an instant snap the moment Series swaps to the
 // next segment — the "pattern interrupt" effect — with no
 // animation/interpolation needed.
-const ScoreboardSidebar: React.FC<{ activeRank: number; segments: RankingSegmentData[] }> = ({
-  activeRank,
-  segments,
-}) => {
+// Where each rank's row sits, as a fraction of the height: #1 just under
+// the header, #5 near the bottom, spread over BOTH halves of the screen
+// (over the music video and the GTA gameplay alike). Shared with
+// NowPlayingCard, which shrinks into the active row when it leaves.
+const ROW_FIRST_CENTER = 0.255;
+const ROW_STEP = 0.15;
+function rowCenter(rank: number): number {
+  return ROW_FIRST_CENTER + (rank - 1) * ROW_STEP;
+}
+
+const ScoreboardSidebar: React.FC<{
+  activeRank: number;
+  segments: RankingSegmentData[];
+  // The active song's title only lands in its row once its pop-up card
+  // has shrunk away, so it reads as the card "dropping into" the list.
+  activeTitleVisible: boolean;
+}> = ({ activeRank, segments, activeTitleVisible }) => {
   const { width, height } = useVideoConfig();
   const byRank = new Map(segments.map((s) => [s.rank, s]));
+  const rowHeight = height * 0.1;
 
-  // Sized to sit between the header and the halfway seam — the bottom half
-  // is GTA gameplay with the big NowPlayingCard over it. Five rows at these
-  // sizes run ~20%-48% of the height. The view/stream count lives in the
-  // card, not here, so each row is one line.
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: width * 0.05,
-        right: width * 0.05,
-        top: height * 0.2,
-        display: "flex",
-        flexDirection: "column",
-        gap: height * 0.004,
-      }}
-    >
+    <>
       {RANKS_TOP_TO_BOTTOM.map((n) => {
         const isCompleted = n > activeRank;
         const isActive = n === activeRank;
         const isFinal = isActive && n === 1;
-        const isRevealed = n >= activeRank;
+        const isRevealed = isCompleted || (isActive && activeTitleVisible);
         const segment = byRank.get(n);
 
-        let color = "rgba(255, 255, 255, 0.65)"; // upcoming
-        let glow = "none";
+        let color = "rgba(255, 255, 255, 0.7)"; // upcoming
+        let glow = "0 4px 10px black";
         if (isCompleted) {
-          color = "#a8a8a8";
+          color = "#b0b0b0";
         } else if (isFinal) {
           color = "#FFD700";
           glow = "0 0 26px #FFD700, 0 0 52px #FFD700";
@@ -472,39 +466,50 @@ const ScoreboardSidebar: React.FC<{ activeRank: number; segments: RankingSegment
         }
 
         return (
-          <div key={n} style={{ display: "flex", alignItems: "center", gap: width * 0.03 }}>
+          <div
+            key={n}
+            style={{
+              position: "absolute",
+              left: width * 0.05,
+              right: width * 0.05,
+              top: height * rowCenter(n) - rowHeight / 2,
+              height: rowHeight,
+              display: "flex",
+              alignItems: "center",
+              gap: width * 0.03,
+            }}
+          >
             <span
               style={{
                 fontFamily: rankFontFamily,
-                fontSize: width * 0.095,
+                fontSize: width * 0.13,
                 color,
-                WebkitTextStroke: "4px black",
+                WebkitTextStroke: "5px black",
                 textShadow: glow,
                 textDecoration: isCompleted ? "line-through" : "none",
-                lineHeight: 1.1,
+                lineHeight: 1,
                 flexShrink: 0,
-                minWidth: width * 0.11,
+                minWidth: width * 0.13,
               }}
             >
               {n}
             </span>
             {isRevealed && segment && (
-              // One line, cut off with "…" — a wrapped title would push the
-              // rows past the halfway seam into the gameplay.
               <div
                 style={{
                   minWidth: 0,
                   flex: 1,
                   fontFamily: rankFontFamily,
-                  fontSize: width * 0.068,
+                  fontSize: width * 0.085,
                   textTransform: "uppercase",
-                  color: isCompleted ? "#d0d0d0" : "white",
-                  WebkitTextStroke: "3px black",
-                  textShadow: "0 3px 6px black",
-                  lineHeight: 1.1,
-                  whiteSpace: "nowrap",
+                  color: isCompleted ? "#e0e0e0" : "white",
+                  WebkitTextStroke: "4px black",
+                  textShadow: "0 4px 10px black",
+                  lineHeight: 1.05,
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
                   overflow: "hidden",
-                  textOverflow: "ellipsis",
                 }}
               >
                 {segment.songTitle}
@@ -513,7 +518,7 @@ const ScoreboardSidebar: React.FC<{ activeRank: number; segments: RankingSegment
           </div>
         );
       })}
-    </div>
+    </>
   );
 };
 
@@ -535,13 +540,26 @@ function compactMetric(label: string): string {
   return `${compact} ${unit}`.trim();
 }
 
-// Where the big card sits: over the gameplay half, under the seam.
-export const CARD_TOP = 0.53;
-export const CARD_HEIGHT = 0.4;
+// Dark rounded panel behind every centred pop-up (song card, hook, follow)
+// so it reads over the list and both halves of footage.
+function CARD_BACKING_STYLE(width: number): React.CSSProperties {
+  return {
+    backgroundColor: "rgba(0,0,0,0.72)",
+    borderRadius: width * 0.05,
+    padding: `${width * 0.04}px ${width * 0.06}px`,
+    maxWidth: width * 0.9,
+    boxShadow: "0 12px 40px rgba(0,0,0,0.6)",
+  };
+}
 
-// The current song, in letters big enough to read at a glance, over the
-// gameplay half: a giant rank number, the song title (wraps, up to three
-// lines) and its view/stream count. Pops in when the song starts.
+// How long a song's pop-up card holds the centre of the screen, then how
+// long it takes to shrink down into its row.
+export const CARD_HOLD_SECONDS = 1.6;
+export const CARD_EXIT_SECONDS = 0.35;
+
+// The current song, popped up in the middle of the whole screen: a giant
+// rank number, the song title and its view/stream count. After
+// CARD_HOLD_SECONDS it shrinks and slides into its row on the list.
 const NowPlayingCard: React.FC<{ rank: number; songTitle: string; metricLabel: string | null; frame: number }> = ({
   rank,
   songTitle,
@@ -549,7 +567,18 @@ const NowPlayingCard: React.FC<{ rank: number; songTitle: string; metricLabel: s
   frame,
 }) => {
   const { fps, width, height } = useVideoConfig();
-  const scale = spring({ frame, fps, config: { damping: 11, stiffness: 170, mass: 0.6 } });
+  const holdFrames = Math.round(CARD_HOLD_SECONDS * fps);
+  const exitFrames = Math.round(CARD_EXIT_SECONDS * fps);
+  if (frame >= holdFrames + exitFrames) return null;
+
+  const popIn = spring({ frame, fps, config: { damping: 11, stiffness: 170, mass: 0.6 } });
+  const exit = interpolate(frame, [holdFrames, holdFrames + exitFrames], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const scale = popIn * (1 - 0.75 * exit);
+  const translateY = exit * (rowCenter(rank) - 0.5) * height;
+  const opacity = 1 - exit;
   const isFinal = rank === 1;
   const rankColor = isFinal ? "#FFD700" : "#00e5ff";
 
@@ -557,62 +586,69 @@ const NowPlayingCard: React.FC<{ rank: number; songTitle: string; metricLabel: s
     <div
       style={{
         position: "absolute",
-        top: height * CARD_TOP,
-        height: height * CARD_HEIGHT,
-        left: width * 0.04,
-        right: width * 0.04,
+        inset: 0,
         display: "flex",
-        flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        textAlign: "center",
-        transform: `scale(${scale})`,
       }}
     >
       <div
         style={{
-          fontFamily: rankFontFamily,
-          fontSize: width * 0.3,
-          lineHeight: 0.95,
-          color: rankColor,
-          WebkitTextStroke: "8px black",
-          textShadow: `0 0 40px ${rankColor}, 0 8px 18px black`,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          transform: `translateY(${translateY}px) scale(${scale})`,
+          opacity,
+          border: `6px solid ${rankColor}`,
+          ...CARD_BACKING_STYLE(width),
         }}
       >
-        #{rank}
-      </div>
-      <div
-        style={{
-          fontFamily: rankFontFamily,
-          fontSize: width * (songTitle.length > 22 ? 0.095 : 0.12),
-          lineHeight: 1.02,
-          color: "white",
-          textTransform: "uppercase",
-          WebkitTextStroke: "5px black",
-          textShadow: "0 6px 14px black",
-          marginTop: height * 0.01,
-          display: "-webkit-box",
-          WebkitLineClamp: 3,
-          WebkitBoxOrient: "vertical",
-          overflow: "hidden",
-        }}
-      >
-        {songTitle}
-      </div>
-      {metricLabel && (
         <div
           style={{
             fontFamily: rankFontFamily,
-            fontSize: width * 0.075,
-            color: isFinal ? "#FFD700" : "#39FF14",
-            WebkitTextStroke: "4px black",
-            textShadow: "0 5px 12px black",
-            marginTop: height * 0.012,
+            fontSize: width * 0.28,
+            lineHeight: 0.95,
+            color: rankColor,
+            WebkitTextStroke: "8px black",
+            textShadow: `0 0 40px ${rankColor}, 0 8px 18px black`,
           }}
         >
-          {compactMetric(metricLabel)}
+          #{rank}
         </div>
-      )}
+        <div
+          style={{
+            fontFamily: rankFontFamily,
+            fontSize: width * (songTitle.length > 22 ? 0.095 : 0.12),
+            lineHeight: 1.02,
+            color: "white",
+            textTransform: "uppercase",
+            WebkitTextStroke: "5px black",
+            textShadow: "0 6px 14px black",
+            marginTop: height * 0.01,
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
+          {songTitle}
+        </div>
+        {metricLabel && (
+          <div
+            style={{
+              fontFamily: rankFontFamily,
+              fontSize: width * 0.075,
+              color: isFinal ? "#FFD700" : "#39FF14",
+              WebkitTextStroke: "4px black",
+              textShadow: "0 5px 12px black",
+              marginTop: height * 0.012,
+            }}
+          >
+            {compactMetric(metricLabel)}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
@@ -661,8 +697,14 @@ const RankingSegment: React.FC<
   const popupLocalFrame = frame - (clipDurationInFrames - followPopupFrames);
   const showFollowPopup = rank === 2 && popupLocalFrame >= 0;
 
+  // The active title lands in its row halfway through the card's exit.
+  const titleLandsAt =
+    cardDelayFrames + Math.round(CARD_HOLD_SECONDS * fps) + Math.round((CARD_EXIT_SECONDS * fps) / 2);
+  const activeTitleVisible = frame >= titleLandsAt;
+
   // Music video in the top half; the bottom half is the GTA gameplay layer
-  // RankingCountdown runs under the whole video.
+  // RankingCountdown runs under the whole video. The list and pop-ups sit
+  // over both.
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "50%", overflow: "hidden", backgroundColor: "black" }}>
@@ -680,9 +722,20 @@ const RankingSegment: React.FC<
           }}
         />
       </div>
+      {/* Lighter scrim over the gameplay so rows 3-5 stay readable on it */}
+      <div
+        style={{
+          position: "absolute",
+          top: "50%",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.45) 100%)",
+        }}
+      />
 
       <Header artistName={artistName} sourceBadge={sourceBadge} disclaimer={disclaimer} />
-      <ScoreboardSidebar activeRank={rank} segments={allSegments} />
+      <ScoreboardSidebar activeRank={rank} segments={allSegments} activeTitleVisible={activeTitleVisible} />
 
       {frame >= cardDelayFrames && !showFollowPopup && (
         <NowPlayingCard rank={rank} songTitle={songTitle} metricLabel={metricLabel} frame={frame - cardDelayFrames} />

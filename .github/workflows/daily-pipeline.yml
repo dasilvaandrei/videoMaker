@@ -18,7 +18,18 @@ name: Daily ranking video pipeline
 on:
   schedule:
     - cron: "17 */3 * * *" # every 3 hours; :17 avoids GitHub's busy top-of-hour queue
-  workflow_dispatch: {} # manual trigger, e.g. to catch up after a gap
+  workflow_dispatch: # manual trigger, e.g. to catch up after a gap
+    inputs:
+      artist:
+        description: "Optional: make this run's ranking for this artist (exact name from artists.json)"
+        required: false
+        default: ""
+      source:
+        description: "Ranking source when an artist is given"
+        required: false
+        default: "spotify"
+        type: choice
+        options: [spotify, youtube]
 
 # A late run and the next on-time one could otherwise overlap and pick or
 # publish the same video. Queue instead of cancelling a run mid-upload.
@@ -100,6 +111,8 @@ jobs:
       - name: Run daily pipeline
         working-directory: worker
         env:
+          FORCE_ARTIST: ${{ inputs.artist }}
+          FORCE_SOURCE: ${{ inputs.source }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
