@@ -108,13 +108,14 @@ const FollowPopup: React.FC<{ frame: number }> = ({ frame }) => {
   });
   const opacity = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" });
 
-  // Centred on the whole screen, like the song cards, so both halves keep
-  // playing around it.
+  // Centred on the whole screen, like the song cards, with the screen
+  // dimmed behind it so the list's titles don't show through around it.
   return (
     <div
       style={{
         position: "absolute",
         inset: 0,
+        backgroundColor: `rgba(0,0,0,${0.6 * opacity})`,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
