@@ -359,21 +359,24 @@ export async function runDailyPipeline() {
     console.error("Storage cleanup failed:", err instanceof Error ? err.message : err);
   }
 
-  // A day that produces zero published videos on either platform means
+  // A run that publishes zero YouTube videos means
   // something broke (a source API change, every clip download failing —
   // see the Calvin Harris / yt-dlp "Sign in to confirm you're not a bot"
   // incident this caught, or a rotated TikTok token) — throwing here
   // fails the GitHub Actions run, which triggers GitHub's own
   // run-failure email, instead of every step's own try/catch silently
   // swallowing the problem and this logging "complete" for a day that
-  // actually published nothing on that platform.
+  // actually published nothing.
   if (publishedCount === 0) {
     throw new Error("Daily pipeline produced zero published YouTube videos — see logs above for which step failed.");
   }
+  // TikTok is a manual inbox-draft side channel, so it only warns: a full
+  // inbox ("spam_risk_too_many_pending_share") or a stale token shouldn't
+  // mark a run red when YouTube posted fine. The ::warning:: line shows up
+  // on the GitHub Actions run page.
   if (tiktokSentCount === 0) {
-    throw new Error(
-      `Daily pipeline sent zero videos to the TikTok inbox${tiktokError ? `: ${tiktokError instanceof Error ? tiktokError.message : tiktokError}` : ""}`
-    );
+    const reason = tiktokError ? `: ${tiktokError instanceof Error ? tiktokError.message : tiktokError}` : "";
+    console.log(`::warning::Sent zero videos to the TikTok inbox${reason}`);
   }
   if (cleanupError) {
     throw new Error(
