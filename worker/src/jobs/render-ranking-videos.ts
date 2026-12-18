@@ -123,6 +123,10 @@ async function withRetry<T>(fn: () => Promise<T>, attempts = 2): Promise<T> {
   throw lastErr;
 }
 
+// #1's title shows as "???" so viewers comment their guess; the answer
+// goes in the next video's description (publish-post.ts).
+const MYSTERY_NUMBER_ONE = true;
+
 export async function renderRankingVideos() {
   const { data: videos, error } = await supabase
     .from("ranking_videos")
@@ -279,6 +283,7 @@ export async function renderRankingVideos() {
             sponsorAssetType: sponsor?.assetType ?? null,
             sponsorBgLoopSrc: sponsorBgLoopSignedUrl,
             segments,
+            mysteryNumberOne: MYSTERY_NUMBER_ONE,
           },
           outputPath
         )
@@ -314,7 +319,12 @@ export async function renderRankingVideos() {
 
       const { error: readyError } = await supabase
         .from("ranking_videos")
-        .update({ storage_path: objectPath, youtube_storage_path: youtubeObjectPath, render_status: "ready" })
+        .update({
+          storage_path: objectPath,
+          youtube_storage_path: youtubeObjectPath,
+          render_status: "ready",
+          mystery_number_one: MYSTERY_NUMBER_ONE,
+        })
         .eq("id", video.id);
       if (readyError) throw readyError;
 

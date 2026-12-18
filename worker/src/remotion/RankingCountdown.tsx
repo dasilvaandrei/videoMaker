@@ -68,6 +68,10 @@ export type RankingCountdownProps = {
   gameplayLoopSeconds?: number | null;
   // Ordered 5 -> 1, i.e. playback order (the reveal builds to #1).
   segments: RankingSegmentData[];
+  // Hides #1's title as "???" (card and list) so viewers comment their
+  // guess; publish-post.ts puts the answer in the next video's caption.
+  // The #1 clip still plays, so fans can recognise it.
+  mysteryNumberOne?: boolean | null;
   // Affiliate sponsor segment (see config/sponsors.ts), inserted after
   // song #4. null/undefined skips it entirely — no sponsor active yet,
   // or this ranking's rotation didn't pick one.
@@ -585,6 +589,8 @@ export const CARD_EXIT_SECONDS = 0.35;
 // The current song, popped up in the middle of the whole screen: a giant
 // rank number, the song title and its view/stream count. After
 // CARD_HOLD_SECONDS it shrinks and slides into its row on the list.
+const MYSTERY_TITLE = "???";
+
 const NowPlayingCard: React.FC<{ rank: number; songTitle: string; metricLabel: string | null; frame: number }> = ({
   rank,
   songTitle,
@@ -671,6 +677,20 @@ const NowPlayingCard: React.FC<{ rank: number; songTitle: string; metricLabel: s
             }}
           >
             {compactMetric(metricLabel)}
+          </div>
+        )}
+        {songTitle === MYSTERY_TITLE && (
+          <div
+            style={{
+              fontFamily: rankFontFamily,
+              fontSize: width * 0.07,
+              color: "white",
+              WebkitTextStroke: "4px black",
+              textShadow: "0 5px 12px black",
+              marginTop: height * 0.012,
+            }}
+          >
+            COMMENT YOUR GUESS 👇
           </div>
         )}
       </div>
@@ -778,15 +798,19 @@ export const RankingCountdown: React.FC<RankingCountdownProps> = ({
   introText,
   gameplayLoopSrc,
   gameplayLoopSeconds,
-  segments,
+  segments: rawSegments,
   sponsorName,
   sponsorVoSrc,
   sponsorVoDurationSeconds,
   sponsorAssetUrls,
   sponsorAssetType,
   sponsorBgLoopSrc,
+  mysteryNumberOne,
 }) => {
   const { fps } = useVideoConfig();
+  const segments = mysteryNumberOne
+    ? rawSegments.map((s) => (s.rank === 1 ? { ...s, songTitle: MYSTERY_TITLE } : s))
+    : rawSegments;
 
   // The video opens straight on song #5 at full volume; the hook is text
   // only, and #5's card waits until the hook is off screen.

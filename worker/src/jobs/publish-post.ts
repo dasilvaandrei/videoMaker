@@ -23,6 +23,7 @@
 
 import { uploadYoutubeVideo } from "../lib/youtube.js";
 import { supabase } from "../lib/supabase.js";
+import { displaySongTitle } from "../lib/songTitle.js";
 
 const MEDIA_BUCKET = "media";
 const SIGNED_URL_TTL_SECONDS = 60 * 10;
@@ -41,7 +42,56 @@ interface EligibleVideo {
   caption: string | null;
   hashtags: string[] | null;
   created_at: string;
+  mystery_number_one: boolean;
 }
+
+function oneOf<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null;
+  return Array.isArray(value) ? value[0] ?? null : value;
+}
+
+interface LastPostRow {
+  ranking_videos:
+    | { mystery_number_one: boolean; ranking_id: string }
+    | { mystery_number_one: boolean; ranking_id: string }[]
+    | null;
+}
+
+interface NumberOneRow {
+  songs: { title: string } | { title: string }[] | null;
+  rankings: { artists: { name: string } | { name: string }[] | null } | { artists: { name: string } | { name: string }[] | null }[] | null;
+}
+
+// Videos rendered with #1 hidden as "???" promise the answer in the next
+// video's description. Returns that answer line when the most recently
+// published YouTube video was one of those, otherwise null.
+async function previousNumberOneReveal(accountId: string): Promise<string | null> {
+  const { data: lastPost, error } = await supabase
+    .from("posts")
+    .select("ranking_videos(mystery_number_one, ranking_id)")
+    .eq("platform_account_id", accountId)
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(1)
+    .maybeSingle<LastPostRow>();
+  if (error) throw error;
+  const lastVideo = oneOf(lastPost?.ranking_videos);
+  if (!lastVideo?.mystery_number_one) return null;
+
+  const { data: item, error: itemError } = await supabase
+    .from("ranking_items")
+    .select("songs(title), rankings(artists(name))")
+    .eq("ranking_id", lastVideo.ranking_id)
+    .eq("rank", 1)
+    .maybeSingle<NumberOneRow>();
+  if (itemError) throw itemError;
+  const title = oneOf(item?.songs)?.title;
+  const artistName = oneOf(oneOf(item?.rankings)?.artists)?.name ?? "";
+  if (!title) return null;
+  return `✅ Last video's #1 was "${displaySongTitle(title, artistName)}" by ${artistName}. Did you guess it?`;
+}
+
+const GUESS_PROMPT = "🤔 Comment your guess for #1! The answer is in the next video's description.";
 
 export interface PublishOptions {
   onlyRankingVideoId?: string;
@@ -80,7 +130,7 @@ export async function publishApprovedClips(options: PublishOptions = {}): Promis
   // the newest ones.
   const { data: videos, error: videosError } = await supabase
     .from("ranking_videos")
-    .select("id, storage_path, youtube_storage_path, title, caption, hashtags, created_at")
+    .select("id, storage_path, youtube_storage_path, title, caption, hashtags, created_at, mystery_number_one")
     .eq("render_status", "ready")
     .not("storage_path", "is", null)
     .order("created_at", { ascending: true })
@@ -151,7 +201,15 @@ export async function publishApprovedClips(options: PublishOptions = {}): Promis
       if (!videoRes.ok) throw new Error(`failed to fetch rendered video: ${videoRes.status}`);
       const videoBuffer = Buffer.from(await videoRes.arrayBuffer());
 
-      const description = [video.caption, (video.hashtags ?? []).map((h) => `#${h.replace(/^#/, "")}`).join(" ")]
+      // Answer to the last video's hidden #1 goes first, where it shows
+      // without expanding the description, then this video's own ask.
+      const reveal = await previousNumberOneReveal(account.id);
+      const description = [
+        reveal,
+        video.mystery_number_one ? GUESS_PROMPT : null,
+        video.caption,
+        (video.hashtags ?? []).map((h) => `#${h.replace(/^#/, "")}`).join(" "),
+      ]
         .filter(Boolean)
         .join("\n\n");
 
