@@ -516,12 +516,36 @@ const ScoreboardSidebar: React.FC<{
                 {segment.songTitle}
               </div>
             )}
+            {isRevealed && segment && rowCount(segment.metricLabel) && (
+              // Just the number ("450M") — the header already says whether
+              // it's views or streams, and the word would crowd the title.
+              <span
+                style={{
+                  flexShrink: 0,
+                  fontFamily: rankFontFamily,
+                  fontSize: width * 0.075,
+                  color: n === 1 ? "#FFD700" : "#39FF14",
+                  WebkitTextStroke: "4px black",
+                  textShadow: "0 4px 10px black",
+                  lineHeight: 1,
+                }}
+              >
+                {rowCount(segment.metricLabel)}
+              </span>
+            )}
           </div>
         );
       })}
     </>
   );
 };
+
+// The compact count without its unit ("450M VIEWS" -> "450M") for the list
+// rows; null when there's no number (old Last.fm rankings, personal notes).
+function rowCount(label: string | null | undefined): string | null {
+  if (!label || !/^\d/.test(label.trim())) return null;
+  return compactMetric(label).split(" ")[0];
+}
 
 // "503,559,013 views" -> "503M VIEWS". Anything without a number (a
 // personal ranking's note) is shown as-is.
