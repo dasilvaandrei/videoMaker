@@ -9,16 +9,19 @@ name: Daily ranking video pipeline
 # YouTube — no human review step, by explicit choice (see
 # run-daily-pipeline.ts's comment for how to add a review gate back).
 #
-# GitHub delays scheduled runs by hours and sometimes skips them, so
-# there are more slots than videos we want: run-daily-pipeline.ts stops
+# Started by Supabase pg_cron, not GitHub's own `schedule:` (which ran
+# only 1-4 of 8 slots a day, hours late). The job 'daily-pipeline-dispatch'
+# calls private.trigger_daily_pipeline() at "17 */3 * * *" UTC, which
+# POSTs a workflow_dispatch using the GitHub token in Supabase Vault
+# (github_dispatch_token) — see
+# supabase/migrations/20261218000000_pipeline_cron_trigger.sql. If runs
+# stop appearing, check that token hasn't expired first.
+#
+# There are more slots than videos we want: run-daily-pipeline.ts stops
 # at MAX_UPLOADS_PER_DAY (6, the YouTube quota limit) per 24 hours and
 # the extra slots exit straight away.
-#
-# GitHub Actions cron is UTC-only and doesn't shift for daylight saving.
 on:
-  schedule:
-    - cron: "17 */3 * * *" # every 3 hours; :17 avoids GitHub's busy top-of-hour queue
-  workflow_dispatch: # manual trigger, e.g. to catch up after a gap
+  workflow_dispatch: # fired by Supabase pg_cron every 3h; also manual
     inputs:
       artist:
         description: "Optional: make this run's ranking for this artist (exact name from artists.json)"
