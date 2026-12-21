@@ -371,3 +371,34 @@ export async function uploadYoutubeVideo(
     actualPrivacyStatus: responseBody.status?.privacyStatus as string,
   };
 }
+
+// Polls (1 quota unit each, API key) until YouTube finishes processing an
+// upload — a thumbnail set before then may not stick on a Short. Returns
+// false if it's still processing after maxWaitMs.
+export async function waitForProcessing(videoId: string, maxWaitMs = 5 * 60_000): Promise<boolean> {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
+    const url = new URL(`${DATA_API_BASE}/videos`);
+    url.search = new URLSearchParams({ key: apiKey(), id: videoId, part: "status" }).toString();
+    const res = await fetch(url);
+    const body = await res.json();
+    if (res.ok && body.items?.[0]?.status?.uploadStatus === "processed") return true;
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
+  return false;
+}
+
+// Sets a custom thumbnail (thumbnails.set, ~50 quota units). Needs a
+// phone-verified channel.
+export async function setYoutubeThumbnail(videoId: string, image: Buffer, contentType = "image/jpeg"): Promise<void> {
+  const accessToken = await getAccessToken();
+  const res = await fetch(
+    `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": contentType, "Content-Length": String(image.length) },
+      body: new Uint8Array(image),
+    }
+  );
+  if (!res.ok) throw new Error(`YouTube thumbnail set failed: ${res.status} ${await res.text()}`);
+}

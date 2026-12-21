@@ -9,8 +9,9 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
-import { renderMedia, selectComposition } from "@remotion/renderer";
+import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import type { RankingCountdownProps } from "./RankingCountdown.js";
+import type { RankingThumbnailProps } from "./RankingThumbnail.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -91,4 +92,13 @@ export async function renderRankingCountdown(
     // generous timeout means most transient slowness never needs a retry.
     timeoutInMilliseconds: 120_000,
   });
+}
+
+// YouTube custom thumbnail (see RankingThumbnail.tsx) as a JPEG — well
+// under thumbnails.set's size limit at 1080x1920.
+export async function renderThumbnail(props: RankingThumbnailProps, outputPath: string): Promise<void> {
+  const serveUrl = await getBundleLocation();
+  const inputProps: Record<string, unknown> = { ...props };
+  const composition = await selectComposition({ serveUrl, id: "RankingThumbnail", inputProps });
+  await renderStill({ composition, serveUrl, output: outputPath, inputProps, imageFormat: "jpeg", jpegQuality: 85 });
 }

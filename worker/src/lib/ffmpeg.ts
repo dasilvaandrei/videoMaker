@@ -70,3 +70,9 @@ export async function probeDurationSeconds(filePath: string): Promise<number | n
     return null;
   }
 }
+
+// Saves the video's last frame as a JPEG (the thumbnail's background —
+// the full top-5 list is on screen there).
+export async function extractLastFrame(videoPath: string, outputPath: string): Promise<void> {
+  await execFileAsync("ffmpeg", ["-y", "-v", "error", "-sseof", "-0.3", "-i", videoPath, "-frames:v", "1", "-q:v", "3", outputPath]);
+}

@@ -21,7 +21,12 @@
 // against this account's real upload response (see actualPrivacyStatus
 // logged below) before wiring that up, not assumed.
 
-import { uploadYoutubeVideo } from "../lib/youtube.js";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setYoutubeThumbnail, uploadYoutubeVideo, waitForProcessing } from "../lib/youtube.js";
+import { extractLastFrame } from "../lib/ffmpeg.js";
+import { renderThumbnail } from "../remotion/render.js";
 import { supabase } from "../lib/supabase.js";
 import { displaySongTitle } from "../lib/songTitle.js";
 
@@ -89,6 +94,30 @@ async function previousNumberOneReveal(accountId: string): Promise<string | null
   const artistName = oneOf(oneOf(item?.rankings)?.artists)?.name ?? "";
   if (!title) return null;
   return `✅ Last video's #1 was "${displaySongTitle(title, artistName)}" by ${artistName}. Did you guess it?`;
+}
+
+// Custom thumbnail: the video's last frame (full list, "???" at #1 on
+// mystery videos) plus a guess banner. Waits for processing first, since
+// a thumbnail set earlier may not stick on a Short. A failure here only
+// warns — the video itself is already up.
+async function addThumbnail(videoId: string, videoBuffer: Buffer, mystery: boolean): Promise<void> {
+  const dir = await mkdtemp(join(tmpdir(), "thumb-"));
+  try {
+    const videoPath = join(dir, "video.mp4");
+    const framePath = join(dir, "frame.jpg");
+    const thumbPath = join(dir, "thumb.jpg");
+    await writeFile(videoPath, videoBuffer);
+    await extractLastFrame(videoPath, framePath);
+    const frameSrc = `data:image/jpeg;base64,${(await readFile(framePath)).toString("base64")}`;
+    await renderThumbnail({ frameSrc, bannerText: mystery ? "CAN YOU GUESS #1? 🤔" : null }, thumbPath);
+    if (!(await waitForProcessing(videoId))) console.warn(`${videoId} still processing after 5 min — setting thumbnail anyway`);
+    await setYoutubeThumbnail(videoId, await readFile(thumbPath));
+    console.log(`set custom thumbnail on ${videoId}`);
+  } catch (err) {
+    console.log(`::warning::Couldn't set thumbnail on ${videoId}: ${err instanceof Error ? err.message : err}`);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 }
 
 const GUESS_PROMPT = "🤔 Comment your guess for #1! The answer is in the next video's description.";
@@ -232,6 +261,7 @@ export async function publishApprovedClips(options: PublishOptions = {}): Promis
       if (updateError) throw updateError;
 
       publishedCount++;
+      await addThumbnail(videoId, videoBuffer, video.mystery_number_one);
       console.log(
         `published ${video.id} -> https://youtube.com/watch?v=${videoId} (actual privacyStatus=${actualPrivacyStatus})`
       );
