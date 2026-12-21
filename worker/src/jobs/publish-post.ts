@@ -26,7 +26,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setYoutubeThumbnail, uploadYoutubeVideo, waitForProcessing } from "../lib/youtube.js";
 import { extractLastFrame } from "../lib/ffmpeg.js";
-import { renderThumbnail } from "../remotion/render.js";
+import { THUMBNAIL_FOLDER } from "./upload-thumbnails.js";
 import { supabase } from "../lib/supabase.js";
 import { displaySongTitle } from "../lib/songTitle.js";
 
@@ -96,22 +96,38 @@ async function previousNumberOneReveal(accountId: string): Promise<string | null
   return `✅ Last video's #1 was "${displaySongTitle(title, artistName)}" by ${artistName}. Did you guess it?`;
 }
 
-// Custom thumbnail: the video's last frame (full list, "???" at #1 on
-// mystery videos) plus a guess banner. Waits for processing first, since
-// a thumbnail set earlier may not stick on a Short. A failure here only
-// warns — the video itself is already up.
-async function addThumbnail(videoId: string, videoBuffer: Buffer, mystery: boolean): Promise<void> {
+// Custom thumbnail: one of the images in Storage thumbnails/ (synced from
+// the repo's thumbnails/ folder by upload-thumbnails.ts), picked at random;
+// falls back to the video's last frame if there are none. Waits for
+// processing first, since a thumbnail set earlier may not stick on a
+// Short. A failure here only warns — the video itself is already up.
+async function pickThumbnail(videoBuffer: Buffer, dir: string): Promise<Buffer> {
+  const { data: files, error } = await supabase.storage.from(MEDIA_BUCKET).list(THUMBNAIL_FOLDER, { limit: 1000 });
+  const images = (files ?? []).filter((f) => /\.jpe?g$/i.test(f.name));
+  if (!error && images.length > 0) {
+    const pick = images[Math.floor(Math.random() * images.length)];
+    const { data, error: downloadError } = await supabase.storage
+      .from(MEDIA_BUCKET)
+      .download(`${THUMBNAIL_FOLDER}/${pick.name}`);
+    if (!downloadError && data) {
+      console.log(`thumbnail: ${pick.name}`);
+      return Buffer.from(await data.arrayBuffer());
+    }
+  }
+  console.warn("no thumbnail images available — using the video's last frame");
+  const videoPath = join(dir, "video.mp4");
+  const framePath = join(dir, "frame.jpg");
+  await writeFile(videoPath, videoBuffer);
+  await extractLastFrame(videoPath, framePath);
+  return readFile(framePath);
+}
+
+async function addThumbnail(videoId: string, videoBuffer: Buffer): Promise<void> {
   const dir = await mkdtemp(join(tmpdir(), "thumb-"));
   try {
-    const videoPath = join(dir, "video.mp4");
-    const framePath = join(dir, "frame.jpg");
-    const thumbPath = join(dir, "thumb.jpg");
-    await writeFile(videoPath, videoBuffer);
-    await extractLastFrame(videoPath, framePath);
-    const frameSrc = `data:image/jpeg;base64,${(await readFile(framePath)).toString("base64")}`;
-    await renderThumbnail({ frameSrc, bannerText: mystery ? "CAN YOU GUESS #1? 🤔" : null }, thumbPath);
+    const image = await pickThumbnail(videoBuffer, dir);
     if (!(await waitForProcessing(videoId))) console.warn(`${videoId} still processing after 5 min — setting thumbnail anyway`);
-    await setYoutubeThumbnail(videoId, await readFile(thumbPath));
+    await setYoutubeThumbnail(videoId, image);
     console.log(`set custom thumbnail on ${videoId}`);
   } catch (err) {
     console.log(`::warning::Couldn't set thumbnail on ${videoId}: ${err instanceof Error ? err.message : err}`);
@@ -261,7 +277,7 @@ export async function publishApprovedClips(options: PublishOptions = {}): Promis
       if (updateError) throw updateError;
 
       publishedCount++;
-      await addThumbnail(videoId, videoBuffer, video.mystery_number_one);
+      await addThumbnail(videoId, videoBuffer);
       console.log(
         `published ${video.id} -> https://youtube.com/watch?v=${videoId} (actual privacyStatus=${actualPrivacyStatus})`
       );

@@ -7,3 +7,5 @@ node_modules/
 supabase/.temp/
 worker/dist/
 apps/*/.next/
+# Thumbnail source images (synced to Storage by npm run upload-thumbnails)
+/thumbnails/

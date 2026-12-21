@@ -15,7 +15,6 @@ import {
 } from "./RankingCountdown.js";
 import { ChannelIcon } from "./ChannelIcon.js";
 import { ChannelBanner } from "./ChannelBanner.js";
-import { RankingThumbnail } from "./RankingThumbnail.js";
 
 const FPS = 30;
 
@@ -126,15 +125,6 @@ export const RemotionRoot: React.FC = () => {
         width={2560}
         height={1440}
         durationInFrames={1}
-      />
-      <Composition
-        id="RankingThumbnail"
-        component={RankingThumbnail}
-        fps={FPS}
-        width={1080}
-        height={1920}
-        durationInFrames={1}
-        defaultProps={{ frameSrc: "", bannerText: "CAN YOU GUESS #1? 🤔" }}
       />
     </Folder>
   );
