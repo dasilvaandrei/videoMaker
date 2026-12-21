@@ -94,7 +94,14 @@ async function countYoutubeUploadsLast24h(): Promise<number> {
   return count ?? 0;
 }
 
-async function rankingExistsToday(artistName: string, source: RotationSource): Promise<boolean> {
+// No artist gets a second video within this many days, so the same
+// artist never shows up in back-to-back videos.
+const ARTIST_COOLDOWN_DAYS = 7;
+
+// True if the artist already has a ranking (any source) made within the
+// cooldown. Rankings are created when a run picks an artist, so this also
+// covers ones still waiting to render or publish.
+async function artistUsedRecently(artistName: string): Promise<boolean> {
   const { data: artist, error: artistError } = await supabase
     .from("artists")
     .select("id")
@@ -103,33 +110,37 @@ async function rankingExistsToday(artistName: string, source: RotationSource): P
   if (artistError) throw artistError;
   if (!artist) return false;
 
-  const { data: ranking, error } = await supabase
+  const since = new Date(Date.now() - ARTIST_COOLDOWN_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const { count, error } = await supabase
     .from("rankings")
-    .select("id")
+    .select("id", { count: "exact", head: true })
     .eq("artist_id", artist.id)
-    .eq("source", source)
-    .eq("period_label", new Date().toISOString().slice(0, 10))
-    .maybeSingle();
+    .gte("created_at", since);
   if (error) throw error;
-  return ranking !== null;
+  return (count ?? 0) > 0;
 }
 
-// The rotation pair for this period, or the next one that hasn't already
-// run today (when a delayed run and an on-time run share a period).
+// The rotation pair for this period, or the next one whose artist hasn't
+// had a video within ARTIST_COOLDOWN_DAYS. The cycle goes through the
+// whole roster on Spotify, then the whole roster on YouTube — so an
+// artist's two sources sit a full roster apart, not in neighbouring
+// slots (which used to give the same artist two videos in a row).
 async function pickRotationPair<T extends { name: string }>(
   roster: T[]
 ): Promise<{ artistIndex: number; artist: T; source: RotationSource }> {
   const base = rotationPeriodsSinceEpoch();
-  for (let step = 0; ; step++) {
+  const pick = (step: number) => {
     const pairIndex = (base + step) % (roster.length * 2);
-    const artistIndex = Math.floor(pairIndex / 2);
-    const source: RotationSource = pairIndex % 2 === 1 ? "youtube" : "spotify";
-    const artist = roster[artistIndex];
-    if (step >= 10 || !(await rankingExistsToday(artist.name, source))) {
-      return { artistIndex, artist, source };
-    }
-    console.log(`${artist.name} (${source}) already ran today — trying the next pick`);
+    const artistIndex = pairIndex % roster.length;
+    const source: RotationSource = pairIndex >= roster.length ? "youtube" : "spotify";
+    return { artistIndex, artist: roster[artistIndex], source };
+  };
+  for (let step = 0; step < 50; step++) {
+    const candidate = pick(step);
+    if (!(await artistUsedRecently(candidate.artist.name))) return candidate;
+    console.log(`${candidate.artist.name} had a video in the last ${ARTIST_COOLDOWN_DAYS} days — trying the next pick`);
   }
+  return pick(0);
 }
 
 // artists.json is built genre-tag by genre-tag (see
@@ -302,12 +313,11 @@ export async function runDailyPipeline() {
     console.log(`Today's pick: ${artist.name} (${source})${forcedIndex >= 0 ? " [forced]" : ""}`);
 
     let queued = source === "youtube" ? await fetchYoutubeRankings([artist.name]) : await fetchSpotifyRankings([artist.name]);
-    // Fallbacks start half the roster away: their own rotation turns are
-    // far off, so they can't collide with a ranking that already exists.
-    // (Retrying this same artist on the other source wouldn't work — its
-    // other turn is the neighbouring slot, almost always the same UTC day.)
+    // Fallbacks start half the roster away, so their own rotation turns are
+    // far off, and skip anyone inside the artist cooldown.
     for (let k = 0; queued === 0 && k < MAX_FALLBACK_ARTISTS; k++) {
       const fallback = roster[(artistIndex + Math.floor(roster.length / 2) + k) % roster.length];
+      if (await artistUsedRecently(fallback.name)) continue;
       console.log(`${artist.name}: couldn't build a ${source} top 5 — trying ${fallback.name} (spotify)`);
       queued = await fetchSpotifyRankings([fallback.name]);
     }
