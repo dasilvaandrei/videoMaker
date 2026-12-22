@@ -43,6 +43,18 @@ concurrency:
 jobs:
   daily-pipeline:
     runs-on: ubuntu-latest
+    # PO-token provider for yt-dlp (github.com/Brainicism/bgutil-ytdlp-pot-provider).
+    # Since 2026-12-21 YouTube answers every download from GitHub's IPs with
+    # "Sign in to confirm you're not a bot", even with valid cookies (the
+    # same cookies work from a home connection). A PO token proves the
+    # requests come from a real browser environment; the
+    # bgutil-ytdlp-pot-provider plugin (installed with yt-dlp below) asks
+    # this server for one on its default address, 127.0.0.1:4416.
+    services:
+      bgutil-provider:
+        image: brainicism/bgutil-ytdlp-pot-provider
+        ports:
+          - 4416:4416
     steps:
       - uses: actions/checkout@v4
 
@@ -70,7 +82,18 @@ jobs:
       # Deno (below) with nothing to run and every download failing with
       # "Signature solving failed" even once a JS runtime existed.
       - name: Install yt-dlp
-        run: pip install -U "yt-dlp[default]"
+        run: pip install -U "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      # Fail fast (with a clear message) if the token server isn't up,
+      # instead of every clip download failing later with the bot error.
+      - name: Check the PO-token provider is running
+        run: |
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:4416/ping && echo && exit 0
+            sleep 3
+          done
+          echo "::error::bgutil PO-token provider never answered on :4416"
+          exit 1
 
       # yt-dlp needs a JS runtime to execute yt-dlp-ejs's challenge
       # solver against YouTube's signature/"n challenge" (unrelated to
