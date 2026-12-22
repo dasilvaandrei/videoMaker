@@ -15,6 +15,7 @@ import {
 } from "./RankingCountdown.js";
 import { ChannelIcon } from "./ChannelIcon.js";
 import { ChannelBanner } from "./ChannelBanner.js";
+import { BAD_BUNNY_TEST_FRAMES, BadBunnyTest } from "./ArtistHistory/BadBunnyTest.js";
 
 const FPS = 30;
 
@@ -125,6 +126,14 @@ export const RemotionRoot: React.FC = () => {
         width={2560}
         height={1440}
         durationInFrames={1}
+      />
+      <Composition
+        id="ArtistHistory-BadBunnyTest"
+        component={BadBunnyTest}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        durationInFrames={BAD_BUNNY_TEST_FRAMES}
       />
     </Folder>
   );

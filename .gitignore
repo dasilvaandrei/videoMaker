@@ -9,3 +9,5 @@ worker/dist/
 apps/*/.next/
 # Thumbnail source images (synced to Storage by npm run upload-thumbnails)
 /thumbnails/
+# Artist-history media (narration, copyrighted song clips) — generated locally, not committed
+/worker/public/artist-history/
