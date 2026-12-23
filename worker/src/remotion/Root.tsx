@@ -18,6 +18,7 @@ import { ChannelBanner } from "./ChannelBanner.js";
 import { BAD_BUNNY_TEST_FRAMES, BadBunnyTest } from "./ArtistHistory/BadBunnyTest.js";
 import { RobloxShort, robloxShortFrames } from "./RobloxShort/RobloxShort.js";
 import { badBunnyRoblox } from "./RobloxShort/badBunny.js";
+import { theWeekndRoblox } from "./RobloxShort/theWeeknd.js";
 
 const FPS = 30;
 
@@ -145,6 +146,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         durationInFrames={robloxShortFrames(badBunnyRoblox)}
         defaultProps={badBunnyRoblox}
+      />
+      <Composition
+        id="RobloxShort-TheWeeknd"
+        component={RobloxShort}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        durationInFrames={robloxShortFrames(theWeekndRoblox)}
+        defaultProps={theWeekndRoblox}
       />
     </Folder>
   );

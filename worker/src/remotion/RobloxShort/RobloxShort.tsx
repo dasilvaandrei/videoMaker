@@ -30,6 +30,7 @@ export type RobloxShot = {
   end: number;
   rate?: number; // playback speed of the source clip
   zoom?: [number, number]; // slow push-in from → to
+  brightness?: number; // lift a clip that came out too dark (1 = unchanged)
 };
 
 export type RobloxWord = { w: string; s: number; e: number };
@@ -70,7 +71,7 @@ const Shot: React.FC<{ shot: RobloxShot }> = ({ shot }) => {
         src={staticFile(shot.src)}
         muted
         playbackRate={shot.rate ?? 1}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        style={{ width: "100%", height: "100%", objectFit: "cover", filter: shot.brightness ? `brightness(${shot.brightness})` : undefined }}
       />
     </AbsoluteFill>
   );
