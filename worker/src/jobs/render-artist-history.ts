@@ -33,6 +33,15 @@ async function main() {
       resolve: { ...config.resolve, extensionAlias: { ".js": [".js", ".ts", ".tsx"] } },
     }),
   });
+  // The bundle copies all of public/ into the temp dir, so always remove it.
+  try {
+    await render(serveUrl, id, args, framesFlag);
+  } finally {
+    rmSync(serveUrl, { recursive: true, force: true });
+  }
+}
+
+async function render(serveUrl: string, id: string, args: string[], framesFlag: number) {
   const composition = await selectComposition({ serveUrl, id, inputProps: {} });
 
   // Spot-check stills instead of the whole video.

@@ -11,3 +11,4 @@ apps/*/.next/
 /thumbnails/
 # Artist-history media (narration, copyrighted song clips) — generated locally, not committed
 /worker/public/artist-history/
+/worker/public/roblox/
