@@ -44,6 +44,10 @@ export type RobloxShortProps = {
   songAt: number;
   songSeconds: number;
   songLabel: string;
+  /** The song that broke the artist, quiet under the narration until bgUntil. */
+  bgSrc?: string;
+  bgVolume?: number;
+  bgUntil?: number;
 };
 
 /** Total frames: the song ends the video, plus a short tail. */
@@ -167,6 +171,19 @@ export const RobloxShort: React.FC<RobloxShortProps> = (p) => {
         </Sequence>
       ))}
       <Audio src={staticFile(p.voSrc)} />
+      {p.bgSrc && p.bgUntil ? (
+        <Sequence durationInFrames={s2f(p.bgUntil)}>
+          <Audio
+            src={staticFile(p.bgSrc)}
+            volume={(f) =>
+              interpolate(f, [0, 8, s2f(p.bgUntil!) - 12, s2f(p.bgUntil!)], [0, p.bgVolume ?? 0.14, p.bgVolume ?? 0.14, 0], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })
+            }
+          />
+        </Sequence>
+      ) : null}
       <Captions words={p.words} stopAt={p.titleAt} />
       <Sequence from={s2f(p.titleAt)}>
         <TitleReveal title={p.title} songLabel={p.songLabel} />

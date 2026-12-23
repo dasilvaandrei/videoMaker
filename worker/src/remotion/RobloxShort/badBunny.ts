@@ -1,8 +1,14 @@
 // Bad Bunny Roblox Short (test #1). Media lives in public/roblox/bad-bunny/
-// (gitignored): shot0-3.mp4 from Higgsfield (Seedream stills animated with
-// Grok Video Lite), vo.mp3 from ElevenLabs, song.mp4 = "DtMF" (official visualizer, 1:24.3–1:29.8, the most-replayed part).
-// Word timings come from the ElevenLabs take; "Baha" is the phonetic
-// spelling the voice needed, shown on screen as "Baja".
+// (gitignored):
+//  - shot0-3.mp4, shot-sign.mp4: Higgsfield Seedream stills in a real
+//    Roblox-screenshot look (R6 avatar, flat face decal, low-poly parts),
+//    animated with Grok Video Lite using stiff R6-style motion.
+//  - vo.mp3: ElevenLabs "Adam", one take, with the long pauses between
+//    sentences cut down to a breath (word timings shifted to match).
+//    Phonetic spellings for the voice: Vega Baha, Dee-less, D.J. Lwee-ahn.
+//  - bg.m4a: "Diles" (2016), the SoundCloud song that got him signed,
+//    quiet under the narration until "You just made…".
+//  - song.mp4: "DtMF" (official visualizer, 1:24.3–1:29.8, the most-replayed part).
 
 import type { RobloxShortProps } from "./RobloxShort.js";
 
@@ -10,24 +16,31 @@ const D = "roblox/bad-bunny";
 
 export const badBunnyRoblox: RobloxShortProps = {
   shots: [
-    { src: `${D}/shot0.mp4`, start: 0, end: 6.2, rate: 0.97 },
-    { src: `${D}/shot1.mp4`, start: 6.2, end: 10.7 },
-    { src: `${D}/shot2.mp4`, start: 10.7, end: 14.6, rate: 1.5 },
-    { src: `${D}/shot3.mp4`, start: 14.6, end: 20.65 },
-    { src: `${D}/shot3.mp4`, start: 20.65, end: 26.4, rate: 0.9, zoom: [1.12, 1.35] },
+    { src: `${D}/shot0.mp4`, start: 0, end: 6.5, rate: 0.93 },
+    { src: `${D}/shot1.mp4`, start: 6.5, end: 10.1 },
+    { src: `${D}/shot-sign.mp4`, start: 10.1, end: 13.75 },
+    { src: `${D}/shot2.mp4`, start: 13.75, end: 16.0, rate: 1.5 },
+    { src: `${D}/shot3.mp4`, start: 16.0, end: 20.7 },
+    { src: `${D}/shot3.mp4`, start: 20.7, end: 26.6, rate: 0.9, zoom: [1.12, 1.4] },
   ],
   voSrc: `${D}/vo.mp3`,
   words: [
-    {w:"In",s:0.00,e:0.13}, {w:"this",s:0.16,e:0.29}, {w:"town,",s:0.34,e:0.82}, {w:"there's",s:1.03,e:1.24}, {w:"a",s:1.28,e:1.30}, {w:"kid",s:1.33,e:1.59}, {w:"bagging",s:1.74,e:2.06}, {w:"groceries",s:2.10,e:2.59}, {w:"at",s:2.87,e:3.01}, {w:"a",s:3.04,e:3.08}, {w:"supermarket",s:3.11,e:3.70}, {w:"in",s:3.85,e:4.00}, {w:"Vega",s:4.08,e:4.32}, {w:"Baja,",s:4.35,e:4.88}, {w:"Puerto",s:4.98,e:5.22}, {w:"Rico.",s:5.28,e:5.84},
-    {w:"On",s:6.28,e:6.42}, {w:"his",s:6.47,e:6.57}, {w:"breaks,",s:6.62,e:7.16}, {w:"he",s:7.37,e:7.45}, {w:"makes",s:7.51,e:7.69}, {w:"songs",s:7.72,e:8.01}, {w:"on",s:8.05,e:8.12}, {w:"his",s:8.16,e:8.26}, {w:"phone",s:8.29,e:8.72}, {w:"and",s:8.84,e:9.02}, {w:"posts",s:9.08,e:9.36}, {w:"them",s:9.38,e:9.50}, {w:"online.",s:9.54,e:10.18},
-    {w:"One",s:10.79,e:10.98}, {w:"night,",s:11.02,e:11.47}, {w:"a",s:11.60,e:11.66}, {w:"song",s:11.76,e:12.02}, {w:"blows",s:12.09,e:12.34}, {w:"up.",s:12.41,e:12.76}, {w:"Millions",s:13.14,e:13.54}, {w:"of",s:13.57,e:13.63}, {w:"plays.",s:13.69,e:14.33},
-    {w:"Seven",s:14.71,e:14.96}, {w:"years",s:15.01,e:15.19}, {w:"later,",s:15.24,e:15.69}, {w:"he's",s:15.96,e:16.16}, {w:"the",s:16.20,e:16.27}, {w:"most",s:16.32,e:16.51}, {w:"streamed",s:16.56,e:16.94}, {w:"artist",s:17.00,e:17.33}, {w:"on",s:17.39,e:17.50}, {w:"the",s:17.53,e:17.60}, {w:"planet.",s:17.64,e:18.14},
-    {w:"You",s:18.47,e:18.60}, {w:"just",s:18.67,e:18.83}, {w:"made...",s:18.88,e:19.35}, {w:"Bad",s:19.74,e:19.99}, {w:"Bunny.",s:20.05,e:20.62},
+    {w:"In",s:0.00,e:0.12}, {w:"this",s:0.16,e:0.30}, {w:"town,",s:0.36,e:0.74}, {w:"Vega",s:0.79,e:1.07}, {w:"Baja,",s:1.14,e:1.58}, {w:"Puerto",s:1.62,e:1.87}, {w:"Rico,",s:1.92,e:2.40}, {w:"there's",s:2.51,e:2.72},
+    {w:"a",s:2.74,e:2.76}, {w:"kid",s:2.81,e:3.01}, {w:"named",s:3.06,e:3.37}, {w:"Benito",s:3.44,e:3.84}, {w:"bagging",s:3.95,e:4.32}, {w:"groceries",s:4.37,e:4.83}, {w:"at",s:4.88,e:4.95}, {w:"the",s:4.99,e:5.06},
+    {w:"Econo",s:5.14,e:5.53}, {w:"supermarket,",s:5.60,e:6.34}, {w:"and",s:6.58,e:6.72}, {w:"on",s:6.78,e:6.87}, {w:"his",s:6.92,e:7.01}, {w:"breaks",s:7.06,e:7.35}, {w:"he's",s:7.38,e:7.51}, {w:"writing",s:7.55,e:7.81},
+    {w:"songs",s:7.87,e:8.26}, {w:"and",s:8.29,e:8.41}, {w:"uploading",s:8.49,e:8.96}, {w:"them",s:9.01,e:9.16}, {w:"to",s:9.22,e:9.28}, {w:"SoundCloud.",s:9.33,e:10.11}, {w:"Then",s:10.14,e:10.31}, {w:"one",s:10.38,e:10.54},
+    {w:"of",s:10.57,e:10.61}, {w:"them,",s:10.65,e:10.87}, {w:"Diles,",s:10.94,e:11.55}, {w:"gets",s:11.70,e:11.88}, {w:"him",s:11.91,e:12.00}, {w:"signed",s:12.07,e:12.42}, {w:"by",s:12.46,e:12.57}, {w:"DJ",s:12.63,e:13.01},
+    {w:"Luian,",s:13.04,e:13.75}, {w:"and",s:13.76,e:13.89}, {w:"just",s:13.94,e:14.09}, {w:"four",s:14.13,e:14.34}, {w:"years",s:14.39,e:14.61}, {w:"later",s:14.67,e:14.88}, {w:"he's",s:14.92,e:15.05}, {w:"the",s:15.09,e:15.16},
+    {w:"most",s:15.20,e:15.39}, {w:"streamed",s:15.42,e:15.79}, {w:"artist",s:15.85,e:16.15}, {w:"on",s:16.20,e:16.29}, {w:"Spotify,",s:16.34,e:17.01}, {w:"on",s:17.06,e:17.18}, {w:"the",s:17.21,e:17.28}, {w:"entire",s:17.34,e:17.74},
+    {w:"planet.",s:17.79,e:18.26}, {w:"You",s:18.32,e:18.43}, {w:"just",s:18.48,e:18.61}, {w:"made...",s:18.66,e:19.24}, {w:"Bad",s:19.77,e:20.03}, {w:"Bunny.",s:20.09,e:20.63},
   ],
   title: "Bad Bunny",
-  titleAt: 19.74,
+  titleAt: 19.77,
   songSrc: `${D}/song.mp4`,
-  songAt: 20.65,
+  songAt: 20.7,
   songSeconds: 5.5,
   songLabel: "DtMF",
+  bgSrc: `${D}/bg.m4a`,
+  bgVolume: 0.13,
+  bgUntil: 18.25,
 };
