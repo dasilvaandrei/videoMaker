@@ -1,193 +1,1191 @@
 {
-  "_readme": "Roblox origin Shorts, made in this order. See worker/roblox/README.md. Each script is spoken as written (respellings included) and must end with 'Congratulations, you just made... <Artist>.' 'display' maps spoken words (exactly as they appear in the script, punctuation included) back to the real spelling for captions. Each shot starts on the word that begins its 'from' phrase; the last shot is the finale and runs to the end. Song starts are seconds into the YouTube video (the heatmap's most-replayed part for 'biggest').",
+  "_readme": "Roblox origin Shorts, made in this order. See worker/roblox/README.md. Each script is spoken as written (respellings included) and must end with 'Congratulations, you just made... <Artist>.' 'display' maps spoken words (exactly as they appear in the script, punctuation included) back to the real spelling for captions. Each shot starts on the word that begins its 'from' phrase; the last shot is the finale and runs to the end. 'background' is the one track that plays quietly under every Short's narration (until 'Congratulations'); 'biggest' starts at the heatmap's most-replayed part and plays 5.5 s. 'breakout' is kept for reference only (no longer played).",
+  "background": {
+    "title": "Backrooms: Dreamcore (Liminal Files, Sad Face Prince)",
+    "youtubeId": "kGT2Kr4L72k",
+    "start": 0,
+    "volume": 0.16
+  },
   "entries": [
     {
       "slug": "drake",
       "artist": "Drake",
-      "voice": { "engine": "elevenlabs", "id": "nPczCjzI2devNBz1zQrb", "name": "Brian" },
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "nPczCjzI2devNBz1zQrb",
+        "name": "Brian"
+      },
       "script": "In this town, Toronto, there's a teen actor named Aubrey playing Jimmy, the kid in the wheelchair on Degrassi. Off set, he spends his TV money on mixtapes nobody buys. Then Lil Wayne hears one and takes him on tour, and Best I Ever Had climbs to number two with no label at all. Congratulations, you just made... Drake.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small confident smile, short beard decal). Light brown skin color. Short black buzz-cut hair accessory. Plain white t-shirt texture with a red varsity jacket, dark jeans. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits in a simple gray wheelchair in a low-poly high school hallway with blue lockers, while a blocky Roblox camera crew with a big boom mic and a film camera on a tripod films him. Default Roblox lighting with hard shadows, third-person game camera. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar rolls the wheelchair forward with stiff rigid block arms while the blocky camera crew follows him down the hallway. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Off set", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a tiny low-poly bedroom studio at night, singing into a microphone with a pop filter, a laptop and speakers on a desk, a tall stack of blank CD cases beside him. Purple desk lamp glow plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar bobs his blocky head and raps into the microphone with stiff rigid block arms, then drops a CD onto the stack. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Then Lil Wayne", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference shakes hands with another blocky R6 avatar who has long black dreadlock hair, sunglasses and a white tank top, next to a big black low-poly tour bus parked on a gray road. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The two R6 avatars shake hands with stiff rigid block arms, then both turn and walk onto the tour bus, which starts driving away. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "and Best I Ever Had", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands at a microphone on a big low-poly concert stage, a huge crowd of blocky Roblox avatars waving their arms below, bright purple and white stage lights. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar raises one stiff block arm to the crowd while the blocky crowd jumps up and down and the stage lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits in a simple gray wheelchair in a low-poly high school hallway with blue lockers, while a blocky Roblox camera crew with a big boom mic and a film camera on a tripod films him. Default Roblox lighting with hard shadows, third-person game camera. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar rolls the wheelchair forward with stiff rigid block arms while the blocky camera crew follows him down the hallway. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Off set",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a tiny low-poly bedroom studio at night, singing into a microphone with a pop filter, a laptop and speakers on a desk, a tall stack of blank CD cases beside him. Purple desk lamp glow plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar bobs his blocky head and raps into the microphone with stiff rigid block arms, then drops a CD onto the stack. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Then Lil Wayne",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference shakes hands with another blocky R6 avatar who has long black dreadlock hair, sunglasses and a white tank top, next to a big black low-poly tour bus parked on a gray road. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The two R6 avatars shake hands with stiff rigid block arms, then both turn and walk onto the tour bus, which starts driving away. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "and Best I Ever Had",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands at a microphone on a big low-poly concert stage, a huge crowd of blocky Roblox avatars waving their arms below, bright purple and white stage lights. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raises one stiff block arm to the crowd while the blocky crowd jumps up and down and the stage lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "Best I Ever Had", "youtubeId": "Zfp3KfYH0xA", "start": 17 },
-      "biggest": { "title": "One Dance", "youtubeId": "FOqKN-ouAUE", "start": 98.0 },
+      "breakout": {
+        "title": "Best I Ever Had",
+        "youtubeId": "Zfp3KfYH0xA",
+        "start": 17
+      },
+      "biggest": {
+        "title": "One Dance",
+        "youtubeId": "FOqKN-ouAUE",
+        "start": 98.0
+      },
       "upload": {
         "title": "He Was the Kid in the Wheelchair on Degrassi… You Just Made Drake 🎤",
         "description": "Before he was the biggest rapper alive, Aubrey Graham played Jimmy on Degrassi and spent his TV money on mixtapes nobody bought. Then Lil Wayne heard one.\n\nSong: One Dance – Drake\n\n#shorts #drake #roblox #musichistory #onedance",
-        "tags": ["drake", "roblox", "music history", "degrassi", "one dance", "best i ever had", "lil wayne", "shorts"]
+        "tags": [
+          "drake",
+          "roblox",
+          "music history",
+          "degrassi",
+          "one dance",
+          "best i ever had",
+          "lil wayne",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "ed-sheeran",
       "artist": "Ed Sheeran",
-      "voice": { "engine": "higgsfield", "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60", "name": "Dylan" },
+      "voice": {
+        "engine": "higgsfield",
+        "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60",
+        "name": "Dylan"
+      },
       "script": "In this town, London, there's a sixteen-year-old ginger kid named Ed sleeping on friends' couches, and some nights outside Buckingham Palace. He plays three hundred and twelve gigs in one year and sells CDs from his backpack. His homemade EP hits number two on iTunes with no label, and The A Team blows up. Congratulations, you just made... Ed Sheeran.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small friendly smile). Pale skin color. Messy bright ginger-orange hair accessory. Plain gray hoodie texture, blue jeans, a small acoustic guitar accessory on his back. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference lies asleep on a small low-poly couch in a cramped friend's flat, his acoustic guitar leaning on the couch, a backpack on the floor. Night, a simple lamp. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sits up stiffly on the couch, stretches his rigid block arms, and grabs his guitar. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "and some nights", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits curled up under a stone archway at night outside a big low-poly palace with gold gates and blocky guards in tall black hats, his guitar beside him. Dark blue night sky, streetlamp. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar shivers stiffly under the archway and pulls his hood up while a blocky guard marches past. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "He plays three hundred", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference plays acoustic guitar on a tiny low-poly pub stage with a small blocky crowd, a cardboard box of CDs on a stool beside him. Warm pub lights. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms and stomps one foot, then hands a CD to a blocky fan. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "His homemade EP", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a huge low-poly arena stage alone with his acoustic guitar, a giant crowd of blocky Roblox avatars holding up glowing phone lights. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar strums his guitar with stiff block arms as the blocky crowd sways their phone lights side to side. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference lies asleep on a small low-poly couch in a cramped friend's flat, his acoustic guitar leaning on the couch, a backpack on the floor. Night, a simple lamp. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sits up stiffly on the couch, stretches his rigid block arms, and grabs his guitar. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "and some nights",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits curled up under a stone archway at night outside a big low-poly palace with gold gates and blocky guards in tall black hats, his guitar beside him. Dark blue night sky, streetlamp. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar shivers stiffly under the archway and pulls his hood up while a blocky guard marches past. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "He plays three hundred",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference plays acoustic guitar on a tiny low-poly pub stage with a small blocky crowd, a cardboard box of CDs on a stool beside him. Warm pub lights. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms and stomps one foot, then hands a CD to a blocky fan. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "His homemade EP",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a huge low-poly arena stage alone with his acoustic guitar, a giant crowd of blocky Roblox avatars holding up glowing phone lights. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strums his guitar with stiff block arms as the blocky crowd sways their phone lights side to side. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "The A Team", "youtubeId": "UAWcs5H-qgQ", "start": 29 },
-      "biggest": { "title": "Shape of You", "youtubeId": "JGwWNGJdvx8", "start": 18.5 },
+      "breakout": {
+        "title": "The A Team",
+        "youtubeId": "UAWcs5H-qgQ",
+        "start": 29
+      },
+      "biggest": {
+        "title": "Shape of You",
+        "youtubeId": "JGwWNGJdvx8",
+        "start": 18.5
+      },
       "upload": {
         "title": "He Slept Outside Buckingham Palace… You Just Made Ed Sheeran 🎤",
         "description": "At 16, Ed moved to London with a guitar, slept on couches (and sometimes outside Buckingham Palace), and played 312 gigs in one year.\n\nSong: Shape of You – Ed Sheeran\n\n#shorts #edsheeran #roblox #musichistory #shapeofyou",
-        "tags": ["ed sheeran", "roblox", "music history", "the a team", "shape of you", "shorts"]
+        "tags": [
+          "ed sheeran",
+          "roblox",
+          "music history",
+          "the a team",
+          "shape of you",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "post-malone",
       "artist": "Post Malone",
-      "voice": { "engine": "elevenlabs", "id": "iP95p4xoKVk53GoZ742B", "name": "Chris" },
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "iP95p4xoKVk53GoZ742B",
+        "name": "Chris"
+      },
       "script": "In this town, Grapevine, Texas, there's a kid named Austin who learned guitar playing Guitar Hero. He drops out of college after one semester and drives to LA with his buddy. In a rented house, he records a song about a basketball player, White Iverson. It hits a million plays on SoundCloud, and Republic signs him. Congratulations, you just made... Post Malone.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small lazy smile, scruffy beard decal). Pale skin color. Shoulder-length messy brown hair accessory. White basketball jersey texture, black shorts, a small gold chain. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on a low-poly couch in a small Texas living room holding a plastic toy guitar game controller with colored buttons, a TV in front of him glowing. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar mashes the toy guitar controller with stiff rigid block arms and bobs his head. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "He drops out", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference and a blocky friend avatar sit in an old low-poly car driving down a desert highway toward a city skyline with palm trees. Bright sunny sky, default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The blocky car drives along the desert highway, the two R6 avatars bob stiffly in their seats, palm trees slide past. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "In a rented house", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a messy low-poly bedroom studio with a microphone, a laptop on a desk, and a basketball on the floor. Purple LED glow plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sings into the microphone with stiff block arms, then spins the basketball on one finger. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "It hits a million", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a big low-poly festival stage holding a red plastic cup, a huge crowd of blocky Roblox avatars cheering below, orange sunset sky and stage lights. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar raises the red cup with a stiff block arm as the blocky crowd jumps, stage lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on a low-poly couch in a small Texas living room holding a plastic toy guitar game controller with colored buttons, a TV in front of him glowing. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar mashes the toy guitar controller with stiff rigid block arms and bobs his head. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "He drops out",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference and a blocky friend avatar sit in an old low-poly car driving down a desert highway toward a city skyline with palm trees. Bright sunny sky, default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The blocky car drives along the desert highway, the two R6 avatars bob stiffly in their seats, palm trees slide past. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "In a rented house",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a messy low-poly bedroom studio with a microphone, a laptop on a desk, and a basketball on the floor. Purple LED glow plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings into the microphone with stiff block arms, then spins the basketball on one finger. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "It hits a million",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a big low-poly festival stage holding a red plastic cup, a huge crowd of blocky Roblox avatars cheering below, orange sunset sky and stage lights. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raises the red cup with a stiff block arm as the blocky crowd jumps, stage lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "White Iverson", "youtubeId": "SLsTskih7_I", "start": 116 },
-      "biggest": { "title": "Sunflower", "youtubeId": "ApXoWvfEYVU", "start": 30.8 },
+      "breakout": {
+        "title": "White Iverson",
+        "youtubeId": "SLsTskih7_I",
+        "start": 116
+      },
+      "biggest": {
+        "title": "Sunflower",
+        "youtubeId": "ApXoWvfEYVU",
+        "start": 30.8
+      },
       "upload": {
         "title": "He Learned Guitar From Guitar Hero… You Just Made Post Malone 🎤",
         "description": "A college dropout from Grapevine, Texas drove to LA, recorded a song about Allen Iverson in a rented house, and SoundCloud did the rest.\n\nSong: Sunflower – Post Malone & Swae Lee\n\n#shorts #postmalone #roblox #musichistory #sunflower",
-        "tags": ["post malone", "roblox", "music history", "white iverson", "sunflower", "shorts"]
+        "tags": [
+          "post malone",
+          "roblox",
+          "music history",
+          "white iverson",
+          "sunflower",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "billie-eilish",
       "artist": "Billie Eilish",
-      "voice": { "engine": "higgsfield", "id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1", "name": "Benji" },
+      "voice": {
+        "engine": "higgsfield",
+        "id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+        "name": "Benji"
+      },
       "script": "In this town, Los Angeles, there's a homeschooled thirteen-year-old named Billie recording songs with her brother Finneas in his tiny bedroom. Her dance teacher needs a song for a routine, so they upload Ocean Eyes to SoundCloud. It goes viral overnight, and at eighteen she wins all four big Grammys in one night. Congratulations, you just made... Billie Eilish.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small bored expression). Pale skin color. Long straight hair accessory that is bright neon green at the roots and black at the ends. Oversized baggy neon-green and black hoodie texture, baggy shorts. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings into a microphone in a tiny low-poly bedroom with a bunk bed, while a blocky brother avatar with short brown hair sits at a laptop and keyboard on the desk. Warm lamp light plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sings with stiff rigid block arms at her sides while the brother avatar taps the keyboard and nods. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Her dance teacher", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a low-poly dance studio with a big wall mirror and a wooden barre, a blocky dance teacher avatar pointing at a laptop on a chair. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky spin and the dance teacher claps with rigid block arms. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "It goes viral", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a glowing low-poly awards stage holding four small golden gramophone trophies in her blocky arms, a big blocky audience in tuxedos clapping, a spotlight on her. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar lifts the golden trophies with stiff rigid block arms as confetti parts fall and the blocky audience claps. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Congratulations", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a huge low-poly arena stage in green light, a giant crowd of blocky Roblox avatars with glowing phone lights below. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sways stiffly at the microphone as the blocky crowd waves phone lights, green stage lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings into a microphone in a tiny low-poly bedroom with a bunk bed, while a blocky brother avatar with short brown hair sits at a laptop and keyboard on the desk. Warm lamp light plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with stiff rigid block arms at her sides while the brother avatar taps the keyboard and nods. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Her dance teacher",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a low-poly dance studio with a big wall mirror and a wooden barre, a blocky dance teacher avatar pointing at a laptop on a chair. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky spin and the dance teacher claps with rigid block arms. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "It goes viral",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a glowing low-poly awards stage holding four small golden gramophone trophies in her blocky arms, a big blocky audience in tuxedos clapping, a spotlight on her. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar lifts the golden trophies with stiff rigid block arms as confetti parts fall and the blocky audience claps. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a huge low-poly arena stage in green light, a giant crowd of blocky Roblox avatars with glowing phone lights below. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sways stiffly at the microphone as the blocky crowd waves phone lights, green stage lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "ocean eyes", "youtubeId": "viimfQi_pUw", "start": 36 },
-      "biggest": { "title": "BIRDS OF A FEATHER", "youtubeId": "V9PVRfjEBTI", "start": 69.3 },
+      "breakout": {
+        "title": "ocean eyes",
+        "youtubeId": "viimfQi_pUw",
+        "start": 36
+      },
+      "biggest": {
+        "title": "BIRDS OF A FEATHER",
+        "youtubeId": "V9PVRfjEBTI",
+        "start": 69.3
+      },
       "upload": {
         "title": "She Uploaded It for Her Dance Teacher… You Just Made Billie Eilish 🎤",
         "description": "Billie and Finneas recorded Ocean Eyes in his bedroom and put it on SoundCloud so her dance teacher could use it. It went viral overnight.\n\nSong: BIRDS OF A FEATHER – Billie Eilish\n\n#shorts #billieeilish #roblox #musichistory #birdsofafeather",
-        "tags": ["billie eilish", "roblox", "music history", "ocean eyes", "birds of a feather", "finneas", "shorts"]
+        "tags": [
+          "billie eilish",
+          "roblox",
+          "music history",
+          "ocean eyes",
+          "birds of a feather",
+          "finneas",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "rihanna",
       "artist": "Rihanna",
-      "voice": { "engine": "elevenlabs", "id": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" },
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "TX3LPaxmHKxFdv7VOQHJ",
+        "name": "Liam"
+      },
       "script": "In this town, Bridgetown, Barbados, there's a girl named Robyn selling clothes with her dad from a street stall. At fifteen, she sings for an American producer on vacation, and he flies her to New York. Then she auditions for Jay-Z, and he won't let her leave the building until she signs. Congratulations, you just made... Rihanna.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small confident smile). Brown skin color. Long straight dark brown hair accessory. Bright yellow tank top texture, white shorts. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands at a low-poly wooden street stall full of colorful folded clothes and hats on a sunny Caribbean street with palm trees and pastel houses, a blocky dad avatar in a cap beside her. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar holds up a shirt with stiff rigid block arms to a blocky customer while the dad avatar waves. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "At fifteen", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings in a low-poly hotel room with a sea view while a blocky producer avatar in a Hawaiian shirt sits on a chair listening. Bright daylight, default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sings with one stiff block arm raised, and the producer avatar jumps up and claps. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Then she auditions", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a low-poly office at night with big windows over a city skyline, a blocky avatar in a black suit and sunglasses standing in front of the closed door with his arms crossed, a contract on the desk. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar walks stiffly to the desk and signs the contract with a rigid block arm while the suited avatar nods. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Congratulations", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage in a red outfit, fireworks and confetti parts, a huge crowd of blocky Roblox avatars cheering. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar strikes a stiff pose with one block arm up as fireworks pop and the blocky crowd jumps. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands at a low-poly wooden street stall full of colorful folded clothes and hats on a sunny Caribbean street with palm trees and pastel houses, a blocky dad avatar in a cap beside her. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar holds up a shirt with stiff rigid block arms to a blocky customer while the dad avatar waves. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "At fifteen",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings in a low-poly hotel room with a sea view while a blocky producer avatar in a Hawaiian shirt sits on a chair listening. Bright daylight, default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with one stiff block arm raised, and the producer avatar jumps up and claps. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Then she auditions",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a low-poly office at night with big windows over a city skyline, a blocky avatar in a black suit and sunglasses standing in front of the closed door with his arms crossed, a contract on the desk. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar walks stiffly to the desk and signs the contract with a rigid block arm while the suited avatar nods. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage in a red outfit, fireworks and confetti parts, a huge crowd of blocky Roblox avatars cheering. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strikes a stiff pose with one block arm up as fireworks pop and the blocky crowd jumps. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "Pon de Replay", "youtubeId": "oEauWw9ZGrA", "start": 5 },
-      "biggest": { "title": "We Found Love", "youtubeId": "tg00YEETFzg", "start": 60.7 },
+      "breakout": {
+        "title": "Pon de Replay",
+        "youtubeId": "oEauWw9ZGrA",
+        "start": 5
+      },
+      "biggest": {
+        "title": "We Found Love",
+        "youtubeId": "tg00YEETFzg",
+        "start": 60.7
+      },
       "upload": {
         "title": "She Sold Clothes on a Street in Barbados… You Just Made Rihanna 🎤",
         "description": "Robyn Fenty sold clothes with her dad from a street stall in Bridgetown. Then she auditioned for Jay-Z, and he wouldn't let her leave until she signed.\n\nSong: We Found Love – Rihanna ft. Calvin Harris\n\n#shorts #rihanna #roblox #musichistory #wefoundlove",
-        "tags": ["rihanna", "roblox", "music history", "barbados", "pon de replay", "we found love", "jay-z", "shorts"]
+        "tags": [
+          "rihanna",
+          "roblox",
+          "music history",
+          "barbados",
+          "pon de replay",
+          "we found love",
+          "jay-z",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "justin-bieber",
       "artist": "Justin Bieber",
-      "voice": { "engine": "higgsfield", "id": "1ffcdbb3-078b-5491-959d-359e3021e917", "name": "Cody" },
+      "voice": {
+        "engine": "higgsfield",
+        "id": "1ffcdbb3-078b-5491-959d-359e3021e917",
+        "name": "Cody"
+      },
       "script": "In this town, Stratford, Ontario, there's a twelve-year-old named Justin busking on the steps of the Avon Theatre for spare change. His mom posts his singing videos on YouTube, and a manager named Scooter Braun clicks one by accident. He flies Justin to Atlanta to sing for Usher, and One Time drops. Congratulations, you just made... Justin Bieber.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small cheeky smile). Pale skin color. Shiny brown side-swept bowl-cut hair accessory covering the forehead. Purple hoodie texture, white sneakers. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on the stone steps of an old low-poly brick theatre playing an acoustic guitar, an open guitar case with a few gold coins in front of him, small-town street with maple trees. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms while a blocky passerby drops a coin into the case. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "His mom posts", "character": true, "still": "Actual in-game Roblox screenshot, not a render. A blocky mom avatar sits at a low-poly kitchen table with a laptop, filming the R6 avatar from the reference singing in the kitchen with a small camcorder. Warm home lighting plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sings with a stiff block arm stretched out while the mom avatar holds the camcorder still, then taps the laptop. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "He flies Justin", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings in a low-poly recording studio in front of a blocky avatar in a black leather jacket and sunglasses sitting on a couch, a mixing desk with colorful buttons. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar sings with stiff block arms and the leather-jacket avatar stands up and gives a stiff thumbs up. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Congratulations", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a big low-poly arena stage with purple lights, a huge crowd of blocky Roblox avatars screaming and holding up hearts. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky dance move as the crowd jumps and purple lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on the stone steps of an old low-poly brick theatre playing an acoustic guitar, an open guitar case with a few gold coins in front of him, small-town street with maple trees. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms while a blocky passerby drops a coin into the case. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "His mom posts",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. A blocky mom avatar sits at a low-poly kitchen table with a laptop, filming the R6 avatar from the reference singing in the kitchen with a small camcorder. Warm home lighting plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with a stiff block arm stretched out while the mom avatar holds the camcorder still, then taps the laptop. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "He flies Justin",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings in a low-poly recording studio in front of a blocky avatar in a black leather jacket and sunglasses sitting on a couch, a mixing desk with colorful buttons. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with stiff block arms and the leather-jacket avatar stands up and gives a stiff thumbs up. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a big low-poly arena stage with purple lights, a huge crowd of blocky Roblox avatars screaming and holding up hearts. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky dance move as the crowd jumps and purple lights sweep. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "One Time", "youtubeId": "CHVhwcOg6y8", "start": 48 },
-      "biggest": { "title": "Love Yourself", "youtubeId": "oyEuk8j8imI", "start": 10.9 },
+      "breakout": {
+        "title": "One Time",
+        "youtubeId": "CHVhwcOg6y8",
+        "start": 48
+      },
+      "biggest": {
+        "title": "Love Yourself",
+        "youtubeId": "oyEuk8j8imI",
+        "start": 10.9
+      },
       "upload": {
         "title": "A Manager Clicked His Video by Accident… You Just Made Justin Bieber 🎤",
         "description": "Justin busked on the steps of the Avon Theatre in Stratford, Ontario. His mom posted his videos on YouTube, and Scooter Braun clicked one by mistake.\n\nSong: Love Yourself – Justin Bieber\n\n#shorts #justinbieber #roblox #musichistory #loveyourself",
-        "tags": ["justin bieber", "roblox", "music history", "one time", "love yourself", "scooter braun", "usher", "shorts"]
+        "tags": [
+          "justin bieber",
+          "roblox",
+          "music history",
+          "one time",
+          "love yourself",
+          "scooter braun",
+          "usher",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "bruno-mars",
       "artist": "Bruno Mars",
-      "voice": { "engine": "elevenlabs", "id": "bIHbv24MWmeRgasZH58o", "name": "Will" },
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "bIHbv24MWmeRgasZH58o",
+        "name": "Will"
+      },
       "script": "In this town, Honolulu, there's a four-year-old named Peter doing Elvis impressions in his family's band. At seventeen he moves to LA, signs with Motown, and gets dropped. So he writes hits for other people, until B.o.B lets him sing the hook on Nothin' On You, and it goes number one. Congratulations, you just made... Bruno Mars.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small charming smile). Light tan skin color. Short black pompadour hair accessory. Colorful Hawaiian shirt texture, black pants, gold watch. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": false, "still": "Actual in-game Roblox screenshot, not a render. A tiny R6 Roblox kid avatar with a black pompadour hair accessory and a white sparkly jumpsuit with a high collar sings into a microphone on a small low-poly hotel lounge stage in Hawaii, palm trees, a blocky family band with a bass and drums behind him. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The tiny avatar wiggles his blocky legs Elvis-style and points one stiff block arm at the crowd. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "At seventeen", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands outside a low-poly record label office building holding a cardboard box of his things, looking sad, Los Angeles palm trees and sunset. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar walks out of the door with the box and stiffly drops his blocky head. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "So he writes", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits at a piano in a low-poly recording studio singing into a microphone, another blocky avatar in a cap and hoodie nodding along beside him. Studio lighting plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar plays the piano with stiff rigid block arms and sings while the other avatar nods and claps. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Congratulations", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage with golden lights and fireworks, a huge crowd of blocky Roblox avatars cheering. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky dance step and spins as golden lights sweep and the crowd jumps. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": false,
+          "still": "Actual in-game Roblox screenshot, not a render. A tiny R6 Roblox kid avatar with a black pompadour hair accessory and a white sparkly jumpsuit with a high collar sings into a microphone on a small low-poly hotel lounge stage in Hawaii, palm trees, a blocky family band with a bass and drums behind him. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The tiny avatar wiggles his blocky legs Elvis-style and points one stiff block arm at the crowd. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "At seventeen",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands outside a low-poly record label office building holding a cardboard box of his things, looking sad, Los Angeles palm trees and sunset. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar walks out of the door with the box and stiffly drops his blocky head. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "So he writes",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits at a piano in a low-poly recording studio singing into a microphone, another blocky avatar in a cap and hoodie nodding along beside him. Studio lighting plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar plays the piano with stiff rigid block arms and sings while the other avatar nods and claps. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage with golden lights and fireworks, a huge crowd of blocky Roblox avatars cheering. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky dance step and spins as golden lights sweep and the crowd jumps. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "Nothin' On You", "youtubeId": "8PTDv_szmL0", "start": 5 },
-      "biggest": { "title": "Locked Out of Heaven", "youtubeId": "e-fA-gBCkj0", "start": 162.2 },
+      "breakout": {
+        "title": "Nothin' On You",
+        "youtubeId": "8PTDv_szmL0",
+        "start": 5
+      },
+      "biggest": {
+        "title": "Locked Out of Heaven",
+        "youtubeId": "e-fA-gBCkj0",
+        "start": 162.2
+      },
       "upload": {
         "title": "He Was a 4-Year-Old Elvis Impersonator… You Just Made Bruno Mars 🎤",
         "description": "Peter Hernandez did Elvis impressions in his family's band in Honolulu, got dropped by Motown, and wrote hits for other people until Nothin' On You.\n\nSong: Locked Out of Heaven – Bruno Mars\n\n#shorts #brunomars #roblox #musichistory #lockedoutofheaven",
-        "tags": ["bruno mars", "roblox", "music history", "nothin on you", "locked out of heaven", "elvis", "shorts"]
+        "tags": [
+          "bruno mars",
+          "roblox",
+          "music history",
+          "nothin on you",
+          "locked out of heaven",
+          "elvis",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "taylor-swift",
       "artist": "Taylor Swift",
-      "voice": { "engine": "higgsfield", "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60", "name": "Dylan" },
+      "voice": {
+        "engine": "higgsfield",
+        "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60",
+        "name": "Dylan"
+      },
       "script": "In this town, Redding, Pennsylvania, there's a girl named Taylor growing up on a Christmas tree farm. At fourteen, her family moves near Nashville so she can write songs, and she becomes the youngest songwriter Sony ever signed. A label boss hears her at the Bluebird Cafe, and her first single, Tim McGraw, takes off. Congratulations, you just made... Taylor Swift.",
-      "display": { "Redding,": "Reading," },
+      "display": {
+        "Redding,": "Reading,"
+      },
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small sweet smile). Pale skin color. Long curly blonde hair accessory. White sundress texture with cowboy boots, a small acoustic guitar accessory. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference walks between rows of low-poly cone-shaped green pine trees on a snowy Christmas tree farm, a red barn in the back. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar walks stiffly between the pine trees and pats one with a rigid block arm, snow parts falling. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "At fourteen", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on a bed in a low-poly bedroom writing in a notebook with her acoustic guitar beside her, a moving box on the floor, a window showing a Tennessee town. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar scribbles in the notebook with a stiff block arm, then picks up the guitar and strums. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "A label boss", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings with her acoustic guitar on a stool in a tiny cozy low-poly cafe with a small crowd of blocky avatars at round tables, one blocky avatar in a suit leaning forward. Warm lights plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms while the suited avatar stands up and claps. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Congratulations", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage in a sparkly outfit, colorful lights, a huge crowd of blocky Roblox avatars holding glowing bracelets. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar raises both stiff block arms as the crowd's bracelets glow and confetti parts fall. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference walks between rows of low-poly cone-shaped green pine trees on a snowy Christmas tree farm, a red barn in the back. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar walks stiffly between the pine trees and pats one with a rigid block arm, snow parts falling. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "At fourteen",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on a bed in a low-poly bedroom writing in a notebook with her acoustic guitar beside her, a moving box on the floor, a window showing a Tennessee town. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar scribbles in the notebook with a stiff block arm, then picks up the guitar and strums. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "A label boss",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings with her acoustic guitar on a stool in a tiny cozy low-poly cafe with a small crowd of blocky avatars at round tables, one blocky avatar in a suit leaning forward. Warm lights plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms while the suited avatar stands up and claps. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage in a sparkly outfit, colorful lights, a huge crowd of blocky Roblox avatars holding glowing bracelets. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raises both stiff block arms as the crowd's bracelets glow and confetti parts fall. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "Tim McGraw", "youtubeId": "GkD20ajVxnY", "start": 8 },
-      "biggest": { "title": "Cruel Summer", "youtubeId": "ic8j13piAhQ", "start": 122.4 },
+      "breakout": {
+        "title": "Tim McGraw",
+        "youtubeId": "GkD20ajVxnY",
+        "start": 8
+      },
+      "biggest": {
+        "title": "Cruel Summer",
+        "youtubeId": "ic8j13piAhQ",
+        "start": 122.4
+      },
       "upload": {
         "title": "She Grew Up on a Christmas Tree Farm… You Just Made Taylor Swift 🎤",
         "description": "Taylor grew up on a Christmas tree farm in Pennsylvania, moved near Nashville at 14, and became the youngest songwriter Sony/ATV ever signed.\n\nSong: Cruel Summer – Taylor Swift\n\n#shorts #taylorswift #roblox #musichistory #cruelsummer",
-        "tags": ["taylor swift", "roblox", "music history", "tim mcgraw", "cruel summer", "bluebird cafe", "shorts"]
+        "tags": [
+          "taylor swift",
+          "roblox",
+          "music history",
+          "tim mcgraw",
+          "cruel summer",
+          "bluebird cafe",
+          "shorts"
+        ]
       }
     },
     {
       "slug": "lil-nas-x",
       "artist": "Lil Nas X",
-      "voice": { "engine": "elevenlabs", "id": "pNInz6obpgDQGcFmaJgB", "name": "Adam" },
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "pNInz6obpgDQGcFmaJgB",
+        "name": "Adam"
+      },
       "script": "In this town, Atlanta, there's a college dropout named Montero sleeping at his sister's place and running meme accounts all day. He buys a country trap beat online for thirty dollars, records Old Town Road, and memes it himself. TikTok goes crazy, Billy Ray Cyrus jumps on the remix, and it stays number one for nineteen weeks. Congratulations, you just made... Lil Nas X.",
       "display": {},
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small playful smile). Dark brown skin color. Short black hair under a big white cowboy hat accessory. Pink fringe cowboy jacket texture, black jeans, cowboy boots. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
-        { "from": "In this town", "character": false, "still": "Actual in-game Roblox screenshot, not a render. A classic R6 Roblox avatar with short black hair, dark brown skin and a plain gray hoodie lies on a low-poly air mattress on the floor of a small living room at night, staring at a glowing phone. Blue phone glow plus default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar scrolls the phone with a stiff block arm and his blocky body shakes with laughter. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "He buys a country", "character": false, "still": "Actual in-game Roblox screenshot, not a render. The same R6 avatar with the gray hoodie sits at a laptop in a tiny low-poly recording booth wearing big headphones, a microphone in front of him, a small toy horse on the desk. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar bobs his head and raps into the microphone with stiff rigid block arms. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "TikTok goes crazy", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference rides a blocky low-poly brown horse down a gray city street, a crowd of blocky avatars in cowboy hats dancing on the sidewalks. Bright daylight, default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The blocky horse trots stiffly down the street while the R6 avatar waves his cowboy hat and the crowd does stiff blocky line dances. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion." },
-        { "from": "Congratulations", "character": true, "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage with pink lights and fireworks, a huge crowd of blocky Roblox avatars in cowboy hats cheering. Default Roblox lighting. No text, no letters, no UI, no logos.", "motion": "Roblox gameplay footage. The R6 avatar tips his cowboy hat with a stiff block arm as fireworks pop and the crowd jumps. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion." }
+        {
+          "from": "In this town",
+          "character": false,
+          "still": "Actual in-game Roblox screenshot, not a render. A classic R6 Roblox avatar with short black hair, dark brown skin and a plain gray hoodie lies on a low-poly air mattress on the floor of a small living room at night, staring at a glowing phone. Blue phone glow plus default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar scrolls the phone with a stiff block arm and his blocky body shakes with laughter. The flat face decal never changes. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "He buys a country",
+          "character": false,
+          "still": "Actual in-game Roblox screenshot, not a render. The same R6 avatar with the gray hoodie sits at a laptop in a tiny low-poly recording booth wearing big headphones, a microphone in front of him, a small toy horse on the desk. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar bobs his head and raps into the microphone with stiff rigid block arms. The flat face decal never changes. Game camera slowly pushes in. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "TikTok goes crazy",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference rides a blocky low-poly brown horse down a gray city street, a crowd of blocky avatars in cowboy hats dancing on the sidewalks. Bright daylight, default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The blocky horse trots stiffly down the street while the R6 avatar waves his cowboy hat and the crowd does stiff blocky line dances. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage with pink lights and fireworks, a huge crowd of blocky Roblox avatars in cowboy hats cheering. Default Roblox lighting. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar tips his cowboy hat with a stiff block arm as fireworks pop and the crowd jumps. The flat face decal never changes. Game camera slowly orbits. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
       ],
-      "breakout": { "title": "Old Town Road", "youtubeId": "r7qovpFAGrQ", "start": 24 },
-      "biggest": { "title": "INDUSTRY BABY", "youtubeId": "UTHLKHL_whs", "start": 35.4 },
+      "breakout": {
+        "title": "Old Town Road",
+        "youtubeId": "r7qovpFAGrQ",
+        "start": 24
+      },
+      "biggest": {
+        "title": "INDUSTRY BABY",
+        "youtubeId": "UTHLKHL_whs",
+        "start": 35.4
+      },
       "upload": {
         "title": "He Bought the Beat for $30… You Just Made Lil Nas X 🎤",
         "description": "A college dropout sleeping at his sister's place bought a $30 beat online, made Old Town Road, and memed it into a record 19 weeks at #1.\n\nSong: INDUSTRY BABY – Lil Nas X & Jack Harlow\n\n#shorts #lilnasx #roblox #musichistory #industrybaby",
-        "tags": ["lil nas x", "roblox", "music history", "old town road", "industry baby", "tiktok", "shorts"]
+        "tags": [
+          "lil nas x",
+          "roblox",
+          "music history",
+          "old town road",
+          "industry baby",
+          "tiktok",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "eminem",
+      "artist": "Eminem",
+      "voice": {
+        "engine": "higgsfield",
+        "id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+        "name": "Benji"
+      },
+      "script": "In this town, Detroit, there's a broke kid named Marshall cooking at Gilbert's Lodge for minimum wage and battling rappers at the Hip Hop Shop on weekends. He flies to LA for the Rap Olympics and finishes second. But his tape lands with Dr. Dre, and in their very first session they make My Name Is. Congratulations, you just made... Eminem.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small serious frown). Pale skin color. Bleached platinum-blond buzz-cut hair accessory. Plain white t-shirt texture, baggy blue jeans, a gray beanie hat accessory. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands at a greasy low-poly diner kitchen grill flipping burgers with a spatula, stacks of plates and a fryer behind him, a small window to the dining room. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar flips a burger with stiff rigid block arms and wipes his blocky forehead, bored. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "and battling rappers",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference holds a microphone on a tiny low-poly stage in a crowded record shop at night, facing another blocky rapper avatar, a blocky crowd around them with arms up. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raps and jabs one stiff block arm at his opponent while the blocky crowd jumps and waves. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "He flies to LA",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on the second step of a low-poly award podium holding a silver trophy, a blocky winner on the higher step, palm trees and a big LA arena behind them. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar stiffly looks down at the silver trophy and drops his blocky head while confetti parts fall on the winner. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "But his tape",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a low-poly recording studio at a microphone, while a blocky avatar with a short beard, black cap and sunglasses sits at a big mixing desk with colorful buttons nodding. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raps into the microphone with stiff block arms while the producer avatar nods and pumps one block fist. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, white and gold lights and fireworks, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raises one stiff block arm holding the microphone as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "My Name Is",
+        "youtubeId": "sNPnbI1arSE",
+        "start": 10
+      },
+      "biggest": {
+        "title": "Without Me",
+        "youtubeId": "YVkUvmDQ3HY",
+        "start": 101.3
+      },
+      "upload": {
+        "title": "He Was Flipping Burgers for Minimum Wage… You Just Made Eminem 🎤",
+        "description": "Marshall Mathers cooked at Gilbert's Lodge in Detroit, battled at the Hip Hop Shop, and came second at the Rap Olympics. Then his tape reached Dr. Dre.\n\nSong: Without Me – Eminem\n\n#shorts #eminem #roblox #musichistory #withoutme",
+        "tags": [
+          "eminem",
+          "my name is",
+          "without me",
+          "dr dre",
+          "8 mile",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "dua-lipa",
+      "artist": "Dua Lipa",
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "nPczCjzI2devNBz1zQrb",
+        "name": "Brian"
+      },
+      "script": "In this town, London, there's a fifteen-year-old named Dua who moved back from Kosovo on her own and works as a restaurant hostess to pay the bills. She models on the side and posts singing covers on YouTube every week. A label finally signs her, and New Rules hits number one in the UK. Congratulations, you just made... Dua Lipa.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small confident smile). Light tan skin color. Long straight black hair accessory. Black crop top texture with a shiny silver jacket, black pants. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands at a hostess podium at the door of a busy low-poly London restaurant at night, holding menus, blocky diners at tables behind her, a red double-decker bus outside the window. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar hands menus to a blocky customer with stiff rigid block arms and points them to a table. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "She models",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference poses in front of a white low-poly photo studio backdrop while a blocky photographer avatar with a big camera crouches in front of her, softbox lights on stands. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar switches between stiff blocky poses while the photographer avatar's camera flashes. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "and posts singing covers",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on her bed in a small low-poly bedroom singing into a phone on a little tripod, fairy lights on the wall. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings to the phone with one stiff block arm moving, then taps the phone. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, pink and purple lights and a giant disco ball, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky dance move as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "New Rules",
+        "youtubeId": "k2qgadSvNyU",
+        "start": 46
+      },
+      "biggest": {
+        "title": "Don't Start Now",
+        "youtubeId": "oygrmJFKYZY",
+        "start": 10.9
+      },
+      "upload": {
+        "title": "She Moved to London Alone at 15… You Just Made Dua Lipa 🎤",
+        "description": "Dua moved back to London from Kosovo on her own at 15, worked as a hostess, modeled, and posted covers on YouTube until a label signed her.\n\nSong: Don't Start Now – Dua Lipa\n\n#shorts #dualipa #roblox #musichistory #dontstartnow",
+        "tags": [
+          "dua lipa",
+          "new rules",
+          "don't start now",
+          "kosovo",
+          "london",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "ariana-grande",
+      "artist": "Ariana Grande",
+      "voice": {
+        "engine": "higgsfield",
+        "id": "1ffcdbb3-078b-5491-959d-359e3021e917",
+        "name": "Cody"
+      },
+      "script": "In this town, Boca Raton, Florida, there's a girl named Ariana who lands a Broadway musical at fifteen. Then Nickelodeon casts her as Cat, the girl with the red velvet hair on Victorious. On the side she posts Adele and Mariah covers on YouTube, a label signs her, and The Way with Mac Miller goes top ten. Congratulations, you just made... Ariana Grande.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with winged lashes, small sweet smile). Light tan skin color. Very long high ponytail hair accessory, dark brown. Oversized lavender hoodie texture, white thigh-high boots. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings on a big low-poly Broadway theater stage with red curtains and a row of footlights, a blocky audience in red velvet seats. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with both stiff block arms spread wide as the spotlight follows her. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Then Nickelodeon",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference, now with bright red hair, stands on a colorful low-poly TV set of a high school with lockers and a stage, a blocky camera crew with a big studio camera filming her. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar does a stiff bouncy hop and waves while the blocky camera crew films.  Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "On the side",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits at a low-poly desk in her bedroom singing into a webcam on a laptop, a pink lamp and a keyboard beside her. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings to the webcam with one stiff block arm raised, her ponytail swinging. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, lavender lights and floating balloons, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar flips her blocky ponytail and raises both stiff block arms as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "The Way",
+        "youtubeId": "_sV0S8qWSy0",
+        "start": 9.3
+      },
+      "biggest": {
+        "title": "7 rings",
+        "youtubeId": "QYh6mYIJG2Y",
+        "start": 136.9
+      },
+      "upload": {
+        "title": "She Was Cat on Victorious… You Just Made Ariana Grande 🎤",
+        "description": "Ariana landed a Broadway musical at 15, played Cat Valentine on Nickelodeon's Victorious, and posted covers on YouTube until a label signed her.\n\nSong: 7 rings – Ariana Grande\n\n#shorts #arianagrande #roblox #musichistory #7rings",
+        "tags": [
+          "ariana grande",
+          "victorious",
+          "cat valentine",
+          "the way",
+          "7 rings",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "lady-gaga",
+      "artist": "Lady Gaga",
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "iP95p4xoKVk53GoZ742B",
+        "name": "Chris"
+      },
+      "script": "In this town, New York City, there's an NYU dropout named Stefani playing piano in tiny Lower East Side bars. Def Jam signs her, then drops her after just three months. So she writes songs for Britney Spears, until Akon hears her sing and signs her himself. Just Dance goes to number one. Congratulations, you just made... Lady Gaga.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small bold smile). Pale skin color. Platinum-blond hair accessory with a big hair bow made of hair on top. Shiny silver sequin dress texture, black boots, dark sunglasses. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference plays an upright piano on a tiny low-poly bar stage at night, neon-free dim lights, a few blocky avatars at the bar with drinks, brick walls. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar plays the piano with stiff rigid block arms and sings while a blocky bar patron claps slowly. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Def Jam signs her",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference walks out of a tall low-poly office building carrying a cardboard box, a gray New York street with yellow taxis, rainy sky. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar walks stiffly down the steps with the box and drops her blocky head as a taxi drives past. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "So she writes",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits at a grand piano in a low-poly songwriting studio writing on sheets of music paper, a blocky producer avatar with a white cap and a goatee listening on a couch. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings at the piano and the producer avatar jumps up and points at her with a stiff block arm. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, silver lights, lasers and smoke, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strikes a stiff dramatic pose with one block arm up as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "Just Dance",
+        "youtubeId": "2Abk1jAONjw",
+        "start": 50
+      },
+      "biggest": {
+        "title": "Die With A Smile",
+        "youtubeId": "kPa7bsKwL-c",
+        "start": 40.5
+      },
+      "upload": {
+        "title": "Def Jam Dropped Her After 3 Months… You Just Made Lady Gaga 🎤",
+        "description": "Stefani Germanotta left NYU, played piano in Lower East Side bars, got dropped by Def Jam, and wrote songs for Britney until Akon signed her.\n\nSong: Die With A Smile – Lady Gaga & Bruno Mars\n\n#shorts #ladygaga #roblox #musichistory #diewithasmile",
+        "tags": [
+          "lady gaga",
+          "just dance",
+          "die with a smile",
+          "akon",
+          "nyu",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "harry-styles",
+      "artist": "Harry Styles",
+      "voice": {
+        "engine": "higgsfield",
+        "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60",
+        "name": "Dylan"
+      },
+      "script": "In this town, Holmes Chapel, England, there's a sixteen-year-old named Harry working Saturdays at the village bakery. He tries out for The X Factor alone and gets cut. But the judges put him in a group with four other boys they'd cut. They finish third, and What Makes You Beautiful takes over the world. Congratulations, you just made... Harry Styles.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small charming smile). Pale skin color. Messy curly brown hair accessory. Flowy patterned pink shirt texture, wide flared white pants, pearl necklace. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands behind the counter of a cozy low-poly village bakery wearing an apron, shelves of bread loaves and cakes, a small English street outside the window. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar hands a loaf of bread to a blocky customer with stiff rigid block arms and wipes the counter. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "He tries out",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings alone on a huge low-poly TV talent show stage with a big X-shaped light frame behind him, three blocky judges at a long desk in front. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings nervously with stiff block arms, then the blocky judges shake their heads and he walks off. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "But the judges",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a line with four other blocky boy avatars with different hairstyles on a stage, all hugging and jumping, a blocky judge pointing at them. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The five boy avatars jump up and down and hug with stiff rigid block arms. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, colorful rainbow lights and confetti, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar twirls stiffly and waves to the crowd as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "What Makes You Beautiful",
+        "youtubeId": "QJO3ROT-A4E",
+        "start": 10.3
+      },
+      "biggest": {
+        "title": "As It Was",
+        "youtubeId": "H5v3kku4y6Q",
+        "start": 124.5
+      },
+      "upload": {
+        "title": "He Worked at a Village Bakery… You Just Made Harry Styles 🎤",
+        "description": "Harry worked Saturdays at a bakery in Holmes Chapel, got cut from The X Factor, and was put in a group with four other boys. That group became One Direction.\n\nSong: As It Was – Harry Styles\n\n#shorts #harrystyles #roblox #musichistory #asitwas",
+        "tags": [
+          "harry styles",
+          "one direction",
+          "x factor",
+          "as it was",
+          "what makes you beautiful",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "doja-cat",
+      "artist": "Doja Cat",
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "TX3LPaxmHKxFdv7VOQHJ",
+        "name": "Liam"
+      },
+      "script": "In this town, Los Angeles, there's a high school dropout named Amala making beats in her bedroom all day. As a joke, she films a song about being a cow, in a cow suit, with fries up her nose. Mooo goes viral, and a year later, Say So blows up on TikTok. Congratulations, you just made... Doja Cat.",
+      "display": {
+        "Mooo": "Mooo!"
+      },
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small playful smirk). Brown skin color. Long bright pink hair accessory. Black and pink cat-print outfit texture, chunky white sneakers. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits in a messy low-poly bedroom at a laptop with a little beat-making pad and big headphones, clothes on the floor, purple LED lights. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar taps the beat pad with stiff rigid block arms and bobs her blocky head. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "As a joke",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference wears a white and black spotted cow costume with little horns, standing in front of a bright green screen holding a cheeseburger, a box of french fries on a stool. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar in the cow costume dances stiffly side to side and waves the cheeseburger. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Mooo goes viral",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference dances in the middle of a low-poly city plaza while a crowd of blocky avatars copies her dance, holding up phones. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The blocky crowd copies the R6 avatar's stiff blocky dance move in sync, phones raised. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, pink lights and a giant inflatable cat, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar does a stiff blocky hair flip as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "Say So",
+        "youtubeId": "pok8H_KF1FA",
+        "start": 140
+      },
+      "biggest": {
+        "title": "Kiss Me More",
+        "youtubeId": "0EVVKs6DQLo",
+        "start": 79.0
+      },
+      "upload": {
+        "title": "Her Joke Song About Being a Cow Went Viral… You Just Made Doja Cat 🎤",
+        "description": "Amala made beats in her LA bedroom, filmed a joke song in a cow suit, and Mooo! went viral. A year later Say So blew up on TikTok.\n\nSong: Kiss Me More – Doja Cat ft. SZA\n\n#shorts #dojacat #roblox #musichistory #kissmemore",
+        "tags": [
+          "doja cat",
+          "mooo",
+          "say so",
+          "kiss me more",
+          "tiktok",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "travis-scott",
+      "artist": "Travis Scott",
+      "voice": {
+        "engine": "higgsfield",
+        "id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
+        "name": "Benji"
+      },
+      "script": "In this town, Houston, Texas, there's a college dropout named Jock who quits school and moves to New York without telling his parents. They cut him off, so he sleeps on friends' floors making beats. Then Kanye hears his music and signs him as a producer, and Antidote blows up. Congratulations, you just made... Travis Scott.",
+      "display": {
+        "Jock": "Jacques"
+      },
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small cool smirk). Brown skin color. Long black braided hair accessory. Brown cactus-print hoodie texture, camo pants, tall sneakers. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference walks out of a low-poly college building with a backpack, then toward a bus with a suitcase, a Texas skyline and highway in the back. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar tosses his backpack aside with a stiff block arm and climbs onto the bus with the suitcase. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "They cut him off",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference lies on a thin mattress on the floor of a small low-poly apartment making beats on a laptop, pizza boxes around, a blocky friend asleep on the couch. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar taps the laptop with stiff rigid block arms and bobs his head while his friend snores. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Then Kanye",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference shakes hands in a sleek low-poly recording studio with a blocky avatar in a black jacket and sunglasses, gold records on the wall. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The two R6 avatars shake hands with stiff rigid block arms and then fist bump. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, orange flames shooting up and smoke, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar jumps stiffly and throws one block arm up as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "Antidote",
+        "youtubeId": "KnZ8h3MRuYg",
+        "start": 25
+      },
+      "biggest": {
+        "title": "goosebumps",
+        "youtubeId": "Dst9gZkq1a8",
+        "start": 47.7
+      },
+      "upload": {
+        "title": "His Parents Cut Him Off… You Just Made Travis Scott 🎤",
+        "description": "Jacques Webster dropped out of college, moved to New York without telling his parents, and slept on floors making beats until Kanye signed him.\n\nSong: goosebumps – Travis Scott\n\n#shorts #travisscott #roblox #musichistory #goosebumps",
+        "tags": [
+          "travis scott",
+          "antidote",
+          "goosebumps",
+          "kanye",
+          "houston",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "olivia-rodrigo",
+      "artist": "Olivia Rodrigo",
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "bIHbv24MWmeRgasZH58o",
+        "name": "Will"
+      },
+      "script": "In this town, Temecula, California, there's a girl named Olivia playing the lead on Disney's High School Musical series. She writes her own song for the show, and it charts. Then at seventeen she writes a breakup song about getting her driver's license, and it breaks Spotify records in its very first week. Congratulations, you just made... Olivia Rodrigo.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small shy smile). Light tan skin color. Long straight dark brown hair accessory. Purple plaid skirt and black top texture, chunky black boots. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings on a low-poly high school auditorium stage wearing a red and white school jersey, a blocky camera crew filming, rows of empty seats. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with stiff block arms while the blocky camera crew films and gives a thumbs up. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "She writes her own song",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits on a bed in a low-poly bedroom playing an acoustic guitar with a notebook open beside her, posters-free purple walls, fairy lights. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar strums the guitar with stiff rigid block arms, then writes in the notebook. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Then at seventeen",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sits behind the wheel of a small low-poly car driving at night through a suburban street with glowing streetlights, crying blue tear decals. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The car drives slowly past houses while the R6 avatar grips the wheel with stiff block arms. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, purple lights and glowing stars, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar smashes a toy guitar stiffly and raises one block arm as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "All I Want",
+        "youtubeId": "OOgvDiXl6hA",
+        "start": 66
+      },
+      "biggest": {
+        "title": "drivers license",
+        "youtubeId": "ZmDBbnmKpqQ",
+        "start": 148.2
+      },
+      "upload": {
+        "title": "She Starred in Disney's High School Musical… You Just Made Olivia Rodrigo 🎤",
+        "description": "Olivia played the lead on Disney's High School Musical series, wrote her own song for the show, and then wrote drivers license at 17.\n\nSong: drivers license – Olivia Rodrigo\n\n#shorts #oliviarodrigo #roblox #musichistory #driverslicense",
+        "tags": [
+          "olivia rodrigo",
+          "drivers license",
+          "high school musical",
+          "disney",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "kendrick-lamar",
+      "artist": "Kendrick Lamar",
+      "voice": {
+        "engine": "higgsfield",
+        "id": "1ffcdbb3-078b-5491-959d-359e3021e917",
+        "name": "Cody"
+      },
+      "script": "In this town, Compton, California, there's an eight-year-old named Kendrick watching Dr. Dre and Tupac film a music video in his neighborhood. At sixteen he records a mixtape as K-Dot, and a local label signs him. Years later Dr. Dre himself calls, signs him, and Swimming Pools blows up. Congratulations, you just made... Kendrick Lamar.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small focused expression, short beard decal). Brown skin color. Short black braids hair accessory. Plain black hoodie texture, dark jeans. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": false,
+          "still": "Actual in-game Roblox screenshot, not a render. A small R6 Roblox kid avatar with short black hair stands on a low-poly Compton sidewalk next to palm trees, watching a blocky film crew shoot a music video with two blocky rappers in front of a shiny lowrider car. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The kid avatar stares with stiff arms at his sides while the two rappers dance stiffly by the lowrider and the camera rolls. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "At sixteen",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference raps into a microphone in a tiny low-poly home studio booth lined with foam, a blocky producer avatar behind the glass nodding. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raps with stiff block arms moving while the producer behind the glass nods. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Years later",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands in a big low-poly studio shaking hands with a blocky avatar with a gray beard, black cap and sunglasses, gold records on the wall. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The two R6 avatars shake hands with stiff rigid block arms, then the older one pats him on the shoulder. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, red lights and a huge crowd under a night sky, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar raps with one stiff block arm pointed at the crowd as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "Swimming Pools (Drank)",
+        "youtubeId": "B5YNiCfWC3A",
+        "start": 56
+      },
+      "biggest": {
+        "title": "HUMBLE.",
+        "youtubeId": "tvTRZJ-4EyI",
+        "start": 14.7
+      },
+      "upload": {
+        "title": "He Watched Dre and Tupac Film on His Block… You Just Made Kendrick Lamar 🎤",
+        "description": "At 8, Kendrick watched Dr. Dre and Tupac film a video in Compton. At 16 he was K-Dot. Years later Dre signed him himself.\n\nSong: HUMBLE. – Kendrick Lamar\n\n#shorts #kendricklamar #roblox #musichistory #humble",
+        "tags": [
+          "kendrick lamar",
+          "humble",
+          "swimming pools",
+          "compton",
+          "dr dre",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
+      }
+    },
+    {
+      "slug": "imagine-dragons",
+      "artist": "Imagine Dragons",
+      "voice": {
+        "engine": "elevenlabs",
+        "id": "cjVigY5qzO86Huf0OWal",
+        "name": "Eric"
+      },
+      "script": "In this town, Las Vegas, there's a band led by a guy named Dan playing six-hour cover sets in casino lounges just to cover rent. They practice in a garage, sell homemade EPs at their shows, and finally land a record deal. Then Radioactive comes out and stays on the Billboard Hot 100 for a record eighty-seven weeks. Congratulations, you just made... Imagine Dragons.",
+      "display": {},
+      "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small intense grin). Pale skin color. Blond hair accessory with shaved sides and a slicked-back top. Black tank top texture, black jeans, a big bass drum accessory beside him. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
+      "shots": [
+        {
+          "from": "In this town",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference sings into a microphone on a small low-poly casino lounge stage with a blocky band, slot machines glowing behind a few blocky gamblers who ignore them, a tip jar on the stage. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar sings with stiff block arms while the blocky gamblers keep pulling slot machine levers. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "They practice",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference and three blocky band members play in a cluttered low-poly garage with drums, guitars and amps, a stack of CD cases on a table. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar pounds a big drum with stiff rigid block arms while the band plays. Game camera slowly pushes in. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Then Radioactive",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on top of a low-poly Las Vegas building at night with neon-free glowing skyline lights, beating a huge drum, the city below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar beats the huge drum with stiff block arms as glowing particles burst up from the city. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        },
+        {
+          "from": "Congratulations",
+          "character": true,
+          "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on a giant low-poly stadium stage, green radioactive lights and smoke, a huge crowd of blocky Roblox avatars cheering below. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
+          "motion": "Roblox gameplay footage. The R6 avatar beats a giant drum with stiff block arms as the blocky crowd jumps and the stage lights sweep. Game camera slowly orbits. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
+        }
+      ],
+      "breakout": {
+        "title": "Radioactive",
+        "youtubeId": "ktvTqknDobU",
+        "start": 70
+      },
+      "biggest": {
+        "title": "Believer",
+        "youtubeId": "7wtfhZwyrcc",
+        "start": 8.7
+      },
+      "upload": {
+        "title": "They Played 6-Hour Sets in Vegas Casinos… You Just Made Imagine Dragons 🎤",
+        "description": "Dan Reynolds' band played six-hour cover sets in Las Vegas casino lounges just to cover rent before Radioactive spent a record 87 weeks on the Hot 100.\n\nSong: Believer – Imagine Dragons\n\n#shorts #imaginedragons #roblox #musichistory #believer",
+        "tags": [
+          "imagine dragons",
+          "radioactive",
+          "believer",
+          "las vegas",
+          "dan reynolds",
+          "roblox",
+          "music history",
+          "shorts"
+        ]
       }
     }
   ]

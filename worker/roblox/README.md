@@ -2,8 +2,9 @@
 
 Short (≤30 s, 9:16) Roblox-style artist origin stories on the YouTube channel:
 "In this town, …" → what the artist did before fame → "Congratulations, you
-just made… <Artist>" → their biggest song (by Spotify streams). The breakout
-song plays quietly underneath until "Congratulations". Voices rotate between
+just made… <Artist>" → their biggest song (by Spotify streams). The same
+Roblox-video track ("Backrooms: Dreamcore", queue.json's `background`) plays
+quietly under every Short until "Congratulations". Voices rotate between
 ElevenLabs and Higgsfield presets.
 
 Schedule: 1 a day, 2 on Saturday and Sunday.
@@ -12,7 +13,7 @@ Schedule: 1 a day, 2 on Saturday and Sunday.
 cloud Claude session (scheduled, Higgsfield connector)        GitHub Actions (roblox-short.yml)
   9 AM PT daily + 4 PM PT Sat/Sun                                on push of worker/roblox/made/**
   next queue.json entry → character, stills, clips    ──push──▶   narration (ElevenLabs) or download (Higgsfield)
-  (+ narration if Higgsfield voice)                              tighten pauses, time captions, songs via yt-dlp
+  (+ narration if Higgsfield voice)                              tighten pauses, time captions, background + song via yt-dlp
   writes made/<slug>.json                                        render "RobloxShort", YouTube public + TikTok draft
                                                                  published.json on main
 ```
@@ -37,8 +38,8 @@ Writing a queue entry:
 - It must end `Congratulations, you just made... <Artist>.`
 - `shots[].from` is the phrase the shot starts on (first shot starts at 0,
   the last shot runs to the end, through the song). 4 shots is the norm.
-- `breakout.start` / `biggest.start`: seconds into the YouTube video.
-  `biggest` plays 5.5 s from there, so use the most-replayed part.
+- `biggest.start`: seconds into the YouTube video; it plays 5.5 s from
+  there, so use the most-replayed part. `breakout` is reference only now.
 
 ---
 

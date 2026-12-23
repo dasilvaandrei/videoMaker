@@ -8,8 +8,9 @@
 //      is an ElevenLabs one (word timestamps come with it),
 //   3. shortens long pauses (keeping the dramatic one before the name)
 //      and times the caption words,
-//   4. downloads the breakout song (quiet underneath) and the biggest song
-//      (plays after the name) with yt-dlp,
+//   4. downloads the background track (queue.json's "background", the same
+//      one under every Short, quiet until "Congratulations") and the biggest
+//      song (plays after the name) with yt-dlp,
 //   5. renders the "RobloxShort" composition, uploads to YouTube, and sends
 //      a TikTok inbox draft (a TikTok failure only warns),
 //   6. records it in published.json (the workflow commits that to main).
@@ -46,9 +47,17 @@ interface QueueEntry {
   script: string;
   display: Record<string, string>;
   shots: { from: string }[];
-  breakout: { title: string; youtubeId: string; start: number };
+  breakout?: { title: string; youtubeId: string; start: number };
   biggest: { title: string; youtubeId: string; start: number };
   upload: { title: string; description: string; tags: string[] };
+}
+
+/** The track under every Short's narration (a Roblox-video staple). */
+interface Background {
+  title: string;
+  youtubeId: string;
+  start: number;
+  volume: number;
 }
 
 interface Manifest {
@@ -235,7 +244,7 @@ function findPhrase(words: RobloxWord[], phrase: string, fromIdx: number): numbe
   throw new Error(`shot cue "${phrase}" not found in the narration after word ${fromIdx}`);
 }
 
-function buildProps(entry: QueueEntry, words: RobloxWord[], clipDurations: number[]): RobloxShortProps {
+function buildProps(entry: QueueEntry, words: RobloxWord[], clipDurations: number[], bg: Background): RobloxShortProps {
   const madeIdx = words.map((w) => norm(w.w)).lastIndexOf("made");
   const congratsIdx = words.findIndex((w) => norm(w.w) === "congratulations");
   if (madeIdx === -1 || congratsIdx === -1 || madeIdx === words.length - 1) {
@@ -277,7 +286,7 @@ function buildProps(entry: QueueEntry, words: RobloxWord[], clipDurations: numbe
     songSeconds: SONG_SECONDS,
     songLabel: entry.biggest.title,
     bgSrc: `roblox/${entry.slug}/bg.m4a`,
-    bgVolume: 0.13,
+    bgVolume: bg.volume,
     bgUntil: +Math.max(1, words[congratsIdx].s - 0.1).toFixed(2),
   };
 }
@@ -291,7 +300,7 @@ async function song(youtubeId: string, start: number, seconds: number, out: stri
 
 // ---------- main ----------
 
-async function makeMedia(entry: QueueEntry, manifest: Manifest): Promise<RobloxShortProps> {
+async function makeMedia(entry: QueueEntry, manifest: Manifest, bg: Background): Promise<RobloxShortProps> {
   if (manifest.clips.length !== entry.shots.length) {
     throw new Error(`${entry.slug}: manifest has ${manifest.clips.length} clips, queue entry has ${entry.shots.length} shots`);
   }
@@ -322,8 +331,8 @@ async function makeMedia(entry: QueueEntry, manifest: Manifest): Promise<RobloxS
     ? stamped.map((w) => ({ w: w.w, s: +(remap(w.s) / tempo).toFixed(2), e: +(remap(w.e) / tempo).toFixed(2) }))
     : alignWords(vo, entry.script, entry.artist.split(/\s+/).length);
 
-  const props = buildProps(entry, words, clipDurations);
-  await song(entry.breakout.youtubeId, entry.breakout.start, (props.bgUntil ?? 20) + 1, path.join(dir, "bg.m4a"), tmp);
+  const props = buildProps(entry, words, clipDurations, bg);
+  await song(bg.youtubeId, bg.start, (props.bgUntil ?? 20) + 1, path.join(dir, "bg.m4a"), tmp);
   await song(entry.biggest.youtubeId, entry.biggest.start, SONG_SECONDS + 0.5, path.join(dir, "song.m4a"), tmp);
   rmSync(tmp, { recursive: true, force: true });
   writeFileSync(path.join(dir, "props.json"), JSON.stringify(props, null, 1));
@@ -384,7 +393,10 @@ async function main() {
   const noUpload = args.includes("--no-upload");
   const only = args.find((a) => !a.startsWith("--"));
 
-  const queue: QueueEntry[] = JSON.parse(readFileSync(path.join(ROBLOX, "queue.json"), "utf8")).entries;
+  const queueFile = JSON.parse(readFileSync(path.join(ROBLOX, "queue.json"), "utf8"));
+  const queue: QueueEntry[] = queueFile.entries;
+  const background: Background = queueFile.background;
+  if (!background?.youtubeId) throw new Error("queue.json needs a \"background\" track");
   const publishedPath = path.join(ROBLOX, "published.json");
   const published: PublishedRecord[] = existsSync(publishedPath) ? JSON.parse(readFileSync(publishedPath, "utf8")) : [];
   const madeDir = path.join(ROBLOX, "made");
@@ -408,7 +420,7 @@ async function main() {
     }
     try {
       console.log(`--- ${entry.artist} (${entry.voice.name}) ---`);
-      const props = await makeMedia(entry, manifest);
+      const props = await makeMedia(entry, manifest, background);
       const out = noUpload
         ? path.join(os.homedir(), "Desktop", `roblox-${entry.slug}.mp4`)
         : path.join(os.tmpdir(), `roblox-${entry.slug}.mp4`);
