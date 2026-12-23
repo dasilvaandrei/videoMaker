@@ -25,12 +25,15 @@ export async function downloadYoutubeSection(
   // YOUTUBE_COOKIES_PATH is optional — omit it for local dev, where the
   // home IP mostly doesn't need this.
   const cookiesPath = process.env.YOUTUBE_COOKIES_PATH;
+  // Local runs only: borrow a logged-in browser's cookies instead (e.g.
+  // YTDLP_COOKIES_FROM_BROWSER=chrome) — the home IP gets the bot check too now.
+  const cookiesBrowser = process.env.YTDLP_COOKIES_FROM_BROWSER;
 
   await execFileAsync(
     "yt-dlp",
     [
       "--no-playlist",
-      ...(cookiesPath ? ["--cookies", cookiesPath] : []),
+      ...(cookiesPath ? ["--cookies", cookiesPath] : cookiesBrowser ? ["--cookies-from-browser", cookiesBrowser] : []),
       "--download-sections",
       `*${startSeconds}-${endSeconds}`,
       // Without this, the cut can only land on a keyframe boundary

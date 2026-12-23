@@ -50,11 +50,14 @@ import { supabase } from "../lib/supabase.js";
 const ROTATION_PERIOD_MS = 3 * 60 * 60 * 1000;
 
 // Each YouTube upload costs 1,600 of the API's 10,000 daily quota units,
-// so 6 is the most that fits alongside each run's other calls. The
-// workflow is scheduled 8x/day because GitHub routinely skips scheduled
-// runs; once this many have gone out in the last 24 hours, the remaining
-// runs exit without doing anything.
-const MAX_UPLOADS_PER_DAY = 6;
+// so 6 uploads a day is the most the project can do. The ranking Shorts
+// get 4 of them; the other 2 are kept for the Roblox origin Shorts
+// (roblox-short.yml: 1 a day, 2 on Saturday and Sunday), which upload
+// with the same API project but aren't counted here. The workflow is
+// scheduled 8x/day because GitHub routinely skips scheduled runs; once
+// this many have gone out in the last 24 hours, the remaining runs exit
+// without doing anything.
+const MAX_UPLOADS_PER_DAY = 4;
 
 function rotationPeriodsSinceEpoch(): number {
   return Math.floor(Date.now() / ROTATION_PERIOD_MS);

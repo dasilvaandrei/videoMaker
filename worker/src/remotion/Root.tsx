@@ -16,7 +16,7 @@ import {
 import { ChannelIcon } from "./ChannelIcon.js";
 import { ChannelBanner } from "./ChannelBanner.js";
 import { BAD_BUNNY_TEST_FRAMES, BadBunnyTest } from "./ArtistHistory/BadBunnyTest.js";
-import { RobloxShort, robloxShortFrames } from "./RobloxShort/RobloxShort.js";
+import { RobloxShort, robloxShortFrames, type RobloxShortProps } from "./RobloxShort/RobloxShort.js";
 import { badBunnyRoblox } from "./RobloxShort/badBunny.js";
 import { theWeekndRoblox } from "./RobloxShort/theWeeknd.js";
 
@@ -155,6 +155,18 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         durationInFrames={robloxShortFrames(theWeekndRoblox)}
         defaultProps={theWeekndRoblox}
+      />
+      {/* Generic one for the automated pipeline (publish-roblox-short.ts):
+          everything comes in as inputProps, length follows the props. */}
+      <Composition
+        id="RobloxShort"
+        component={RobloxShort}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        durationInFrames={robloxShortFrames(theWeekndRoblox)}
+        defaultProps={theWeekndRoblox}
+        calculateMetadata={({ props }: { props: RobloxShortProps }) => ({ durationInFrames: robloxShortFrames(props) })}
       />
     </Folder>
   );

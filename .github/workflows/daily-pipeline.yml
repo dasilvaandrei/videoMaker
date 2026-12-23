@@ -18,7 +18,8 @@ name: Daily ranking video pipeline
 # stop appearing, check that token hasn't expired first.
 #
 # There are more slots than videos we want: run-daily-pipeline.ts stops
-# at MAX_UPLOADS_PER_DAY (6, the YouTube quota limit) per 24 hours and
+# at MAX_UPLOADS_PER_DAY (4; the Roblox Shorts use the other 2 of the
+# YouTube quota's 6) per 24 hours and
 # the extra slots exit straight away.
 on:
   workflow_dispatch: # fired by Supabase pg_cron every 3h; also manual

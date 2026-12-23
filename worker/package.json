@@ -30,7 +30,8 @@
     "remotion:studio": "remotion studio src/remotion/index.ts",
     "upload-thumbnails": "tsx --env-file=../.env src/jobs/upload-thumbnails.ts",
     "make-artist-history-media": "tsx --env-file=../.env src/jobs/make-artist-history-media.ts",
-    "render-artist-history": "tsx --env-file=../.env src/jobs/render-artist-history.ts"
+    "render-artist-history": "tsx --env-file=../.env src/jobs/render-artist-history.ts",
+    "publish-roblox-short": "tsx --env-file=../.env src/jobs/publish-roblox-short.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.190",

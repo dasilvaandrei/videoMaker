@@ -1,0 +1,129 @@
+name: Roblox origin Short
+
+# Second half of the Roblox Shorts pipeline (see worker/roblox/README.md).
+# A scheduled cloud Claude session (daily 9 AM Pacific, plus 4 PM Pacific
+# on Saturday and Sunday) makes the Higgsfield clips for the next
+# worker/roblox/queue.json entry and pushes worker/roblox/made/<slug>.json.
+# That push starts this workflow, which narrates, adds the songs, renders,
+# uploads to YouTube (public) and sends a TikTok inbox draft, then records
+# the upload in worker/roblox/published.json on main.
+#
+# Anything made but not published yet (for example after a YouTube quota
+# error) is picked up again by the next push or a manual run.
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["worker/roblox/made/**"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional: only this slug (re-publishes it even if it's in published.json)"
+        required: false
+        default: ""
+
+# Never run two at once: both could publish the same Short.
+concurrency:
+  group: roblox-short
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # PO-token provider for yt-dlp, same as daily-pipeline.yml (GitHub's IPs
+    # get "Sign in to confirm you're not a bot" without it).
+    services:
+      bgutil-provider:
+        image: brainicism/bgutil-ytdlp-pot-provider
+        ports:
+          - 4416:4416
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      # Remotion's Chrome dependencies, plus an emoji font for the 🎵 label.
+      - name: Install Chromium dependencies for Remotion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 \
+            libgbm-dev libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0 \
+            ffmpeg fonts-noto-color-emoji
+
+      - name: Install yt-dlp
+        run: pip install -U "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      - name: Check the PO-token provider is running
+        run: |
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:4416/ping && echo && exit 0
+            sleep 3
+          done
+          echo "::error::bgutil PO-token provider never answered on :4416"
+          exit 1
+
+      - uses: denoland/setup-deno@v2.0.5
+
+      - name: Create empty .env for --env-file
+        run: touch .env
+
+      - name: Write YouTube cookies file (if configured)
+        if: ${{ env.YOUTUBE_COOKIES_TXT != '' }}
+        working-directory: worker
+        env:
+          YOUTUBE_COOKIES_TXT: ${{ secrets.YOUTUBE_COOKIES_TXT }}
+        run: |
+          echo "$YOUTUBE_COOKIES_TXT" > youtube-cookies.txt
+          echo "YOUTUBE_COOKIES_PATH=youtube-cookies.txt" >> "$GITHUB_ENV"
+
+      - name: Make, render and publish
+        working-directory: worker
+        env:
+          SLUG: ${{ inputs.slug }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          YOUTUBE_UPLOAD_PRIVACY_STATUS: public
+        run: npm run publish-roblox-short -- $SLUG
+
+      # Runs even if one Short failed, so the ones that did go out are
+      # recorded. Writes to main whichever branch the manifest came in on,
+      # and copies the manifests there too, so the next cloud session (which
+      # starts from main) sees them as made.
+      - name: Record what was published on main
+        if: ${{ always() }}
+        run: |
+          mkdir -p /tmp/roblox/made
+          cp worker/roblox/published.json /tmp/roblox/published.json
+          cp worker/roblox/made/*.json /tmp/roblox/made/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -f -B main origin/main
+          mkdir -p worker/roblox/made
+          cp -n /tmp/roblox/made/*.json worker/roblox/made/ 2>/dev/null || true
+          # merge by slug + video id, keeping main's records
+          node -e '
+            const fs = require("fs");
+            const main = JSON.parse(fs.readFileSync("worker/roblox/published.json", "utf8"));
+            const run = JSON.parse(fs.readFileSync("/tmp/roblox/published.json", "utf8"));
+            for (const r of run) if (!main.some((m) => m.slug === r.slug && m.youtubeVideoId === r.youtubeVideoId)) main.push(r);
+            fs.writeFileSync("worker/roblox/published.json", JSON.stringify(main, null, 2) + "\n");
+          '
+          git add worker/roblox
+          if git diff --cached --quiet; then echo "nothing to record"; exit 0; fi
+          git commit -m "Record published Roblox Shorts [skip ci]"
+          git push origin main
