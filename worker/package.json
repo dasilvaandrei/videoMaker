@@ -28,7 +28,9 @@
     "publish-post": "tsx --env-file=../.env src/jobs/publish-post.ts",
     "cleanup-published-storage": "tsx --env-file=../.env src/jobs/cleanup-published-storage.ts",
     "remotion:studio": "remotion studio src/remotion/index.ts",
-    "upload-thumbnails": "tsx --env-file=../.env src/jobs/upload-thumbnails.ts"
+    "upload-thumbnails": "tsx --env-file=../.env src/jobs/upload-thumbnails.ts",
+    "make-artist-history-media": "tsx --env-file=../.env src/jobs/make-artist-history-media.ts",
+    "render-artist-history": "tsx --env-file=../.env src/jobs/render-artist-history.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.190",
