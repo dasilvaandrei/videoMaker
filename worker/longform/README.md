@@ -25,6 +25,15 @@ taped onto the page between scenes. They post on **Tuesdays and Fridays at
      thumbnail.
    - A record in `published.json`. The video is also kept as the run's
      `longform-video` artifact for 7 days.
+   - Before narrating, it tests one song download. YouTube often blocks
+     GitHub's machines until the Mac's cookie refresher pushes fresh
+     cookies. When that happens the episode is postponed with a warning
+     and nothing is spent. The workflow also runs every 2 hours and
+     retries any episode that isn't in `published.json` yet. If most
+     song clips fail mid-run, it also stops rather than upload a video
+     without music.
+   - To re-make an episode by hand, run the workflow with `slug`. You
+     can also give `publish_at` (ISO UTC) to target a specific slot.
 3. **Review.** Until its publish time the video is private. Watch it in
    YouTube Studio (or the artifact). To stop it, change its visibility or
    delete it there.
