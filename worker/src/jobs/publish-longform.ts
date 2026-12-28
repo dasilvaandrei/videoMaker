@@ -220,6 +220,15 @@ async function makeMedia(ep: Episode): Promise<Made> {
   const tmp = path.join(os.tmpdir(), `longform-${ep.slug}`);
   mkdirSync(tmp, { recursive: true });
 
+  // Make sure YouTube lets this machine download before spending ElevenLabs
+  // characters on the narration (it blocked every clip on 2026-12-28).
+  const probe = ep.scenes.find((s) => s.song)?.song ?? ep.titleSong;
+  try {
+    await fetchSong(ep, probe, 3, path.join(tmp, "probe.mp4"), tmp);
+  } catch (err) {
+    throw new Error(`YouTube is blocking song downloads from this machine, so nothing was narrated or uploaded; re-run later. ${(err as Error).message.slice(-300)}`);
+  }
+
   // narration, one take, cut per scene
   const joined = ep.scenes.map((s) => s.narration.trim()).join("\n\n");
   const { file, align } = await narrate(ep, joined, dir);

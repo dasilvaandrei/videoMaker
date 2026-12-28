@@ -47,6 +47,9 @@ export async function ytdlpWithFallback(args: string[], maxBuffer = 1024 * 1024 
       return stdout;
     } catch (e) {
       first ??= e;
+      const stderr = String((e as { stderr?: string }).stderr ?? (e as Error).message ?? "");
+      const why = stderr.split("\n").filter((l) => /ERROR|error:/i.test(l)).pop() ?? stderr.trim().split("\n").pop();
+      console.warn(`yt-dlp: ${f.client ?? "default client"}${f.cookies ? "" : ", no cookies"} failed: ${why?.slice(0, 300)}`);
     }
   }
   throw first;
