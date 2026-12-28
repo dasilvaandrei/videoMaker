@@ -22,5 +22,13 @@
     "youtubeVideoId": "XlyoUdKoORE",
     "tiktokDraft": true,
     "publishedAt": "2026-12-28T00:15:24.111Z"
+  },
+  {
+    "slug": "billie-eilish",
+    "artist": "Billie Eilish",
+    "voice": "Benji",
+    "youtubeVideoId": "UkIwNlg7DBY",
+    "tiktokDraft": false,
+    "publishedAt": "2026-12-28T17:13:58.148Z"
   }
 ]
