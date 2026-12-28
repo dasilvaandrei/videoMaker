@@ -27,8 +27,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
-import { cookieArgs, downloadYoutubeSection } from "../lib/ytdlp.js";
-import { setYoutubeThumbnail, uploadYoutubeVideo, waitForProcessing } from "../lib/youtube.js";
+import { downloadYoutubeSection, ytdlpWithFallback } from "../lib/ytdlp.js";
+import { setYoutubeThumbnail, uploadYoutubeVideo } from "../lib/youtube.js";
 import { layoutLongForm, FPS, type LongFormProps, type LongFormScene, type LongFormSong, type LongFormThumbnailProps } from "../remotion/LongForm/LongForm.js";
 import type { EpisodeElement } from "../remotion/LongForm/elements.js";
 import { PERSON_OPTIONS, PROP_NAMES, type PersonOpts } from "../remotion/LongForm/catalog.js";
@@ -144,8 +144,8 @@ function timeAt(align: Alignment, text: string, i: number, end = false): number 
 
 // ───────────── songs ─────────────
 
-function ytdlpJson(target: string): any {
-  const out = sh("yt-dlp", ["--no-playlist", "--no-warnings", ...cookieArgs(), "-J", target]);
+async function ytdlpJson(target: string): Promise<any> {
+  const out = await ytdlpWithFallback(["--no-playlist", "--no-warnings", "-J", target]);
   const j = JSON.parse(out);
   return j.entries ? j.entries[0] : j;
 }
@@ -177,13 +177,13 @@ async function fetchSong(ep: Episode, s: SongRef, seconds: number, out: string, 
   let info: any;
   let id = s.youtubeId;
   if (!id) {
-    info = ytdlpJson(`ytsearch1:${s.artist ?? ep.artist} ${s.title} official video`);
+    info = await ytdlpJson(`ytsearch1:${s.artist ?? ep.artist} ${s.title} official video`);
     id = info.id as string;
     console.log(`  "${s.title}" → ${id} (${info.title})`);
   }
   let start = s.start;
   if (start === undefined) {
-    info ??= ytdlpJson(`https://www.youtube.com/watch?v=${id}`);
+    info ??= await ytdlpJson(`https://www.youtube.com/watch?v=${id}`);
     start = bestStart(info, seconds);
   }
   start += offset;
@@ -288,6 +288,14 @@ async function makeMedia(ep: Episode): Promise<Made> {
     console.warn(`::warning::title/outro song failed: ${(err as Error).message.slice(0, 300)}`);
   }
   rmSync(tmp, { recursive: true, force: true });
+
+  // The songs are half the video. If YouTube blocked most of the downloads
+  // (as it did on 2026-12-28), stop rather than schedule a version without
+  // music; re-running the workflow later retries it.
+  const wanted = ep.scenes.filter((s) => s.song).length;
+  if (wanted && songs.length < Math.ceil(wanted / 2)) {
+    throw new Error(`only ${songs.length}/${wanted} song clips downloaded; not uploading "${ep.artist}" without its music. Re-run the workflow later.`);
+  }
 
   const props: LongFormProps = { artist: ep.artist, scenes, titleSong, outroSong };
   const thumb: LongFormThumbnailProps = {
@@ -420,14 +428,24 @@ async function publish(ep: Episode, made: Made, video: string, thumb: string, pu
     publishAt: publishAt.toISOString(),
   });
   console.log(`YouTube: https://youtu.be/${videoId} (${actualPrivacyStatus}, goes public ${publishAt.toISOString()})`);
-  if (await waitForProcessing(videoId, 30 * 60_000)) {
+  // waitForProcessing can't be used here: it reads the video with the API
+  // key, which can't see a private/scheduled video, and the OAuth token only
+  // has the upload scope. thumbnails.set does work with that scope, so just
+  // retry it until YouTube accepts it.
+  const image = readFileSync(thumb);
+  for (let attempt = 1; ; attempt++) {
     try {
-      await setYoutubeThumbnail(videoId, readFileSync(thumb));
+      await setYoutubeThumbnail(videoId, image);
       console.log("thumbnail set");
+      break;
     } catch (err) {
-      console.warn(`::warning::thumbnail failed: ${(err as Error).message}`);
+      if (attempt >= 20) {
+        console.warn(`::warning::thumbnail failed, set it in YouTube Studio: ${(err as Error).message}`);
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 30_000));
     }
-  } else console.warn("::warning::still processing after 30 min; set the thumbnail in YouTube Studio");
+  }
   return videoId;
 }
 

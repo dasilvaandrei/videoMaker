@@ -18,6 +18,10 @@ on:
         description: "Optional: only this slug (re-renders and re-uploads it even if it's in published.json)"
         required: false
         default: ""
+      publish_at:
+        description: "Optional: exact go-live time, ISO UTC (e.g. 2026-12-29T17:00:00Z) instead of the next free Tue/Fri slot"
+        required: false
+        default: ""
 
 # Never run two at once: both could upload the same episode.
 concurrency:
@@ -105,6 +109,7 @@ jobs:
         working-directory: worker
         env:
           SLUG: ${{ inputs.slug }}
+          LONGFORM_PUBLISH_AT: ${{ inputs.publish_at }}
           LONGFORM_KEEP_DIR: ${{ runner.temp }}/longform-out
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

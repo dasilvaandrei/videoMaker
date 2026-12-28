@@ -15,6 +15,43 @@ export function cookieArgs(): string[] {
   return cookiesPath ? ["--cookies", cookiesPath] : cookiesBrowser ? ["--cookies-from-browser", cookiesBrowser] : [];
 }
 
+// YouTube sometimes refuses one player client from a datacenter IP
+// ("No player URL available", the bot check) while another still works:
+// the 2026-12-28 long-form run lost every clip that way, three hours after
+// the ranking run downloaded fine with the default client. So on failure
+// retry with other clients, then without cookies, before giving up.
+const FALLBACKS: { client?: string; cookies: boolean }[] = [
+  { cookies: true },
+  { client: "tv,web_safari", cookies: true },
+  { client: "mweb", cookies: true },
+  { cookies: false },
+  { client: "tv,web_embedded", cookies: false },
+];
+
+/**
+ * Runs yt-dlp with `args` (URL included), retrying with the fallbacks above.
+ * Resolves with stdout; if every attempt fails, rejects with the FIRST error
+ * so callers that classify errors (bot check, unavailable) see the same
+ * message as before.
+ */
+export async function ytdlpWithFallback(args: string[], maxBuffer = 1024 * 1024 * 256): Promise<string> {
+  const haveCookies = cookieArgs().length > 0;
+  let first: unknown;
+  for (const [i, f] of FALLBACKS.entries()) {
+    // Without cookies configured, a "no cookies" attempt repeats an earlier one.
+    if (!f.cookies && !haveCookies) continue;
+    const extra = [...(f.cookies ? cookieArgs() : []), ...(f.client ? ["--extractor-args", `youtube:player_client=${f.client}`] : [])];
+    try {
+      const { stdout } = await execFileAsync("yt-dlp", [...extra, ...args], { maxBuffer });
+      if (i > 0) console.log(`yt-dlp: worked with fallback ${f.client ?? "default client"}${f.cookies ? "" : ", no cookies"}`);
+      return stdout;
+    } catch (e) {
+      first ??= e;
+    }
+  }
+  throw first;
+}
+
 export async function downloadYoutubeSection(
   youtubeVideoId: string,
   startSeconds: number,
@@ -29,18 +66,15 @@ export async function downloadYoutubeSection(
   // failed with "Sign in to confirm you're not a bot"), not anything
   // specific to that artist. Cookies from a real logged-in browser
   // session substantially reduce (not eliminate) that flagging.
-  // YOUTUBE_COOKIES_PATH is optional — omit it for local dev, where the
+  // Cookies (YOUTUBE_COOKIES_PATH) are added by ytdlpWithFallback via
+  // cookieArgs(). YOUTUBE_COOKIES_PATH is optional — omit it for local dev, where the
   // home IP mostly doesn't need this.
-  const cookiesPath = process.env.YOUTUBE_COOKIES_PATH;
   // Local runs only: borrow a logged-in browser's cookies instead (e.g.
   // YTDLP_COOKIES_FROM_BROWSER=chrome) — the home IP gets the bot check too now.
-  const cookiesBrowser = process.env.YTDLP_COOKIES_FROM_BROWSER;
 
-  await execFileAsync(
-    "yt-dlp",
+  await ytdlpWithFallback(
     [
       "--no-playlist",
-      ...(cookiesPath ? ["--cookies", cookiesPath] : cookiesBrowser ? ["--cookies-from-browser", cookiesBrowser] : []),
       "--download-sections",
       `*${startSeconds}-${endSeconds}`,
       // Without this, the cut can only land on a keyframe boundary
@@ -56,6 +90,6 @@ export async function downloadYoutubeSection(
       outputPath,
       url,
     ],
-    { maxBuffer: 1024 * 1024 * 64 }
+    1024 * 1024 * 64
   );
 }
