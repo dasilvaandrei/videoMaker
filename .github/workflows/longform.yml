@@ -84,6 +84,23 @@ jobs:
       - name: Check the episodes
         run: node worker/longform/check.mjs worker/longform/episodes/*.json
 
+      # A run that waited behind another one checked out its own (older)
+      # commit, so take main's record of what is already scheduled: no
+      # episode goes up twice and no publish date is used twice.
+      - name: Use main's publish record
+        run: |
+          git fetch -q origin main
+          git show origin/main:worker/longform/published.json > /tmp/main-published.json 2>/dev/null || echo "[]" > /tmp/main-published.json
+          node -e '
+            const fs = require("fs");
+            const f = "worker/longform/published.json";
+            const here = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : [];
+            const main = JSON.parse(fs.readFileSync("/tmp/main-published.json", "utf8"));
+            for (const r of main) if (!here.some((h) => h.slug === r.slug && h.youtubeVideoId === r.youtubeVideoId)) here.push(r);
+            fs.writeFileSync(f, JSON.stringify(here, null, 2) + "\n");
+            console.log(here.length + " already scheduled: " + here.map((r) => r.slug).join(", "));
+          '
+
       - name: Narrate, render and schedule
         working-directory: worker
         env:
