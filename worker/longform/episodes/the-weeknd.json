@@ -1,0 +1,784 @@
+{
+  "slug": "the-weeknd",
+  "artist": "The Weeknd",
+  "createdAt": "2026-12-28T17:49:27Z",
+  "voice": {
+    "id": "IKne3meq5aSn9XLyUdCD",
+    "name": "Charlie"
+  },
+  "cast": {
+    "abel": {
+      "skin": "brown",
+      "hair": "dreads",
+      "hairColor": "#2b2b2b",
+      "outfit": "hoodie",
+      "shirt": "black",
+      "pants": "navy"
+    },
+    "kid": {
+      "skin": "brown",
+      "hair": "short",
+      "hairColor": "#2b2b2b",
+      "shirt": "yellow",
+      "pants": "blue"
+    },
+    "gran": {
+      "skin": "brown",
+      "hair": "bun",
+      "hairColor": "gray",
+      "outfit": "dress",
+      "shirt": "green"
+    },
+    "drake": {
+      "skin": "tan",
+      "hair": "buzz",
+      "hairColor": "#2b2b2b",
+      "beard": "stubble",
+      "shirt": "navy",
+      "accessory": "chain"
+    }
+  },
+  "upload": {
+    "title": "The Story of The Weeknd: From Anonymous Mixtape to the Super Bowl",
+    "description": "In 2011, a singer with no face and no interviews posted a free mixtape online. Fifteen years later, The Weeknd has the biggest hit in Billboard Hot 100 history, a Super Bowl halftime show and a tour that grossed over a billion dollars.\n\nThis is the whole story of Abel Tesfaye, drawn in pencil: the House of Balloons, the missing E, Drake, Earned It, Starboy, Blinding Lights, the Grammys feud and Hurry Up Tomorrow.\n\nWhich Weeknd song is your favorite? Tell me in the comments.",
+    "tags": [
+      "The Weeknd",
+      "The Weeknd story",
+      "The Weeknd history",
+      "Abel Tesfaye",
+      "Blinding Lights",
+      "Starboy",
+      "After Hours",
+      "House of Balloons",
+      "Hurry Up Tomorrow",
+      "Super Bowl halftime",
+      "music history",
+      "how The Weeknd got famous"
+    ]
+  },
+  "thumbnail": {
+    "hook": "FROM NO FACE TO SUPER BOWL",
+    "person": {
+      "who": "abel",
+      "hair": "short",
+      "outfit": "jacket",
+      "shirt": "red",
+      "expression": "cool",
+      "accessory": "sunglasses"
+    },
+    "elements": [
+      {
+        "type": "moon",
+        "x": 0.2,
+        "y": 0.4,
+        "scale": 0.6
+      },
+      {
+        "type": "arrow",
+        "from": [
+          0.3,
+          0.7
+        ],
+        "to": [
+          0.44,
+          0.7
+        ],
+        "curve": -0.15,
+        "color": "red"
+      },
+      {
+        "type": "stadium",
+        "x": 0.55,
+        "y": 0.96,
+        "scale": 0.5
+      }
+    ]
+  },
+  "titleSong": {
+    "title": "Blinding Lights"
+  },
+  "scenes": [
+    {
+      "chapter": "Intro",
+      "heading": "Toronto, 2011",
+      "narration": "In 2011, a mysterious singer posted a few songs online. No face. No interviews. Not even a photo. Just a moody voice and a stage name with a missing letter. Fast forward, and that same voice has the biggest hit in Billboard history, a Super Bowl halftime show, and a tour that has grossed over a billion dollars. So who is this guy, and why is he always singing about the night? This is the story of The Weeknd.",
+      "elements": [
+        {
+          "type": "laptop",
+          "x": 0.2,
+          "y": 0.8,
+          "scale": 0.7,
+          "at": "posted a few songs online"
+        },
+        {
+          "type": "question",
+          "x": 0.34,
+          "y": 0.45,
+          "scale": 0.5,
+          "at": "No face"
+        },
+        {
+          "type": "text",
+          "text": "over $1 billion",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 70,
+          "color": "red",
+          "at": "over a billion dollars"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.4,
+            0.7
+          ],
+          "to": [
+            0.62,
+            0.55
+          ],
+          "curve": -0.2,
+          "at": "Fast forward"
+        },
+        {
+          "type": "stadium",
+          "x": 0.78,
+          "y": 0.82,
+          "scale": 0.5,
+          "label": "Super Bowl",
+          "at": "Super Bowl halftime show"
+        },
+        {
+          "type": "moon",
+          "x": 0.56,
+          "y": 0.3,
+          "scale": 0.5,
+          "at": "singing about the night"
+        }
+      ]
+    },
+    {
+      "chapter": "Scarborough Kid",
+      "heading": "Scarborough, Ontario",
+      "narration": "Abel Makkonen Tesfaye was born on February 16th, 1990, in Toronto, to Ethiopian immigrant parents, and grew up in the suburb of Scarborough. His grandmother helped raise him, and Ethiopian music played at home. He also worshipped Michael Jackson and Prince. Put those together, and you get that voice: a falsetto that sounds like it's floating just above the room. Scarborough is not exactly known as a pop-star factory, so nobody saw this coming, least of all the neighbors.",
+      "elements": [
+        {
+          "type": "pin",
+          "x": 0.16,
+          "y": 0.5,
+          "scale": 0.5,
+          "color": "red",
+          "at": "February 16th, 1990"
+        },
+        {
+          "type": "house",
+          "x": 0.27,
+          "y": 0.88,
+          "scale": 0.75,
+          "at": "grew up in the suburb of Scarborough"
+        },
+        {
+          "type": "person",
+          "who": "gran",
+          "x": 0.44,
+          "y": 0.88,
+          "scale": 0.9,
+          "label": "Grandma",
+          "at": "His grandmother"
+        },
+        {
+          "type": "person",
+          "who": "kid",
+          "x": 0.6,
+          "y": 0.88,
+          "scale": 0.6,
+          "label": "little Abel",
+          "at": "helped raise him"
+        },
+        {
+          "type": "radio",
+          "x": 0.74,
+          "y": 0.8,
+          "scale": 0.5,
+          "at": "Ethiopian music played at home"
+        },
+        {
+          "type": "note",
+          "x": 0.88,
+          "y": 0.4,
+          "scale": 0.45,
+          "at": "Michael Jackson"
+        },
+        {
+          "type": "star",
+          "x": 0.78,
+          "y": 0.3,
+          "scale": 0.35,
+          "color": "purple",
+          "at": "Prince"
+        }
+      ]
+    },
+    {
+      "chapter": "Leaving Home",
+      "heading": "House of Balloons",
+      "narration": "As a teenager, Abel dropped out of high school and moved into a cheap apartment in Toronto's Parkdale neighborhood, with friends and very little furniture. The place was nicknamed the House of Balloons. And since the rent was low, he had plenty of time to write songs at night. Sleep was optional. Daylight, apparently, was optional too.",
+      "elements": [
+        {
+          "type": "school",
+          "x": 0.22,
+          "y": 0.88,
+          "scale": 0.7,
+          "text": "HIGH SCHOOL",
+          "at": "dropped out of high school"
+        },
+        {
+          "type": "x",
+          "x": 0.22,
+          "y": 0.55,
+          "scale": 0.5,
+          "color": "red",
+          "at": "dropped out"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.45,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "afro",
+          "label": "Abel",
+          "at": "moved into a cheap apartment"
+        },
+        {
+          "type": "apartment",
+          "x": 0.68,
+          "y": 0.88,
+          "scale": 0.8,
+          "at": "Parkdale neighborhood"
+        },
+        {
+          "type": "bed",
+          "x": 0.86,
+          "y": 0.88,
+          "scale": 0.5,
+          "at": "very little furniture"
+        },
+        {
+          "type": "text",
+          "text": "HOUSE OF\nBALLOONS",
+          "x": 0.68,
+          "y": 0.2,
+          "size": 70,
+          "color": "red",
+          "at": "nicknamed the House of Balloons"
+        }
+      ]
+    },
+    {
+      "chapter": "Why \"The Weeknd\"?",
+      "heading": "The missing E",
+      "narration": "He tried a local R&B group called the Noise, but nothing came of it. So he went solo and picked the name The Weeknd. Why the missing E? Because a Canadian band called The Weekend already existed, and he didn't want lawyers showing up. He had a plan, and the plan had no room for paperwork. A silent letter, saving him from a lawsuit.",
+      "elements": [
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.22,
+          "y": 0.88,
+          "scale": 0.85,
+          "hair": "afro",
+          "label": "Noise",
+          "at": "a local R&B group"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.4,
+          "y": 0.88,
+          "scale": 0.85,
+          "hair": "afro",
+          "label": "Solo",
+          "flip": true,
+          "at": "So he went solo"
+        },
+        {
+          "type": "text",
+          "text": "THE WEEKND",
+          "x": 0.7,
+          "y": 0.28,
+          "size": 90,
+          "at": "picked the name The Weeknd"
+        },
+        {
+          "type": "x",
+          "x": 0.7,
+          "y": 0.4,
+          "scale": 0.35,
+          "color": "red",
+          "at": "the missing E"
+        },
+        {
+          "type": "contract",
+          "x": 0.84,
+          "y": 0.8,
+          "scale": 0.6,
+          "text": "LAWSUIT",
+          "at": "lawyers showing up"
+        },
+        {
+          "type": "exclamation",
+          "x": 0.58,
+          "y": 0.7,
+          "scale": 0.4,
+          "at": "A silent letter"
+        }
+      ]
+    },
+    {
+      "chapter": "The Anonymous Mixtape",
+      "heading": "March 21, 2011",
+      "narration": "In late 2010, he uploaded his first songs to YouTube with no name and no picture. Then on March 21st, 2011, he released a free mixtape called House of Balloons, dark, hazy, late-night R&B. Nobody knew who he was. Then Drake shared the music, later put him on his album Take Care, and the internet went looking. Critics noticed a new sound: slower, darker, and a lot less interested in daylight. Then the real work began.",
+      "elements": [
+        {
+          "type": "tv",
+          "x": 0.2,
+          "y": 0.8,
+          "scale": 0.7,
+          "at": "uploaded his first songs to YouTube"
+        },
+        {
+          "type": "calendar",
+          "x": 0.38,
+          "y": 0.6,
+          "scale": 0.7,
+          "text": "MAR 21",
+          "at": "March 21st, 2011"
+        },
+        {
+          "type": "cd",
+          "x": 0.54,
+          "y": 0.7,
+          "scale": 0.5,
+          "at": "a free mixtape called House of Balloons"
+        },
+        {
+          "type": "question",
+          "x": 0.66,
+          "y": 0.45,
+          "scale": 0.45,
+          "at": "Nobody knew who he was"
+        },
+        {
+          "type": "person",
+          "who": "drake",
+          "x": 0.8,
+          "y": 0.88,
+          "scale": 0.9,
+          "label": "Drake",
+          "at": "Then Drake shared the music"
+        },
+        {
+          "type": "globe",
+          "x": 0.9,
+          "y": 0.35,
+          "scale": 0.4,
+          "at": "the internet went looking"
+        }
+      ],
+      "song": {
+        "title": "Wicked Games"
+      }
+    },
+    {
+      "chapter": "Trilogy",
+      "heading": "Free music, big business",
+      "narration": "He followed up with two more free mixtapes that same year, Thursday and Echoes of Silence. Then Republic Records bundled all three into a box set called Trilogy, and in 2012 his free music became a major-label debut. Some people give away samples. He gave away an entire career, and the fans kept coming back for more.",
+      "elements": [
+        {
+          "type": "cassette",
+          "x": 0.2,
+          "y": 0.75,
+          "scale": 0.6,
+          "at": "two more free mixtapes"
+        },
+        {
+          "type": "cassette",
+          "x": 0.34,
+          "y": 0.75,
+          "scale": 0.6,
+          "color": "blue",
+          "at": "Thursday"
+        },
+        {
+          "type": "cassette",
+          "x": 0.48,
+          "y": 0.75,
+          "scale": 0.6,
+          "color": "green",
+          "at": "Echoes of Silence"
+        },
+        {
+          "type": "contract",
+          "x": 0.68,
+          "y": 0.75,
+          "scale": 0.65,
+          "text": "REPUBLIC",
+          "at": "Republic Records"
+        },
+        {
+          "type": "text",
+          "text": "TRILOGY",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 100,
+          "color": "red",
+          "at": "a box set called Trilogy"
+        },
+        {
+          "type": "money",
+          "x": 0.9,
+          "y": 0.8,
+          "scale": 0.5,
+          "at": "an entire career"
+        }
+      ]
+    },
+    {
+      "chapter": "Earned It",
+      "heading": "Fifty Shades, 2015",
+      "narration": "In 2015, the movie Fifty Shades of Grey needed a love song. He wrote Earned It, which was nominated for an Oscar and won him a Grammy. Not bad for a song written for a movie that critics weren't exactly cheering about.",
+      "elements": [
+        {
+          "type": "tv",
+          "x": 0.2,
+          "y": 0.78,
+          "scale": 0.7,
+          "at": "the movie Fifty Shades of Grey"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.4,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "afro",
+          "label": "Abel",
+          "at": "He wrote Earned It"
+        },
+        {
+          "type": "piano",
+          "x": 0.56,
+          "y": 0.88,
+          "scale": 0.6,
+          "at": "a love song"
+        },
+        {
+          "type": "star",
+          "x": 0.72,
+          "y": 0.4,
+          "scale": 0.5,
+          "color": "gold",
+          "at": "nominated for an Oscar"
+        },
+        {
+          "type": "gramophone",
+          "x": 0.84,
+          "y": 0.82,
+          "scale": 0.5,
+          "color": "gold",
+          "at": "won him a Grammy"
+        }
+      ],
+      "song": {
+        "title": "Earned It"
+      }
+    },
+    {
+      "chapter": "Number One, Twice",
+      "heading": "Beauty Behind the Madness",
+      "narration": "That same year came the album Beauty Behind the Madness, and a song called Can't Feel My Face. It gave him his first number one on the Hot 100. Then The Hills climbed up and replaced it at the top. He literally knocked himself off number one. Respect. Co-writer Max Martin, a hit machine, was already on his twenty-first number one. Just another Tuesday for him.",
+      "elements": [
+        {
+          "type": "goldrecord",
+          "x": 0.2,
+          "y": 0.75,
+          "scale": 0.6,
+          "at": "the album Beauty Behind the Madness"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.42,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "afro",
+          "label": "Abel",
+          "expression": "happy",
+          "at": "Can't Feel My Face"
+        },
+        {
+          "type": "chart",
+          "x": 0.64,
+          "y": 0.55,
+          "scale": 0.8,
+          "text": "#1",
+          "at": "first number one on the Hot 100"
+        },
+        {
+          "type": "crown",
+          "x": 0.8,
+          "y": 0.35,
+          "scale": 0.5,
+          "color": "gold",
+          "at": "climbed up"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.7,
+            0.82
+          ],
+          "to": [
+            0.84,
+            0.7
+          ],
+          "curve": 0.2,
+          "color": "red",
+          "at": "replaced it at the top"
+        }
+      ],
+      "song": {
+        "title": "Can't Feel My Face"
+      }
+    },
+    {
+      "chapter": "Starboy",
+      "heading": "A new look",
+      "narration": "In 2016, he released Starboy, with a title track featuring Daft Punk. It also went to number one, and the album won a Grammy. He changed his image too: out went the famous tall hair, in came a clean cut and a leather jacket. Pop star, fully installed. And the haircut got its own headline, which is how you know a star has arrived.",
+      "elements": [
+        {
+          "type": "vinyl",
+          "x": 0.2,
+          "y": 0.75,
+          "scale": 0.6,
+          "at": "he released Starboy"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.4,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "afro",
+          "label": "2015",
+          "expression": "neutral",
+          "at": "featuring Daft Punk"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.48,
+            0.55
+          ],
+          "to": [
+            0.58,
+            0.55
+          ],
+          "curve": 0,
+          "color": "red",
+          "at": "Pop star"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.68,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "short",
+          "outfit": "jacket",
+          "shirt": "black",
+          "label": "2016",
+          "expression": "cool",
+          "at": "clean cut"
+        },
+        {
+          "type": "gramophone",
+          "x": 0.85,
+          "y": 0.82,
+          "scale": 0.5,
+          "color": "gold",
+          "at": "won a Grammy"
+        }
+      ],
+      "song": {
+        "title": "Starboy",
+        "artist": "The Weeknd & Daft Punk"
+      }
+    },
+    {
+      "chapter": "Blinding Lights",
+      "heading": "After Hours, 2020",
+      "narration": "Then came 2019's Blinding Lights, with its eighties synths and a red-jacket alter ego. When the album After Hours arrived in March 2020, the world was stuck indoors, and the song was everywhere. It spent a record-setting ninety weeks on the Hot 100, and Billboard later ranked it the biggest hit in the chart's history. In the video, he wanders around bloodied and bandaged, which is a bold look for a love song about driving at night.",
+      "elements": [
+        {
+          "type": "keyboard",
+          "x": 0.2,
+          "y": 0.85,
+          "scale": 0.6,
+          "at": "eighties synths"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.42,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "short",
+          "outfit": "jacket",
+          "shirt": "red",
+          "label": "After Hours",
+          "at": "a red-jacket alter ego"
+        },
+        {
+          "type": "house",
+          "x": 0.66,
+          "y": 0.88,
+          "scale": 0.6,
+          "at": "stuck indoors"
+        },
+        {
+          "type": "text",
+          "text": "90 WEEKS",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 90,
+          "color": "red",
+          "at": "ninety weeks on the Hot 100"
+        },
+        {
+          "type": "trophy",
+          "x": 0.86,
+          "y": 0.82,
+          "scale": 0.5,
+          "color": "gold",
+          "at": "the biggest hit"
+        }
+      ],
+      "song": {
+        "title": "Save Your Tears"
+      }
+    },
+    {
+      "chapter": "Grammys and the Super Bowl",
+      "heading": "Zero nominations",
+      "narration": "But in November 2020, the Grammys gave After Hours zero nominations. The Weeknd called the awards corrupt, and the Recording Academy's own boss said he was surprised. Three months later, in February 2021, he headlined the Super Bowl halftime show in Tampa, with a stage full of bandaged dancers. He had one of the biggest albums and singles of the year, and he still got shut out. Awkward. Revenge is a dish best served in front of a stadium.",
+      "elements": [
+        {
+          "type": "gramophone",
+          "x": 0.2,
+          "y": 0.8,
+          "scale": 0.55,
+          "color": "gold",
+          "at": "the Grammys"
+        },
+        {
+          "type": "text",
+          "text": "0",
+          "x": 0.34,
+          "y": 0.45,
+          "size": 160,
+          "color": "red",
+          "at": "zero nominations"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.5,
+          "y": 0.88,
+          "scale": 0.9,
+          "hair": "short",
+          "outfit": "jacket",
+          "shirt": "red",
+          "pose": "point",
+          "expression": "angry",
+          "at": "called the awards corrupt"
+        },
+        {
+          "type": "calendar",
+          "x": 0.68,
+          "y": 0.55,
+          "scale": 0.6,
+          "text": "FEB 2021",
+          "at": "Three months later"
+        },
+        {
+          "type": "stadium",
+          "x": 0.84,
+          "y": 0.82,
+          "scale": 0.5,
+          "at": "Super Bowl halftime show in Tampa"
+        }
+      ]
+    },
+    {
+      "chapter": "Today",
+      "heading": "Hurry Up Tomorrow",
+      "narration": "He kept going. After Hours til Dawn became a stadium tour that passed a billion dollars, the biggest ever for a male solo artist. Before that, in January 2022, he had also released Dawn FM, the second album in a trilogy that began with After Hours. He is, apparently, a man who finishes his series. His 2025 album Hurry Up Tomorrow debuted at number one, and he starred in a movie of the same name. He has said it closes the chapter of The Weeknd. So, which The Weeknd song is your favorite?",
+      "elements": [
+        {
+          "type": "stadium",
+          "x": 0.2,
+          "y": 0.84,
+          "scale": 0.5,
+          "at": "stadium tour"
+        },
+        {
+          "type": "moneybag",
+          "x": 0.38,
+          "y": 0.8,
+          "scale": 0.5,
+          "at": "a billion dollars"
+        },
+        {
+          "type": "goldrecord",
+          "x": 0.54,
+          "y": 0.75,
+          "scale": 0.55,
+          "at": "Hurry Up Tomorrow"
+        },
+        {
+          "type": "camera",
+          "x": 0.7,
+          "y": 0.75,
+          "scale": 0.55,
+          "at": "starred in a movie"
+        },
+        {
+          "type": "person",
+          "who": "abel",
+          "x": 0.86,
+          "y": 0.88,
+          "scale": 0.85,
+          "hair": "short",
+          "outfit": "jacket",
+          "shirt": "black",
+          "expression": "cool",
+          "label": "Abel",
+          "at": "closes the chapter"
+        },
+        {
+          "type": "text",
+          "text": "#1",
+          "x": 0.54,
+          "y": 0.35,
+          "size": 110,
+          "color": "red",
+          "at": "number one"
+        }
+      ],
+      "song": {
+        "title": "Timeless",
+        "artist": "The Weeknd & Playboi Carti"
+      }
+    }
+  ]
+}
