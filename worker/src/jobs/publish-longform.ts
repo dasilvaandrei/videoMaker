@@ -533,6 +533,13 @@ async function main() {
       rmSync(thumb, { force: true });
       rmSync(path.join(PUBLIC, "longform", ep.slug), { recursive: true, force: true });
     } catch (err) {
+      // YouTube blocking the runner is expected now and then; the workflow's
+      // 2-hourly schedule retries it, so warn instead of failing the run
+      // (which would email a failure notice every two hours).
+      if ((err as Error).message.startsWith("YouTube is blocking")) {
+        console.warn(`::warning::${ep.slug} postponed, will retry: ${(err as Error).message.slice(0, 200)}`);
+        continue;
+      }
       console.error(`::error::${ep.slug} failed: ${(err as Error).stack}`);
       failed++;
     }
