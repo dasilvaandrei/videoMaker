@@ -1,0 +1,134 @@
+name: Long-form artist story
+
+# Renders and schedules the long-form pencil-sketch videos (see
+# worker/longform/README.md). A scheduled cloud Claude session researches
+# and writes worker/longform/episodes/<slug>.json and pushes it; that push
+# starts this workflow, which narrates (ElevenLabs), pulls the song clips,
+# renders, and uploads to YouTube as private with publishAt set to the next
+# free Tuesday/Friday 9 AM Pacific. It records the upload in
+# worker/longform/published.json on main, and keeps the rendered video as a
+# workflow artifact for a week so it can be reviewed before it goes public.
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["worker/longform/episodes/**"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional: only this slug (re-renders and re-uploads it even if it's in published.json)"
+        required: false
+        default: ""
+
+# Never run two at once: both could upload the same episode.
+concurrency:
+  group: longform
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    # PO-token provider for yt-dlp, same as daily-pipeline.yml.
+    services:
+      bgutil-provider:
+        image: brainicism/bgutil-ytdlp-pot-provider
+        ports:
+          - 4416:4416
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Install Chromium dependencies for Remotion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 \
+            libgbm-dev libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0 \
+            ffmpeg fonts-noto-color-emoji
+
+      - name: Install yt-dlp
+        run: pip install -U "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      - name: Check the PO-token provider is running
+        run: |
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:4416/ping && echo && exit 0
+            sleep 3
+          done
+          echo "::error::bgutil PO-token provider never answered on :4416"
+          exit 1
+
+      - uses: denoland/setup-deno@v2.0.5
+
+      - name: Create empty .env for --env-file
+        run: touch .env
+
+      - name: Write YouTube cookies file (if configured)
+        if: ${{ env.YOUTUBE_COOKIES_TXT != '' }}
+        working-directory: worker
+        env:
+          YOUTUBE_COOKIES_TXT: ${{ secrets.YOUTUBE_COOKIES_TXT }}
+        run: |
+          echo "$YOUTUBE_COOKIES_TXT" > youtube-cookies.txt
+          echo "YOUTUBE_COOKIES_PATH=youtube-cookies.txt" >> "$GITHUB_ENV"
+
+      - name: Check the episodes
+        run: node worker/longform/check.mjs worker/longform/episodes/*.json
+
+      - name: Narrate, render and schedule
+        working-directory: worker
+        env:
+          SLUG: ${{ inputs.slug }}
+          LONGFORM_KEEP_DIR: ${{ runner.temp }}/longform-out
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: npm run publish-longform -- $SLUG
+
+      - name: Keep the rendered video for review
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: longform-video
+          path: ${{ runner.temp }}/longform-out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      # Runs even if an episode failed, so the ones that did go out are
+      # recorded. Writes to main whichever branch the episode came in on,
+      # and copies the episode files there too.
+      - name: Record what was scheduled on main
+        if: ${{ always() }}
+        run: |
+          mkdir -p /tmp/longform/episodes
+          cp worker/longform/published.json /tmp/longform/published.json
+          cp worker/longform/episodes/*.json /tmp/longform/episodes/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -f -B main origin/main
+          mkdir -p worker/longform/episodes
+          cp -n /tmp/longform/episodes/*.json worker/longform/episodes/ 2>/dev/null || true
+          node -e '
+            const fs = require("fs");
+            const f = "worker/longform/published.json";
+            const main = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : [];
+            const run = JSON.parse(fs.readFileSync("/tmp/longform/published.json", "utf8"));
+            for (const r of run) if (!main.some((m) => m.slug === r.slug && m.youtubeVideoId === r.youtubeVideoId)) main.push(r);
+            fs.writeFileSync(f, JSON.stringify(main, null, 2) + "\n");
+          '
+          git add worker/longform
+          if git diff --cached --quiet; then echo "nothing to record"; exit 0; fi
+          git commit -m "Record scheduled long-form videos [skip ci]"
+          git push origin main

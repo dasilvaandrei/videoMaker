@@ -19,6 +19,49 @@ import { BAD_BUNNY_TEST_FRAMES, BadBunnyTest } from "./ArtistHistory/BadBunnyTes
 import { RobloxShort, robloxShortFrames, type RobloxShortProps } from "./RobloxShort/RobloxShort.js";
 import { badBunnyRoblox } from "./RobloxShort/badBunny.js";
 import { theWeekndRoblox } from "./RobloxShort/theWeeknd.js";
+import {
+  LongForm,
+  LongFormCatalogSheet,
+  LongFormPaper,
+  LongFormThumbnail,
+  layoutLongForm,
+  type LongFormProps,
+  type LongFormThumbnailProps,
+} from "./LongForm/LongForm.js";
+import { PROP_NAMES } from "./LongForm/catalog.js";
+
+// Studio preview for the long-form composition (no audio files needed).
+const longFormDemo: LongFormProps = {
+  artist: "Bad Bunny",
+  scenes: [
+    {
+      heading: "San Juan, 2016",
+      voSeconds: 9,
+      elements: [
+        { type: "store", text: "SUPERMARKET", x: 0.3, y: 0.86, scale: 1.2 },
+        { type: "person", x: 0.62, y: 0.88, skin: "tan", hair: "short", shirt: "red", holding: "grocerybag", expression: "happy", label: "Benito" },
+        { type: "bubble", text: "Paper or plastic?", x: 0.8, y: 0.3, to: [0.66, 0.44] },
+        { type: "phone", x: 0.88, y: 0.86, scale: 0.8 },
+      ],
+    },
+    {
+      heading: "SoundCloud",
+      voSeconds: 8,
+      elements: [
+        { type: "laptop", x: 0.35, y: 0.82 },
+        { type: "person", x: 0.6, y: 0.88, skin: "tan", hair: "short", shirt: "black", outfit: "hoodie", accessory: "headphones", pose: "cheer", expression: "laugh" },
+        { type: "arrow", from: [0.42, 0.5], to: [0.75, 0.3] },
+        { type: "text", text: "1,000,000 plays", x: 0.8, y: 0.22, size: 64, color: "red" },
+      ],
+    },
+  ],
+};
+
+const thumbnailDemo: LongFormThumbnailProps = {
+  artist: "Bad Bunny",
+  hook: "FROM BAGGING GROCERIES TO #1",
+  person: { skin: "tan", hair: "short", shirt: "red", accessory: "sunglasses", expression: "cool", holding: "microphone" },
+};
 
 const FPS = 30;
 
@@ -167,6 +210,36 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={robloxShortFrames(theWeekndRoblox)}
         defaultProps={theWeekndRoblox}
         calculateMetadata={({ props }: { props: RobloxShortProps }) => ({ durationInFrames: robloxShortFrames(props) })}
+      />
+      <Composition
+        id="LongForm"
+        component={LongForm}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        durationInFrames={layoutLongForm(longFormDemo).total}
+        defaultProps={longFormDemo}
+        calculateMetadata={({ props }: { props: LongFormProps }) => ({ durationInFrames: layoutLongForm(props).total })}
+      />
+      <Composition id="LongFormThumbnail" component={LongFormThumbnail} fps={FPS} width={1280} height={720} durationInFrames={1} defaultProps={thumbnailDemo} />
+      <Composition id="LongFormPaper" component={LongFormPaper} fps={FPS} width={1920} height={1080} durationInFrames={1} />
+      <Composition
+        id="LongFormCatalog"
+        component={LongFormCatalogSheet}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        durationInFrames={1}
+        defaultProps={{ names: ["person", ...PROP_NAMES.slice(0, 31)] }}
+      />
+      <Composition
+        id="LongFormCatalog2"
+        component={LongFormCatalogSheet}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        durationInFrames={1}
+        defaultProps={{ names: PROP_NAMES.slice(31) }}
       />
     </Folder>
   );

@@ -12,3 +12,5 @@ apps/*/.next/
 # Artist-history media (narration, copyrighted song clips) — generated locally, not committed
 /worker/public/artist-history/
 /worker/public/roblox/
+# Long-form episode media (narration, song clips); only paper.jpg is committed
+/worker/public/longform/*/

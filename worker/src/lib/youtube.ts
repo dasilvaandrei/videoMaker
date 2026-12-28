@@ -311,6 +311,8 @@ export interface YoutubeUploadMetadata {
   tags: string[];
   categoryId: string;
   privacyStatus: "private" | "unlisted" | "public";
+  /** ISO time to go public automatically (needs privacyStatus "private"). */
+  publishAt?: string;
 }
 
 export interface YoutubeUploadResult {
@@ -338,6 +340,7 @@ export async function uploadYoutubeVideo(
     },
     status: {
       privacyStatus: metadata.privacyStatus,
+      ...(metadata.publishAt ? { publishAt: metadata.publishAt } : {}),
       // Required by the API — this is licensed sports-card-break content
       // for adult collectors, not child-directed, so always false.
       selfDeclaredMadeForKids: false,

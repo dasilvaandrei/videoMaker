@@ -1,0 +1,29 @@
+{
+  "_readme": "Order the cloud writer follows for long-form episodes: it writes the first artist here that has no episodes/<slug>.json yet. Add, remove or reorder freely. See README.md.",
+  "next": [
+    { "slug": "bad-bunny", "artist": "Bad Bunny" },
+    { "slug": "the-weeknd", "artist": "The Weeknd" },
+    { "slug": "taylor-swift", "artist": "Taylor Swift" },
+    { "slug": "drake", "artist": "Drake" },
+    { "slug": "billie-eilish", "artist": "Billie Eilish" },
+    { "slug": "ed-sheeran", "artist": "Ed Sheeran" },
+    { "slug": "rihanna", "artist": "Rihanna" },
+    { "slug": "eminem", "artist": "Eminem" },
+    { "slug": "post-malone", "artist": "Post Malone" },
+    { "slug": "ariana-grande", "artist": "Ariana Grande" },
+    { "slug": "kendrick-lamar", "artist": "Kendrick Lamar" },
+    { "slug": "bruno-mars", "artist": "Bruno Mars" },
+    { "slug": "dua-lipa", "artist": "Dua Lipa" },
+    { "slug": "travis-scott", "artist": "Travis Scott" },
+    { "slug": "karol-g", "artist": "Karol G" },
+    { "slug": "sabrina-carpenter", "artist": "Sabrina Carpenter" },
+    { "slug": "olivia-rodrigo", "artist": "Olivia Rodrigo" },
+    { "slug": "sza", "artist": "SZA" },
+    { "slug": "harry-styles", "artist": "Harry Styles" },
+    { "slug": "lady-gaga", "artist": "Lady Gaga" },
+    { "slug": "justin-bieber", "artist": "Justin Bieber" },
+    { "slug": "imagine-dragons", "artist": "Imagine Dragons" },
+    { "slug": "coldplay", "artist": "Coldplay" },
+    { "slug": "peso-pluma", "artist": "Peso Pluma" }
+  ]
+}

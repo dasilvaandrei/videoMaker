@@ -1,0 +1,999 @@
+{
+  "slug": "bad-bunny",
+  "artist": "Bad Bunny",
+  "createdAt": "2026-12-28T20:00:00Z",
+  "voice": {
+    "id": "IKne3meq5aSn9XLyUdCD",
+    "name": "Charlie"
+  },
+  "cast": {
+    "benito": {
+      "skin": "tan",
+      "hair": "buzz",
+      "hairColor": "#2b2b2b",
+      "beard": "stubble",
+      "shirt": "teal",
+      "pants": "navy"
+    },
+    "kid": {
+      "skin": "tan",
+      "hair": "short",
+      "hairColor": "#2b2b2b",
+      "shirt": "yellow",
+      "pants": "blue"
+    },
+    "mom": {
+      "skin": "tan",
+      "hair": "long",
+      "hairColor": "brown",
+      "outfit": "dress",
+      "shirt": "pink"
+    },
+    "dad": {
+      "skin": "tan",
+      "hair": "cap",
+      "hatColor": "blue",
+      "beard": "mustache",
+      "hairColor": "#2b2b2b",
+      "shirt": "gray"
+    },
+    "luian": {
+      "skin": "light",
+      "hair": "cap",
+      "hatColor": "black",
+      "beard": "beard",
+      "hairColor": "#2b2b2b",
+      "outfit": "hoodie",
+      "shirt": "black",
+      "accessory": "chain"
+    },
+    "cardi": {
+      "skin": "tan",
+      "hair": "long",
+      "hairColor": "orange",
+      "outfit": "dress",
+      "shirt": "red",
+      "accessory": "earrings"
+    },
+    "balvin": {
+      "skin": "light",
+      "hair": "buzz",
+      "hairColor": "green",
+      "shirt": "yellow",
+      "accessory": "sunglasses",
+      "expression": "cool"
+    },
+    "priest": {
+      "skin": "brown",
+      "hair": "dreads",
+      "hairColor": "#2b2b2b",
+      "beard": "beard",
+      "outfit": "tanktop",
+      "shirt": "black"
+    }
+  },
+  "upload": {
+    "title": "The Story of Bad Bunny: From Grocery Bagger to the Super Bowl",
+    "description": "In 2016, Benito Antonio Martínez Ocasio was bagging groceries in Vega Baja, Puerto Rico, and uploading songs to SoundCloud at night. Ten years later he won the Grammy for Album of the Year and headlined the Super Bowl halftime show, almost entirely in Spanish.\n\nThis is the whole story of Bad Bunny, drawn in pencil: the bunny suit behind the name, DJ Luian, I Like It, WrestleMania, Un Verano Sin Ti, Debí Tirar Más Fotos and the biggest stage in American TV.\n\nWhich Bad Bunny song is your favorite? Tell me in the comments.",
+    "tags": [
+      "Bad Bunny",
+      "Bad Bunny story",
+      "Bad Bunny history",
+      "Benito Antonio Martínez Ocasio",
+      "Debí Tirar Más Fotos",
+      "Un Verano Sin Ti",
+      "Super Bowl halftime",
+      "Puerto Rico",
+      "reggaeton",
+      "Latin trap",
+      "music history",
+      "how Bad Bunny got famous"
+    ]
+  },
+  "thumbnail": {
+    "hook": "FROM GROCERY BAGGER TO SUPER BOWL",
+    "person": {
+      "who": "benito",
+      "accessory": "sunglasses",
+      "expression": "cool",
+      "holding": "microphone"
+    },
+    "elements": [
+      {
+        "type": "grocerybag",
+        "x": 0.2,
+        "y": 0.96,
+        "scale": 1.0
+      },
+      {
+        "type": "arrow",
+        "from": [
+          0.29,
+          0.82
+        ],
+        "to": [
+          0.44,
+          0.82
+        ],
+        "curve": -0.15,
+        "color": "red"
+      },
+      {
+        "type": "stadium",
+        "x": 0.55,
+        "y": 0.96,
+        "scale": 0.5
+      }
+    ]
+  },
+  "titleSong": {
+    "title": "DtMF",
+    "youtubeId": "v9T_MGfzq7I",
+    "start": 84
+  },
+  "scenes": [
+    {
+      "chapter": "Intro",
+      "narration": "In 2016, a twenty-two-year-old named Benito was bagging groceries at a supermarket in Puerto Rico. Paper or plastic, all day long. Ten years later, he was headlining the Super Bowl halftime show, singing in Spanish, in front of a hundred and twenty-eight million people. So how does a grocery bagger become the biggest artist on the planet? This is the story of Bad Bunny.",
+      "elements": [
+        {
+          "type": "store",
+          "text": "SUPERMARKET",
+          "x": 0.24,
+          "y": 0.86,
+          "scale": 1.1,
+          "at": "bagging groceries"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "holding": "grocerybag",
+          "x": 0.43,
+          "y": 0.88,
+          "label": "Benito",
+          "at": "Paper or plastic"
+        },
+        {
+          "type": "bubble",
+          "text": "Paper or plastic?",
+          "x": 0.5,
+          "y": 0.27,
+          "to": [
+            0.45,
+            0.43
+          ],
+          "at": "Paper or plastic"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.53,
+            0.62
+          ],
+          "to": [
+            0.68,
+            0.5
+          ],
+          "curve": -0.25,
+          "at": "Ten years later"
+        },
+        {
+          "type": "stadium",
+          "x": 0.8,
+          "y": 0.8,
+          "scale": 0.5,
+          "label": "Super Bowl",
+          "at": "Super Bowl halftime"
+        },
+        {
+          "type": "text",
+          "text": "128,000,000 people",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 60,
+          "color": "red",
+          "at": "a hundred and twenty-eight million"
+        },
+        {
+          "type": "question",
+          "x": 0.92,
+          "y": 0.62,
+          "scale": 0.5,
+          "at": "So how does"
+        }
+      ]
+    },
+    {
+      "chapter": "Growing Up in Vega Baja",
+      "heading": "Vega Baja, Puerto Rico",
+      "narration": "Benito Antonio Martínez Ocasio was born on March 10th, 1994, and grew up in Vega Baja, a small town on Puerto Rico's north coast. His dad drove trucks. His mom was a schoolteacher. And every Sunday, little Benito sang in the church choir, until he quit at thirteen. By then, his head was full of the salsa his mom played at home, and the reggaetón blasting out of every car on the street.",
+      "elements": [
+        {
+          "type": "pin",
+          "x": 0.16,
+          "y": 0.5,
+          "scale": 0.5,
+          "color": "red",
+          "at": "grew up in Vega Baja"
+        },
+        {
+          "type": "house",
+          "x": 0.25,
+          "y": 0.88,
+          "scale": 0.75,
+          "at": "a small town"
+        },
+        {
+          "type": "person",
+          "who": "dad",
+          "x": 0.39,
+          "y": 0.88,
+          "scale": 0.9,
+          "label": "Dad",
+          "at": "His dad"
+        },
+        {
+          "type": "car",
+          "x": 0.52,
+          "y": 0.88,
+          "scale": 0.55,
+          "color": "blue",
+          "at": "drove trucks"
+        },
+        {
+          "type": "person",
+          "who": "mom",
+          "x": 0.65,
+          "y": 0.88,
+          "scale": 0.9,
+          "label": "Mom",
+          "at": "His mom"
+        },
+        {
+          "type": "person",
+          "who": "kid",
+          "pose": "sing",
+          "expression": "happy",
+          "x": 0.82,
+          "y": 0.88,
+          "scale": 0.62,
+          "label": "little Benito",
+          "at": "sang in the church choir"
+        },
+        {
+          "type": "note",
+          "x": 0.9,
+          "y": 0.4,
+          "scale": 0.45,
+          "at": "salsa"
+        },
+        {
+          "type": "note",
+          "x": 0.76,
+          "y": 0.3,
+          "scale": 0.35,
+          "color": "red",
+          "at": "reggaetón"
+        }
+      ]
+    },
+    {
+      "chapter": "Why \"Bad Bunny\"?",
+      "heading": "The bunny suit",
+      "narration": "Oh, and the name? When Benito was a kid, his school made him dress up as a bunny for Easter. Someone took a photo, and in it, he looks absolutely furious. Years later, when he needed a stage name, he remembered that grumpy little rabbit. And Bad Bunny was born.",
+      "elements": [
+        {
+          "type": "person",
+          "who": "kid",
+          "accessory": "bunnyears",
+          "expression": "angry",
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 0.8,
+          "at": "dress up as a bunny"
+        },
+        {
+          "type": "camera",
+          "x": 0.52,
+          "y": 0.6,
+          "scale": 0.6,
+          "at": "took a photo"
+        },
+        {
+          "type": "bubble",
+          "kind": "thought",
+          "text": "I hate this.",
+          "x": 0.42,
+          "y": 0.25,
+          "to": [
+            0.32,
+            0.42
+          ],
+          "at": "absolutely furious"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.58,
+            0.68
+          ],
+          "to": [
+            0.68,
+            0.5
+          ],
+          "curve": 0.2,
+          "at": "Years later"
+        },
+        {
+          "type": "text",
+          "text": "BAD BUNNY",
+          "x": 0.76,
+          "y": 0.42,
+          "size": 120,
+          "color": "red",
+          "at": "And Bad Bunny was born"
+        },
+        {
+          "type": "star",
+          "x": 0.8,
+          "y": 0.75,
+          "scale": 0.4,
+          "color": "yellow",
+          "at": "was born"
+        }
+      ]
+    },
+    {
+      "chapter": "SoundCloud Days",
+      "heading": "Bagging groceries by day",
+      "narration": "After high school, he studied audiovisual communication at the University of Puerto Rico in Arecibo, and to pay the bills, he took that job bagging groceries. But at night, he was making beats and uploading songs to SoundCloud. One of them, a track called Diles, started spreading around the island.",
+      "elements": [
+        {
+          "type": "school",
+          "text": "UPR",
+          "x": 0.2,
+          "y": 0.86,
+          "scale": 0.6,
+          "at": "University of Puerto Rico"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "holding": "grocerybag",
+          "x": 0.38,
+          "y": 0.88,
+          "scale": 0.9,
+          "at": "bagging groceries"
+        },
+        {
+          "type": "moon",
+          "x": 0.55,
+          "y": 0.4,
+          "scale": 0.55,
+          "at": "at night"
+        },
+        {
+          "type": "laptop",
+          "x": 0.6,
+          "y": 0.86,
+          "scale": 0.8,
+          "at": "making beats"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.64,
+            0.6
+          ],
+          "to": [
+            0.78,
+            0.38
+          ],
+          "curve": -0.2,
+          "at": "uploading songs"
+        },
+        {
+          "type": "cloud",
+          "x": 0.83,
+          "y": 0.34,
+          "scale": 1,
+          "color": "orange",
+          "label": "SoundCloud",
+          "at": "SoundCloud"
+        },
+        {
+          "type": "text",
+          "text": "\"Diles\"",
+          "x": 0.85,
+          "y": 0.62,
+          "size": 76,
+          "at": "a track called Diles"
+        }
+      ],
+      "song": {
+        "title": "Diles",
+        "youtubeId": "01dMxo5-_6I"
+      }
+    },
+    {
+      "chapter": "Discovered by DJ Luian",
+      "heading": "The phone call",
+      "narration": "That's when the producer DJ Luian heard Benito's music. He signed him to his label, Hear This Music, and suddenly the kid from the supermarket was working in a real studio. Then came Soy Peor, a dark, moody trap song about heartbreak, and Puerto Rico went crazy for it. Benito never bagged another grocery again.",
+      "elements": [
+        {
+          "type": "person",
+          "who": "luian",
+          "x": 0.24,
+          "y": 0.88,
+          "label": "DJ Luian",
+          "at": "DJ Luian"
+        },
+        {
+          "type": "contract",
+          "text": "HEAR THIS MUSIC",
+          "x": 0.37,
+          "y": 0.6,
+          "scale": 0.6,
+          "at": "signed him"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "x": 0.5,
+          "y": 0.88,
+          "expression": "surprised",
+          "at": "the kid from the supermarket",
+          "move": {
+            "to": [
+              0.62,
+              0.88
+            ],
+            "at": "real studio"
+          }
+        },
+        {
+          "type": "studio",
+          "x": 0.8,
+          "y": 0.86,
+          "scale": 0.8,
+          "at": "real studio"
+        },
+        {
+          "type": "heart",
+          "x": 0.6,
+          "y": 0.35,
+          "scale": 0.4,
+          "color": "red",
+          "at": "heartbreak"
+        },
+        {
+          "type": "x",
+          "x": 0.6,
+          "y": 0.35,
+          "scale": 0.4,
+          "color": "black",
+          "at": "about heartbreak"
+        },
+        {
+          "type": "text",
+          "text": "PUERTO RICO: obsessed",
+          "x": 0.4,
+          "y": 0.22,
+          "size": 58,
+          "at": "Puerto Rico went crazy"
+        }
+      ],
+      "song": {
+        "title": "Soy Peor",
+        "youtubeId": "ws00k_lIQ9U"
+      }
+    },
+    {
+      "chapter": "Latin Trap Takes Over",
+      "heading": "2017",
+      "narration": "Throughout 2017, Bad Bunny was everywhere. He jumped on so many remixes and features that fans joked you couldn't turn on the radio without hearing him. That deep voice, the wild outfits, the painted nails. Nobody in Latin music looked or sounded like him. And then, in 2018, the rest of the world noticed.",
+      "elements": [
+        {
+          "type": "radio",
+          "x": 0.2,
+          "y": 0.86,
+          "scale": 0.8,
+          "at": "turn on the radio"
+        },
+        {
+          "type": "note",
+          "x": 0.28,
+          "y": 0.42,
+          "scale": 0.4,
+          "at": "turn on the radio"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "accessory": [
+            "sunglasses",
+            "chain"
+          ],
+          "shirt": "pink",
+          "expression": "cool",
+          "x": 0.45,
+          "y": 0.88,
+          "at": "That deep voice"
+        },
+        {
+          "type": "text",
+          "text": "deep voice",
+          "x": 0.6,
+          "y": 0.3,
+          "size": 52,
+          "at": "deep voice"
+        },
+        {
+          "type": "text",
+          "text": "wild outfits",
+          "x": 0.62,
+          "y": 0.42,
+          "size": 52,
+          "color": "pink",
+          "at": "wild outfits"
+        },
+        {
+          "type": "text",
+          "text": "painted nails",
+          "x": 0.6,
+          "y": 0.54,
+          "size": 52,
+          "color": "purple",
+          "at": "painted nails"
+        },
+        {
+          "type": "globe",
+          "x": 0.84,
+          "y": 0.86,
+          "scale": 0.8,
+          "at": "the rest of the world"
+        }
+      ]
+    },
+    {
+      "chapter": "I Like It",
+      "heading": "Number one in America",
+      "narration": "Cardi B called. She wanted Bad Bunny and J Balvin on a song called I Like It. In the summer of 2018, it hit number one on the Billboard Hot 100, with a Spanish verse at the top of the American charts. A few months later, Drake showed up on Benito's song Mía, singing in Spanish. Bad Bunny wasn't chasing a crossover. The crossover was coming to him.",
+      "elements": [
+        {
+          "type": "phone",
+          "x": 0.15,
+          "y": 0.6,
+          "scale": 0.7,
+          "at": "Cardi B called"
+        },
+        {
+          "type": "person",
+          "who": "cardi",
+          "pose": "wave",
+          "x": 0.3,
+          "y": 0.88,
+          "label": "Cardi B",
+          "at": "Cardi B called"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "x": 0.47,
+          "y": 0.88,
+          "label": "Bad Bunny",
+          "at": "Bad Bunny and J Balvin"
+        },
+        {
+          "type": "person",
+          "who": "balvin",
+          "x": 0.64,
+          "y": 0.88,
+          "label": "J Balvin",
+          "at": "J Balvin"
+        },
+        {
+          "type": "text",
+          "text": "#1",
+          "x": 0.83,
+          "y": 0.3,
+          "size": 160,
+          "color": "red",
+          "at": "hit number one"
+        },
+        {
+          "type": "trophy",
+          "x": 0.83,
+          "y": 0.7,
+          "scale": 0.6,
+          "at": "Billboard Hot 100"
+        },
+        {
+          "type": "text",
+          "text": "+ Drake!",
+          "x": 0.83,
+          "y": 0.84,
+          "size": 60,
+          "at": "Drake showed up"
+        }
+      ],
+      "song": {
+        "title": "I Like It",
+        "artist": "Cardi B, Bad Bunny & J Balvin",
+        "youtubeId": "xTlNMmZKwpA"
+      }
+    },
+    {
+      "chapter": "X 100pre and YHLQMDLG",
+      "heading": "Christmas Eve, 2018",
+      "narration": "On Christmas Eve 2018, he dropped his first album, X 100pre. It mixed trap with pop punk, dembow, and even a little emo. Critics loved it. Then in 2020 came another album with a very long name: Yo Hago Lo Que Me Da La Gana. Basically, I do whatever I want. And he meant it.",
+      "elements": [
+        {
+          "type": "calendar",
+          "text": "Dec 24",
+          "x": 0.18,
+          "y": 0.6,
+          "scale": 0.8,
+          "at": "Christmas Eve"
+        },
+        {
+          "type": "tree",
+          "x": 0.2,
+          "y": 0.92,
+          "scale": 0.6,
+          "at": "Christmas Eve"
+        },
+        {
+          "type": "cd",
+          "x": 0.38,
+          "y": 0.6,
+          "scale": 0.8,
+          "label": "X 100pre",
+          "at": "his first album"
+        },
+        {
+          "type": "text",
+          "text": "trap + pop punk + dembow + emo",
+          "x": 0.42,
+          "y": 0.2,
+          "size": 56,
+          "at": "mixed trap"
+        },
+        {
+          "type": "check",
+          "x": 0.38,
+          "y": 0.92,
+          "scale": 0.45,
+          "at": "Critics loved it"
+        },
+        {
+          "type": "text",
+          "text": "YHLQMDLG",
+          "x": 0.72,
+          "y": 0.34,
+          "size": 90,
+          "color": "purple",
+          "at": "very long name"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "pose": "cheer",
+          "expression": "laugh",
+          "x": 0.72,
+          "y": 0.92,
+          "scale": 0.85,
+          "at": "I do whatever I want"
+        }
+      ],
+      "song": {
+        "title": "Yo Perreo Sola",
+        "youtubeId": "GtSRKwDCaZM"
+      }
+    },
+    {
+      "chapter": "The Biggest Artist on Earth",
+      "heading": "2020: the world stays home",
+      "narration": "Then the world shut down, and somehow Bad Bunny got even bigger. He released three albums in 2020 alone. El Último Tour Del Mundo became the first all-Spanish album ever to hit number one on the Billboard 200. And for three years in a row, 2020, 2021 and 2022, he was the most streamed artist on Spotify, on the entire planet.",
+      "elements": [
+        {
+          "type": "house",
+          "x": 0.18,
+          "y": 0.88,
+          "scale": 0.75,
+          "at": "the world shut down"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "accessory": "headphones",
+          "x": 0.35,
+          "y": 0.88,
+          "scale": 0.9,
+          "at": "even bigger"
+        },
+        {
+          "type": "text",
+          "text": "3 albums in 1 year",
+          "x": 0.5,
+          "y": 0.22,
+          "size": 64,
+          "at": "three albums"
+        },
+        {
+          "type": "trophy",
+          "x": 0.58,
+          "y": 0.86,
+          "scale": 0.7,
+          "label": "#1 all-Spanish",
+          "at": "first all-Spanish album"
+        },
+        {
+          "type": "chart",
+          "x": 0.78,
+          "y": 0.6,
+          "scale": 0.7,
+          "at": "three years in a row"
+        },
+        {
+          "type": "globe",
+          "x": 0.84,
+          "y": 0.9,
+          "scale": 0.5,
+          "at": "entire planet"
+        },
+        {
+          "type": "text",
+          "text": "2020 · 2021 · 2022",
+          "x": 0.78,
+          "y": 0.18,
+          "size": 56,
+          "color": "green",
+          "at": "2020, 2021 and 2022"
+        }
+      ],
+      "song": {
+        "title": "Dákiti",
+        "artist": "Bad Bunny & Jhay Cortez",
+        "youtubeId": "TmKh7lAwnBI"
+      }
+    },
+    {
+      "chapter": "WrestleMania and Hollywood",
+      "heading": "WrestleMania 37",
+      "narration": "He even took a detour into pro wrestling. In 2021, Bad Bunny trained for months, then stepped into the ring at WrestleMania, teamed up with Damian Priest, and actually won. Real wrestlers were impressed. Then he went to Hollywood, and ended up in an action movie, Bullet Train, next to Brad Pitt.",
+      "elements": [
+        {
+          "type": "text",
+          "text": "WRESTLEMANIA",
+          "x": 0.4,
+          "y": 0.22,
+          "size": 84,
+          "color": "red",
+          "at": "pro wrestling"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "outfit": "tanktop",
+          "shirt": "red",
+          "pose": "cheer",
+          "expression": "laugh",
+          "x": 0.3,
+          "y": 0.88,
+          "at": "stepped into the ring"
+        },
+        {
+          "type": "person",
+          "who": "priest",
+          "pose": "cheer",
+          "x": 0.48,
+          "y": 0.88,
+          "scale": 1.08,
+          "label": "Damian Priest",
+          "at": "Damian Priest"
+        },
+        {
+          "type": "trophy",
+          "x": 0.39,
+          "y": 0.55,
+          "scale": 0.45,
+          "at": "actually won"
+        },
+        {
+          "type": "camera",
+          "x": 0.75,
+          "y": 0.6,
+          "scale": 0.7,
+          "at": "went to Hollywood"
+        },
+        {
+          "type": "billboard",
+          "text": "BULLET TRAIN",
+          "x": 0.8,
+          "y": 0.92,
+          "scale": 0.6,
+          "at": "Bullet Train"
+        }
+      ]
+    },
+    {
+      "chapter": "Un Verano Sin Ti",
+      "heading": "Summer, 2022",
+      "narration": "Then came the big one. In 2022, Un Verano Sin Ti, a summer album full of beach vibes and heartbreak, spent thirteen weeks at number one in America, and became the first Spanish-language album ever nominated for the Grammy for Album of the Year. That same year, his tour made more money than anyone else's on Earth.",
+      "elements": [
+        {
+          "type": "sun",
+          "x": 0.18,
+          "y": 0.42,
+          "scale": 0.7,
+          "at": "summer album"
+        },
+        {
+          "type": "palm",
+          "x": 0.25,
+          "y": 0.9,
+          "scale": 0.7,
+          "at": "beach vibes"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "accessory": "sunglasses",
+          "expression": "cool",
+          "shirt": "orange",
+          "x": 0.42,
+          "y": 0.88,
+          "at": "Un Verano Sin Ti"
+        },
+        {
+          "type": "text",
+          "text": "13 weeks at #1",
+          "x": 0.62,
+          "y": 0.22,
+          "size": 70,
+          "color": "red",
+          "at": "thirteen weeks"
+        },
+        {
+          "type": "gramophone",
+          "x": 0.62,
+          "y": 0.86,
+          "scale": 0.6,
+          "label": "nominated!",
+          "at": "nominated for the Grammy"
+        },
+        {
+          "type": "moneybag",
+          "x": 0.84,
+          "y": 0.88,
+          "scale": 0.8,
+          "at": "made more money"
+        }
+      ],
+      "song": {
+        "title": "Tití Me Preguntó",
+        "youtubeId": "Cr8K88UcO0s"
+      }
+    },
+    {
+      "chapter": "Debí Tirar Más Fotos",
+      "heading": "Going home",
+      "narration": "But instead of chasing America, Benito went home. His 2025 album, Debí Tirar Más Fotos, which means I should have taken more photos, was a love letter to Puerto Rico, full of salsa, plena and old family memories. He played a whole summer of shows on the island and told fans from everywhere: if you want to see me, come to Puerto Rico. And in 2026, it won the Grammy for Album of the Year, the first Spanish-language album ever to do it.",
+      "elements": [
+        {
+          "type": "plane",
+          "x": 0.25,
+          "y": 0.4,
+          "scale": 0.6,
+          "at": "went home"
+        },
+        {
+          "type": "camera",
+          "x": 0.18,
+          "y": 0.86,
+          "scale": 0.6,
+          "at": "taken more photos"
+        },
+        {
+          "type": "heart",
+          "x": 0.36,
+          "y": 0.86,
+          "scale": 0.6,
+          "label": "Puerto Rico",
+          "at": "love letter to Puerto Rico"
+        },
+        {
+          "type": "crowd",
+          "x": 0.6,
+          "y": 0.92,
+          "scale": 0.7,
+          "at": "a whole summer of shows"
+        },
+        {
+          "type": "bubble",
+          "text": "Come to Puerto Rico!",
+          "x": 0.58,
+          "y": 0.4,
+          "at": "come to Puerto Rico"
+        },
+        {
+          "type": "gramophone",
+          "color": "gold",
+          "x": 0.85,
+          "y": 0.86,
+          "scale": 0.75,
+          "label": "Album of the Year",
+          "at": "won the Grammy"
+        }
+      ],
+      "song": {
+        "title": "BAILE INoLVIDABLE",
+        "youtubeId": "a1Femq4NPxs"
+      }
+    },
+    {
+      "chapter": "The Super Bowl",
+      "heading": "Super Bowl LX",
+      "narration": "One week later, in February 2026, the kid who used to bag groceries headlined the Super Bowl halftime show, almost entirely in Spanish. From a SoundCloud upload in Vega Baja to the biggest stage in American TV, Bad Bunny never changed his language, his look, or his island to make it. The world changed for him. So, which Bad Bunny song is your favorite?",
+      "elements": [
+        {
+          "type": "stadium",
+          "x": 0.5,
+          "y": 0.9,
+          "scale": 0.9,
+          "at": "headlined the Super Bowl"
+        },
+        {
+          "type": "person",
+          "who": "benito",
+          "holding": "microphone",
+          "accessory": "sunglasses",
+          "expression": "laugh",
+          "x": 0.5,
+          "y": 0.72,
+          "scale": 0.75,
+          "at": "the kid who used to bag groceries"
+        },
+        {
+          "type": "cloud",
+          "x": 0.16,
+          "y": 0.3,
+          "scale": 0.5,
+          "color": "orange",
+          "label": "SoundCloud",
+          "at": "From a SoundCloud upload"
+        },
+        {
+          "type": "arrow",
+          "from": [
+            0.22,
+            0.38
+          ],
+          "to": [
+            0.38,
+            0.3
+          ],
+          "curve": -0.2,
+          "at": "to the biggest stage"
+        },
+        {
+          "type": "flag",
+          "x": 0.82,
+          "y": 0.6,
+          "scale": 0.6,
+          "color": "red",
+          "label": "Puerto Rico",
+          "at": "his island"
+        },
+        {
+          "type": "question",
+          "x": 0.88,
+          "y": 0.92,
+          "scale": 0.5,
+          "at": "which Bad Bunny song"
+        }
+      ]
+    }
+  ]
+}

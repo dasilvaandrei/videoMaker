@@ -8,6 +8,13 @@ import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
 
+/** yt-dlp cookie flags from YOUTUBE_COOKIES_PATH / YTDLP_COOKIES_FROM_BROWSER (see below). */
+export function cookieArgs(): string[] {
+  const cookiesPath = process.env.YOUTUBE_COOKIES_PATH;
+  const cookiesBrowser = process.env.YTDLP_COOKIES_FROM_BROWSER;
+  return cookiesPath ? ["--cookies", cookiesPath] : cookiesBrowser ? ["--cookies-from-browser", cookiesBrowser] : [];
+}
+
 export async function downloadYoutubeSection(
   youtubeVideoId: string,
   startSeconds: number,

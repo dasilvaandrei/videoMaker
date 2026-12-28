@@ -31,11 +31,13 @@
     "upload-thumbnails": "tsx --env-file=../.env src/jobs/upload-thumbnails.ts",
     "make-artist-history-media": "tsx --env-file=../.env src/jobs/make-artist-history-media.ts",
     "render-artist-history": "tsx --env-file=../.env src/jobs/render-artist-history.ts",
-    "publish-roblox-short": "tsx --env-file=../.env src/jobs/publish-roblox-short.ts"
+    "publish-roblox-short": "tsx --env-file=../.env src/jobs/publish-roblox-short.ts",
+    "publish-longform": "tsx --env-file=../.env src/jobs/publish-longform.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.190",
     "@remotion/google-fonts": "^4.0.190",
+    "@remotion/paths": "^4.0.518",
     "@remotion/renderer": "^4.0.190",
     "@supabase/supabase-js": "^2.45.0",
     "react": "^18.3.1",
