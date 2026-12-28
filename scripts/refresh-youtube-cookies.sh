@@ -34,6 +34,18 @@ FILTERED_COOKIES="$WORKDIR/filtered-cookies.txt"
 
 echo "$LOG_TAG $(date -u +%FT%TZ) starting"
 
+# A stale Homebrew yt-dlp is the usual way this breaks: it can't solve
+# YouTube's current challenges and the pushed cookies come out degraded
+# (happened 2026-12-06 and again 2026-12-28). Upgrade it at most once a day;
+# never fail the refresh over it.
+STAMP="${TMPDIR:-/tmp}/refresh-youtube-cookies.brew-upgraded"
+if command -v brew >/dev/null && [ "$(cat "$STAMP" 2>/dev/null)" != "$(date +%F)" ]; then
+  if brew upgrade yt-dlp >/dev/null 2>&1 || brew list yt-dlp >/dev/null 2>&1; then
+    date +%F > "$STAMP"
+    echo "$LOG_TAG yt-dlp $(yt-dlp --version)"
+  fi
+fi
+
 # --skip-download --simulate against a throwaway, always-available video
 # is just how yt-dlp's --cookies-from-browser flag gets triggered to do
 # the extraction — no actual video is fetched.
