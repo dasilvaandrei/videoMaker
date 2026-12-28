@@ -12,6 +12,12 @@ on:
   push:
     branches: [main, "claude/**"]
     paths: ["worker/longform/episodes/**"]
+  # Retry: YouTube often blocks the runner's downloads until the Mac's
+  # cookie refresher (every 2 h) pushes fresh cookies, so an episode that
+  # couldn't get its songs is tried again here. The "todo" job makes these
+  # runs nearly free when everything is already scheduled.
+  schedule:
+    - cron: "47 */2 * * *"
   workflow_dispatch:
     inputs:
       slug:
@@ -32,7 +38,29 @@ permissions:
   contents: write
 
 jobs:
+  # Is there any episode without an upload? (Manual runs with a slug always go.)
+  todo:
+    runs-on: ubuntu-latest
+    outputs:
+      any: ${{ steps.check.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const dir = "worker/longform/episodes";
+            const pub = JSON.parse(fs.readFileSync("worker/longform/published.json", "utf8"));
+            const left = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).filter((s) => !pub.some((p) => p.slug === s));
+            console.log("not yet scheduled: " + (left.join(", ") || "none"));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "any=" + (left.length > 0 || !!process.env.SLUG) + "\n");
+          '
+
   publish:
+    needs: todo
+    if: ${{ needs.todo.outputs.any == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     # PO-token provider for yt-dlp, same as daily-pipeline.yml.
