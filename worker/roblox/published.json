@@ -30,5 +30,21 @@
     "youtubeVideoId": "UkIwNlg7DBY",
     "tiktokDraft": false,
     "publishedAt": "2026-12-28T17:13:58.148Z"
+  },
+  {
+    "slug": "rihanna",
+    "artist": "Rihanna",
+    "voice": "Liam",
+    "youtubeVideoId": "nH0sgLLoIQI",
+    "tiktokDraft": true,
+    "publishedAt": "2026-12-30T19:52:41.019Z"
+  },
+  {
+    "slug": "justin-bieber",
+    "artist": "Justin Bieber",
+    "voice": "Cody",
+    "youtubeVideoId": "4EmVOhvzy-A",
+    "tiktokDraft": true,
+    "publishedAt": "2026-12-30T19:54:28.549Z"
   }
 ]
