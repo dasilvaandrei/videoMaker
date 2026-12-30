@@ -33,7 +33,8 @@ const MEDIA_BUCKET = "media";
 const MAX_DOWNLOAD_ATTEMPTS = 3;
 const REFUSED = /not a bot|content isn.t available|cookies are no longer valid|HTTP Error (403|429)/i;
 // On the Mac, "content isn't available" means the video really is gone.
-const REFUSED_AT_HOME = /not a bot|HTTP Error (403|429)/i;
+// "fetch failed" is the Mac's own connection dropping during the upload.
+const REFUSED_AT_HOME = /not a bot|HTTP Error (403|429)|fetch failed/i;
 const REGION_BLOCKED = /not (made this video )?available in your country/i;
 // Stop asking once YouTube has clearly refused this machine.
 const MAX_REFUSALS_IN_A_ROW = 3;
