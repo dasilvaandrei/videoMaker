@@ -26,7 +26,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { downloadYoutubeSection } from "../lib/ytdlp.js";
+import { getSongSection, WaitingForMacError, type SongSection } from "../lib/robloxSongs.js";
 import { uploadYoutubeVideo } from "../lib/youtube.js";
 import { refreshAccessToken, uploadVideoToInbox } from "../lib/tiktok.js";
 import type { RobloxShortProps, RobloxShot, RobloxWord } from "../remotion/RobloxShort/RobloxShort.js";
@@ -39,6 +39,9 @@ const PUBLIC = path.join(WORKER, "public");
 const SONG_SECONDS = 5.5;
 // Shorts must stay under 30 s; narration longer than this gets sped up a little.
 const MAX_VO_SECONDS = 23.5;
+// Fixed, so every Short shares one stored background file. Long enough for
+// any narration (the background stops at "Congratulations").
+const BG_SECONDS = 30;
 
 interface QueueEntry {
   slug: string;
@@ -291,11 +294,22 @@ function buildProps(entry: QueueEntry, words: RobloxWord[], clipDurations: numbe
   };
 }
 
-async function song(youtubeId: string, start: number, seconds: number, out: string, tmpDir: string) {
-  const raw = path.join(tmpDir, `${path.basename(out, ".m4a")}-raw.mp4`);
-  await downloadYoutubeSection(youtubeId, start, +(start + seconds).toFixed(2), raw);
-  ffmpegErr(["-y", "-i", raw, "-vn", "-af", "loudnorm=I=-16:TP=-1.5", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out]);
-  rmSync(raw, { force: true });
+/** Gets both songs. Tries both even if one is refused, so the Mac is asked for everything at once. */
+async function getSongs(entry: QueueEntry, bg: Background, dir: string) {
+  const wanted: [SongSection, string][] = [
+    [{ youtubeId: bg.youtubeId, start: bg.start, seconds: BG_SECONDS }, "bg.m4a"],
+    [{ youtubeId: entry.biggest.youtubeId, start: entry.biggest.start, seconds: SONG_SECONDS + 0.5 }, "song.m4a"],
+  ];
+  let waiting: WaitingForMacError | null = null;
+  for (const [section, file] of wanted) {
+    try {
+      await getSongSection(section, path.join(dir, file));
+    } catch (err) {
+      if (!(err instanceof WaitingForMacError)) throw err;
+      waiting = err;
+    }
+  }
+  if (waiting) throw waiting;
 }
 
 // ---------- main ----------
@@ -308,6 +322,9 @@ async function makeMedia(entry: QueueEntry, manifest: Manifest, bg: Background):
   mkdirSync(dir, { recursive: true });
   const tmp = path.join(os.tmpdir(), `roblox-${entry.slug}`);
   mkdirSync(tmp, { recursive: true });
+
+  // First, because the narration below is paid for on every attempt.
+  await getSongs(entry, bg, dir);
 
   const clipDurations: number[] = [];
   for (const [i, url] of manifest.clips.entries()) {
@@ -332,8 +349,6 @@ async function makeMedia(entry: QueueEntry, manifest: Manifest, bg: Background):
     : alignWords(vo, entry.script, entry.artist.split(/\s+/).length);
 
   const props = buildProps(entry, words, clipDurations, bg);
-  await song(bg.youtubeId, bg.start, (props.bgUntil ?? 20) + 1, path.join(dir, "bg.m4a"), tmp);
-  await song(entry.biggest.youtubeId, entry.biggest.start, SONG_SECONDS + 0.5, path.join(dir, "song.m4a"), tmp);
   rmSync(tmp, { recursive: true, force: true });
   writeFileSync(path.join(dir, "props.json"), JSON.stringify(props, null, 1));
   return props;
@@ -440,6 +455,11 @@ async function main() {
       rmSync(out, { force: true });
       rmSync(path.join(PUBLIC, "roblox", entry.slug), { recursive: true, force: true });
     } catch (err) {
+      if (err instanceof WaitingForMacError) {
+        // Not a failure: fetch-roblox-songs.ts starts this workflow again.
+        console.warn(`::warning::${entry.slug} is waiting: ${err.message}`);
+        continue;
+      }
       console.error(`::error::${entry.slug} failed: ${(err as Error).stack}`);
       failed++;
     }

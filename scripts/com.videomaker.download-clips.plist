@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- macOS LaunchAgent: hourly, downloads the song clips YouTube refused to
-     GitHub Actions (see worker/src/jobs/download-song-clips.ts). Clips go
+     GitHub Actions (worker/src/jobs/download-song-clips.ts, and
+     fetch-roblox-songs.ts for the Roblox Shorts). Clips go
      straight to Supabase; nothing is kept on the Mac.
      Install: cp scripts/com.videomaker.download-clips.plist ~/Library/LaunchAgents/
               launchctl load ~/Library/LaunchAgents/com.videomaker.download-clips.plist
@@ -15,7 +16,7 @@
   <array>
     <string>/bin/sh</string>
     <string>-c</string>
-    <string>exec npm run download-song-clips -- --fallback &gt; /tmp/videomaker-download-clips.log 2&gt;&amp;1</string>
+    <string>{ npm run download-song-clips -- --fallback; npm run fetch-roblox-songs; } &gt; /tmp/videomaker-download-clips.log 2&gt;&amp;1</string>
   </array>
   <key>WorkingDirectory</key>
   <string>/Users/andreidasilva/Projects/videoMaker/worker</string>
