@@ -7,7 +7,7 @@
 // later if clip quality turns out to matter for retention.
 
 import { searchOfficialVideo, getVideosInfo } from "../lib/youtube.js";
-import { requeueEvictedClips } from "../lib/rankingActivity.js";
+import { fetchAllRows, requeueEvictedClips } from "../lib/rankingActivity.js";
 import { supabase } from "../lib/supabase.js";
 
 // Always download the longer window (enough for the #1 reveal's extended
@@ -72,18 +72,23 @@ export async function resolveSongClips() {
   }
 
   // Step 2: compute a clip window for any song with a video but no
-  // song_clips row yet.
-  const { data: allSongs, error: songsError } = await supabase
-    .from("songs")
-    .select("id, youtube_video_id")
-    .not("youtube_video_id", "is", null);
-  if (songsError) throw songsError;
+  // song_clips row yet. Both tables must be paged: when songs passed 1000
+  // rows (2026-12-29) the un-paged query silently dropped every new song,
+  // so nothing was ever queued for download and no video got published.
+  const allSongs = await fetchAllRows<{ id: string; youtube_video_id: string }>((from, to) =>
+    supabase
+      .from("songs")
+      .select("id, youtube_video_id")
+      .not("youtube_video_id", "is", null)
+      .order("id")
+      .range(from, to)
+  );
+  const existingClips = await fetchAllRows<{ song_id: string }>((from, to) =>
+    supabase.from("song_clips").select("song_id").order("id").range(from, to)
+  );
+  const songsWithClips = new Set(existingClips.map((c) => c.song_id));
 
-  const { data: existingClips, error: clipsError } = await supabase.from("song_clips").select("song_id");
-  if (clipsError) throw clipsError;
-  const songsWithClips = new Set((existingClips ?? []).map((c) => c.song_id as string));
-
-  const pending = (allSongs ?? []).filter((s) => !songsWithClips.has(s.id));
+  const pending = allSongs.filter((s) => !songsWithClips.has(s.id));
   console.log(`${pending.length} song(s) need a clip window`);
 
   // Batch duration lookups (videos.list allows 50 ids/call).
