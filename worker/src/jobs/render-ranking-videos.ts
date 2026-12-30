@@ -127,11 +127,17 @@ async function withRetry<T>(fn: () => Promise<T>, attempts = 2): Promise<T> {
 // goes in the next video's description (publish-post.ts).
 const MYSTERY_NUMBER_ONE = true;
 
+// One video is published per run, so rendering a whole backlog at once
+// would only fill Supabase storage. The rest stay 'queued' for later runs.
+const MAX_RENDERS_PER_RUN = 2;
+
 export async function renderRankingVideos() {
   const { data: videos, error } = await supabase
     .from("ranking_videos")
     .select("id, ranking_id, aspect_ratio, sponsor_name")
     .eq("render_status", "queued")
+    .order("created_at", { ascending: true })
+    .limit(MAX_RENDERS_PER_RUN)
     .returns<QueuedVideo[]>();
   if (error) throw error;
 

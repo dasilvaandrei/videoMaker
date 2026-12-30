@@ -31,6 +31,18 @@ export interface YoutubeVideoInfo {
   title: string;
   durationSeconds: number;
   viewCount: number;
+  /** Not playable in the US, where GitHub's runners (and much of the audience) are. */
+  usBlocked: boolean;
+}
+
+interface RegionRestriction {
+  allowed?: string[];
+  blocked?: string[];
+}
+
+function isBlockedInUs(r: RegionRestriction | undefined): boolean {
+  if (r?.allowed) return !r.allowed.includes("US");
+  return r?.blocked?.includes("US") ?? false;
 }
 
 export async function searchOfficialVideo(query: string): Promise<string | null> {
@@ -42,6 +54,7 @@ export async function searchOfficialVideo(query: string): Promise<string | null>
     type: "video",
     maxResults: "1",
     videoEmbeddable: "true",
+    regionCode: "US", // only videos that play in the US
   }).toString();
 
   const res = await fetch(url);
@@ -231,6 +244,7 @@ export async function getVideosInfo(videoIds: string[]): Promise<YoutubeVideoInf
         title: item.snippet?.title ?? "",
         durationSeconds: parseIso8601Duration(item.contentDetails?.duration ?? "PT0S"),
         viewCount: Number(item.statistics?.viewCount ?? 0),
+        usBlocked: isBlockedInUs(item.contentDetails?.regionRestriction),
       });
     }
   }

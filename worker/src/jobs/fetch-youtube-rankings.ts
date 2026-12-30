@@ -117,6 +117,13 @@ export async function fetchYoutubeRankings(onlyArtistNames?: string[]): Promise<
       console.warn(`${artistConfig.name}: only ${top5.length} eligible YouTube videos found, skipping`);
       continue;
     }
+    // Leaving one song out would make the ranking wrong, so skip the artist
+    // (the caller picks another one).
+    const blocked = top5.filter((v) => v.usBlocked);
+    if (blocked.length > 0) {
+      console.warn(`${artistConfig.name}: ${blocked.length} of the top 5 blocked in the US (${blocked.map((v) => v.title).join("; ")}), skipping`);
+      continue;
+    }
 
     const { data: ranking, error: rankingError } = await supabase
       .from("rankings")

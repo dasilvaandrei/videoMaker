@@ -95,6 +95,7 @@ export async function resolveSongClips() {
   const videoIds = [...new Set(pending.map((s) => s.youtube_video_id as string))];
   const videoInfos = await getVideosInfo(videoIds);
   const durationByVideoId = new Map(videoInfos.map((v) => [v.videoId, v.durationSeconds]));
+  const usBlockedIds = new Set(videoInfos.filter((v) => v.usBlocked).map((v) => v.videoId));
 
   for (const song of pending) {
     const duration = durationByVideoId.get(song.youtube_video_id as string);
@@ -114,9 +115,14 @@ export async function resolveSongClips() {
       start_seconds: clampedStart,
       end_seconds: end,
       selection_method: "percentage_heuristic",
-      status: "pending",
+      // 'failed' keeps any ranking with this song from being made.
+      status: usBlockedIds.has(song.youtube_video_id) ? "failed" : "pending",
     });
     if (error) throw error;
+    if (usBlockedIds.has(song.youtube_video_id)) {
+      console.warn(`song ${song.id} (video ${song.youtube_video_id}) is blocked in the US, not using it`);
+      continue;
+    }
     console.log(`queued clip window for song ${song.id}: ${clampedStart.toFixed(1)}s-${end.toFixed(1)}s`);
   }
 
