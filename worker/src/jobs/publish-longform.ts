@@ -617,7 +617,21 @@ async function main() {
         uploadedAt: new Date().toISOString(),
         ...(made.abc ? { thumbnails: THUMB_TEST } : {}),
       });
-      if (made.abc) console.log(`A/B/C thumbnails: A=${THUMB_TEST[0]} is set; add B and C in YouTube Studio → Test & Compare (files in the longform-thumbnails artifact)`);
+      // Studio-only steps the API can't do: a warning on the run, plus a
+      // checklist in the run's summary page.
+      const studio = `https://studio.youtube.com/video/${videoId}`;
+      const todo = [
+        `End screen: ${studio}/editor → End screen → Import from video (last long-form) → Save. Or ask Claude to do it in Chrome.`,
+        ...(made.abc ? [`Thumbnail test: ${studio}/edit → Thumbnail → Test & Compare → upload A, B, C from the longform-thumbnails artifact.`] : []),
+      ];
+      console.warn(`::warning title=${ep.artist}: finish in YouTube Studio::${todo.join(" | ")}`);
+      if (process.env.GITHUB_STEP_SUMMARY) {
+        writeFileSync(
+          process.env.GITHUB_STEP_SUMMARY,
+          `### ${ep.artist}: to do in YouTube Studio before ${publishAt.toISOString()}\n\n${todo.map((t) => `- [ ] ${t}`).join("\n")}\n\n`,
+          { flag: "a" }
+        );
+      }
       writeFileSync(publishedPath, JSON.stringify(published, null, 2) + "\n");
       rmSync(out, { force: true });
       for (const t of thumbs) rmSync(t, { force: true });
