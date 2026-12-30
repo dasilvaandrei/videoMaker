@@ -38,6 +38,17 @@
       "accessory": "chain"
     }
   },
+  "pronounce": {
+    "Abel Makkonen Tesfaye": "AH-bel mah-KOH-nen tes-FYE",
+    "Abel": "AH-bel",
+    "The Weeknd": "The Weekend",
+    "Weeknd": "Weekend",
+    "Scarborough": "SKAR-bur-oh",
+    "Earned It": "Earned It",
+    "Can't Feel My Face": "Can't Feel My Face",
+    "Starboy": "Starboy",
+    "Blinding Lights": "Blinding Lights"
+  },
   "upload": {
     "title": "The Story of The Weeknd: From Anonymous Mixtape to the Super Bowl",
     "description": "In 2011, a singer with no face and no interviews posted a free mixtape online. Fifteen years later, The Weeknd has the biggest hit in Billboard Hot 100 history, a Super Bowl halftime show and a tour that grossed over a billion dollars.\n\nThis is the whole story of Abel Tesfaye, drawn in pencil: the House of Balloons, the missing E, Drake, Earned It, Starboy, Blinding Lights, the Grammys feud and Hurry Up Tomorrow.\n\nWhich Weeknd song is your favorite? Tell me in the comments.",
@@ -92,7 +103,20 @@
         "y": 0.96,
         "scale": 0.5
       }
-    ]
+    ],
+    "before": {
+      "year": "2011",
+      "label": "NO FACE, NO NAME",
+      "prop": "laptop",
+      "person": {
+        "who": "abel",
+        "expression": "neutral"
+      }
+    },
+    "after": {
+      "year": "2021",
+      "label": "SUPER BOWL"
+    }
   },
   "titleSong": {
     "title": "Blinding Lights"

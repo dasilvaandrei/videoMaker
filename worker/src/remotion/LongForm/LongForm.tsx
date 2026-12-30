@@ -11,10 +11,10 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/PermanentMarker";
 import { handFont, PageTurn } from "../ArtistHistory/sketchKit.js";
-import { buildPage, H, pencilAt, placement, toPage, W, type Built, type EpisodeElement } from "./elements.js";
+import { buildPage, fillPage, H, pencilAt, placement, toPage, W, type Built, type EpisodeElement } from "./elements.js";
 import type { PersonOpts } from "./catalog.js";
 
-const { fontFamily: markerFont } = loadFont();
+export const { fontFamily: markerFont } = loadFont();
 
 export const FPS = 30;
 const LEAD = 8; // frames before the narration starts on a page
@@ -121,14 +121,14 @@ export const LandscapePaper: React.FC = () => (
   </svg>
 );
 
-const Paper: React.FC = () => <Img src={staticFile("longform/paper.jpg")} style={{ position: "absolute", inset: 0, width: W, height: H }} />;
+export const Paper: React.FC = () => <Img src={staticFile("longform/paper.jpg")} style={{ position: "absolute", inset: 0, width: W, height: H }} />;
 
 // ───────────────────────────── drawing ─────────────────────────────
 
 const progress = (frame: number, start: number, end: number) =>
   interpolate(frame, [start, Math.max(start + 0.01, end)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
-const Drawn: React.FC<{ built: Built[]; frame: number }> = ({ built, frame }) => (
+export const Drawn: React.FC<{ built: Built[]; frame: number }> = ({ built, frame }) => (
   <>
     <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
@@ -302,10 +302,15 @@ const outroElements = (artist: string): EpisodeElement[] => [
 ];
 
 const ScenePage: React.FC<{ scene: LongFormScene; layout: PageLayout; index: number; finished?: boolean }> = ({ scene, layout, index, finished }) => {
-  const elements = useMemo(
-    () => (scene.heading ? [{ type: "text", text: scene.heading, x: 0.5, y: 0.085, size: 70, atSec: -0.15 } as EpisodeElement, ...scene.elements] : scene.elements),
-    [scene]
-  );
+  // Never a blank page: the drawing starts while the previous page is still
+  // turning away (frame 0, LEAD frames before the narration), and the first
+  // picture starts right away even if its cue comes later in the narration.
+  // fillPage blows small scenes up to use the whole page.
+  const elements = useMemo(() => {
+    const early = -LEAD / FPS;
+    const pics = fillPage(scene.elements, (index + 1) * 7919).map((e, i) => (i === 0 ? { ...e, atSec: Math.min(e.atSec ?? 0, scene.heading ? 0.4 : early) } : e));
+    return scene.heading ? [{ type: "text", text: scene.heading, x: 0.5, y: 0.085, size: 70, atSec: early } as EpisodeElement, ...pics] : pics;
+  }, [scene, index]);
   const drawUntil = LEAD + layout.voFrames + (scene.song ? GAP - 4 : 0);
   return (
     <DrawnPage elements={elements} seed={(index + 1) * 7919} drawFrom={LEAD} drawUntil={drawUntil} frames={layout.frames} finished={finished}>
@@ -353,7 +358,7 @@ export const LongForm: React.FC<LongFormProps> = (props) => {
               <DrawnPage
                 elements={pg.kind === "title" ? title : outro}
                 seed={pg.kind === "title" ? 31 : 37}
-                drawFrom={6}
+                drawFrom={0}
                 drawUntil={pg.frames - TURN - 30}
                 frames={pg.frames}
                 finished={props.finished}

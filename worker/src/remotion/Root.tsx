@@ -29,6 +29,7 @@ import {
   type LongFormThumbnailProps,
 } from "./LongForm/LongForm.js";
 import { PROP_NAMES } from "./LongForm/catalog.js";
+import { LongFormThumbVariant, type LongFormThumbVariantProps } from "./LongForm/Thumbnails.js";
 
 // Studio preview for the long-form composition (no audio files needed).
 const longFormDemo: LongFormProps = {
@@ -61,6 +62,19 @@ const thumbnailDemo: LongFormThumbnailProps = {
   artist: "Bad Bunny",
   hook: "FROM BAGGING GROCERIES TO #1",
   person: { skin: "tan", hair: "short", shirt: "red", accessory: "sunglasses", expression: "cool", holding: "microphone" },
+};
+
+const thumbVariantDemo: LongFormThumbVariantProps = {
+  variant: "split",
+  artist: "Bad Bunny",
+  person: { skin: "tan", hair: "buzz", beard: "stubble", shirt: "teal", accessory: "sunglasses", expression: "cool", holding: "microphone" },
+  beforePerson: { skin: "tan", hair: "buzz", beard: "stubble", shirt: "teal", expression: "neutral" },
+  beforeProp: "grocerybag",
+  beforeYear: "2016",
+  beforeLabel: "GROCERY BAGGER",
+  afterYear: "2026",
+  afterLabel: "SUPER BOWL",
+  stat: "128M WATCHED",
 };
 
 const FPS = 30;
@@ -222,6 +236,7 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={({ props }: { props: LongFormProps }) => ({ durationInFrames: layoutLongForm(props).total })}
       />
       <Composition id="LongFormThumbnail" component={LongFormThumbnail} fps={FPS} width={1280} height={720} durationInFrames={1} defaultProps={thumbnailDemo} />
+      <Composition id="LongFormThumbVariant" component={LongFormThumbVariant} fps={FPS} width={1280} height={720} durationInFrames={1} defaultProps={thumbVariantDemo} />
       <Composition id="LongFormPaper" component={LongFormPaper} fps={FPS} width={1920} height={1080} durationInFrames={1} />
       <Composition
         id="LongFormCatalog"

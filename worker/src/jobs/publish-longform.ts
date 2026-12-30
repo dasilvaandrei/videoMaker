@@ -30,6 +30,7 @@ import { renderMedia, renderStill, selectComposition } from "@remotion/renderer"
 import { downloadYoutubeSection, ytdlpWithFallback } from "../lib/ytdlp.js";
 import { setYoutubeThumbnail, uploadYoutubeVideo } from "../lib/youtube.js";
 import { layoutLongForm, FPS, type LongFormProps, type LongFormScene, type LongFormSong, type LongFormThumbnailProps } from "../remotion/LongForm/LongForm.js";
+import type { LongFormThumbVariantProps, ThumbVariant } from "../remotion/LongForm/Thumbnails.js";
 import type { EpisodeElement } from "../remotion/LongForm/elements.js";
 import { PERSON_OPTIONS, PROP_NAMES, type PersonOpts } from "../remotion/LongForm/catalog.js";
 import { COLORS } from "../remotion/LongForm/sketch.js";
@@ -46,6 +47,9 @@ const TITLE_SONG_SECONDS = 6;
 const SLOT_DAYS = [2, 5]; // Tuesday, Friday
 const SLOT_HOUR = 9; // America/Los_Angeles
 const MIN_LEAD_HOURS = 3;
+// A/B/C thumbnail test (YouTube Studio "Test & Compare"), chosen 2026-12-30:
+// A is set on upload; all three are kept for the test.
+const THUMB_TEST: ThumbVariant[] = ["split", "chalk", "torn"];
 
 interface SongRef {
   title: string;
@@ -69,8 +73,20 @@ interface Episode {
   createdAt: string;
   voice: { id: string; name?: string };
   cast?: Record<string, PersonOpts>;
+  /** Respellings the narrator reads instead, e.g. { "Tesfaye": "tes-FYE" }. */
+  pronounce?: Record<string, string>;
   upload: { title: string; description: string; tags: string[] };
-  thumbnail: { hook: string; person: PersonOpts & { who?: string }; elements?: EpisodeElement[] };
+  thumbnail: {
+    /** Old single-style thumbnail text, used only when before/after are missing. */
+    hook?: string;
+    /** The artist now (mic, sunglasses…). */
+    person: PersonOpts & { who?: string };
+    elements?: EpisodeElement[];
+    /** The life before fame: year, short label, a prop, and optionally their look back then. */
+    before?: { year: string; label: string; prop: string; person?: PersonOpts & { who?: string } };
+    /** The peak: year and a short label ("SUPER BOWL"). */
+    after?: { year: string; label: string };
+  };
   titleSong: SongRef;
   outroSong?: SongRef;
   scenes: EpisodeScene[];
@@ -83,6 +99,8 @@ interface PublishedRecord {
   publishAt: string;
   seconds: number;
   uploadedAt: string;
+  /** Thumbnail styles rendered for the A/B/C test, A first (the one set on upload). */
+  thumbnails?: string[];
 }
 
 const sh = (cmd: string, args: string[]) => execFileSync(cmd, args, { maxBuffer: 256 * 1024 * 1024 }).toString();
@@ -131,6 +149,40 @@ async function narrate(ep: Episode, text: string, dir: string): Promise<{ file: 
   writeFileSync(file, Buffer.from(j.audio_base64, "base64"));
   writeFileSync(alignFile, JSON.stringify({ text, voice: ep.voice.id, alignment: j.alignment }));
   return { file, align: j.alignment };
+}
+
+/**
+ * The text the narrator actually reads: every `pronounce` key (whole words,
+ * case-insensitive) swapped for its respelling, e.g. "Abel Tesfaye" →
+ * "AH-bel tes-FYE". `at(i)` maps a character index in the original text to
+ * the spoken text, so cues written against the original still line up.
+ */
+export function respell(text: string, pronounce: Record<string, string> = {}): { spoken: string; at: (i: number) => number } {
+  const keys = Object.keys(pronounce).filter((k) => k.trim()).sort((a, b) => b.length - a.length);
+  const map = new Array<number>(text.length + 1);
+  if (!keys.length) {
+    for (let i = 0; i <= text.length; i++) map[i] = i;
+    return { spoken: text, at: (i) => map[Math.max(0, Math.min(text.length, i))] };
+  }
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const lower = new Map(keys.map((k) => [k.toLowerCase(), pronounce[k]]));
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${keys.map(esc).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  let spoken = "";
+  let last = 0;
+  const copy = (to: number) => {
+    for (let i = last; i < to; i++) map[i] = spoken.length + (i - last);
+    spoken += text.slice(last, to);
+  };
+  for (const m of text.matchAll(re)) {
+    copy(m.index!);
+    const rep = lower.get(m[0].toLowerCase()) ?? m[0];
+    for (let k = 0; k < m[0].length; k++) map[m.index! + k] = spoken.length + Math.floor((k * rep.length) / m[0].length);
+    spoken += rep;
+    last = m.index! + m[0].length;
+  }
+  copy(text.length);
+  map[text.length] = spoken.length;
+  return { spoken, at: (i) => map[Math.max(0, Math.min(text.length, i))] };
 }
 
 /** Seconds at which character `i` of `text` is spoken. */
@@ -210,6 +262,8 @@ const withCast = <T extends { who?: string }>(ep: Episode, p: T): T => (p.who &&
 interface Made {
   props: LongFormProps;
   thumb: LongFormThumbnailProps;
+  /** Props for the A/B/C thumbnails (without `variant`), when the episode has before/after. */
+  abc?: Omit<LongFormThumbVariantProps, "variant">;
   songs: { scene: number; title: string; youtubeId: string }[];
 }
 
@@ -230,8 +284,12 @@ async function makeMedia(ep: Episode): Promise<Made> {
   }
 
   // narration, one take, cut per scene
+  // The voice reads the respelled text; cues and scene cuts are worked out on
+  // the original and mapped across.
   const joined = ep.scenes.map((s) => s.narration.trim()).join("\n\n");
-  const { file, align } = await narrate(ep, joined, dir);
+  const said = respell(joined, ep.pronounce);
+  const { file, align } = await narrate(ep, said.spoken, dir);
+  const spokenAt = (i: number, end = false) => timeAt(align, said.spoken, said.at(i), end);
   const total = duration(file);
   const offsets: number[] = [];
   let o = 0;
@@ -240,8 +298,8 @@ async function makeMedia(ep: Episode): Promise<Made> {
     o += s.narration.trim().length + 2;
   }
   const spoken = ep.scenes.map((s, i) => ({
-    start: timeAt(align, joined, offsets[i]),
-    end: timeAt(align, joined, offsets[i] + s.narration.trim().length - 1, true),
+    start: spokenAt(offsets[i]),
+    end: spokenAt(offsets[i] + s.narration.trim().length - 1, true),
   }));
   const cuts = spoken.map((sp, i) => ({
     from: i === 0 ? 0 : (spoken[i - 1].end + sp.start) / 2,
@@ -264,7 +322,7 @@ async function makeMedia(ep: Episode): Promise<Made> {
       if (!phrase) return undefined;
       const idx = findPhrase(text, phrase);
       if (idx < 0) return undefined;
-      return Math.max(0, timeAt(align, joined, offsets[i] + idx) - trimmed[i].from);
+      return Math.max(0, spokenAt(offsets[i] + idx) - trimmed[i].from);
     };
     const elements = s.elements.map((e) => {
       const el = withCast(ep, e);
@@ -309,12 +367,29 @@ async function makeMedia(ep: Episode): Promise<Made> {
   const props: LongFormProps = { artist: ep.artist, scenes, titleSong, outroSong };
   const thumb: LongFormThumbnailProps = {
     artist: ep.artist,
-    hook: ep.thumbnail.hook,
+    hook: ep.thumbnail.hook ?? "",
     person: withCast(ep, ep.thumbnail.person),
     elements: (ep.thumbnail.elements ?? []).map((e) => withCast(ep, e as EpisodeElement & { who?: string })),
   };
+  const th = ep.thumbnail;
+  let abc: Made["abc"];
+  if (th.before && th.after) {
+    const now = withCast(ep, th.person);
+    // back then: their own look if given, else today's without the star props
+    const { holding: _h, accessory: _a, ...plain } = now;
+    abc = {
+      artist: ep.artist,
+      person: now,
+      beforePerson: th.before.person ? withCast(ep, th.before.person) : { ...plain, expression: "neutral" },
+      beforeProp: th.before.prop,
+      beforeYear: th.before.year,
+      beforeLabel: th.before.label,
+      afterYear: th.after.year,
+      afterLabel: th.after.label,
+    };
+  }
   writeFileSync(path.join(dir, "props.json"), JSON.stringify(props, null, 1));
-  return { props, thumb, songs };
+  return { props, thumb, abc, songs };
 }
 
 // ───────────── render ─────────────
@@ -332,17 +407,30 @@ async function withBundle<T>(fn: (serveUrl: string) => Promise<T>): Promise<T> {
   }
 }
 
-async function render(serveUrl: string, made: Made, out: string, thumbOut: string, stills?: number[]) {
+/** Renders the thumbnail(s): A, B, C for the test, or the old single style. Returns the files, A first. */
+async function renderThumbs(serveUrl: string, made: Made, base: string): Promise<string[]> {
+  const files: string[] = [];
+  const jobs: { id: string; props: Record<string, unknown>; file: string }[] = made.abc
+    ? THUMB_TEST.map((variant, i) => ({ id: "LongFormThumbVariant", props: { ...made.abc, variant }, file: `${base}-thumb-${"ABC"[i]}-${variant}.jpg` }))
+    : [{ id: "LongFormThumbnail", props: made.thumb, file: `${base}-thumb.jpg` }];
+  for (const j of jobs) {
+    const composition = await selectComposition({ serveUrl, id: j.id, inputProps: j.props });
+    await renderStill({ composition, serveUrl, output: j.file, inputProps: j.props, imageFormat: "jpeg", jpegQuality: 90 });
+    files.push(j.file);
+  }
+  return files;
+}
+
+async function render(serveUrl: string, made: Made, out: string, stills?: number[]): Promise<string[]> {
   const composition = await selectComposition({ serveUrl, id: "LongForm", inputProps: made.props });
-  const thumbComp = await selectComposition({ serveUrl, id: "LongFormThumbnail", inputProps: made.thumb });
-  await renderStill({ composition: thumbComp, serveUrl, output: thumbOut, inputProps: made.thumb, imageFormat: "jpeg", jpegQuality: 90 });
+  const thumbs = await renderThumbs(serveUrl, made, out.replace(/\.mp4$/, ""));
   if (stills) {
     for (const frame of stills) {
       const file = path.join(path.dirname(out), `${path.basename(out, ".mp4")}-${frame}.png`);
       await renderStill({ composition, serveUrl, output: file, inputProps: made.props, frame });
       console.log(file);
     }
-    return;
+    return thumbs;
   }
   const raw = path.join(os.tmpdir(), "longform-raw.mp4");
   let last = 0;
@@ -363,6 +451,7 @@ async function render(serveUrl: string, made: Made, out: string, thumbOut: strin
   // Remotion writes full-range yuvj420p; re-encode to standard tv-range yuv420p.
   ffmpeg(["-i", raw, "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]);
   rmSync(raw, { force: true });
+  return thumbs;
 }
 
 // ───────────── schedule + upload ─────────────
@@ -508,18 +597,17 @@ async function main() {
       const made = await makeMedia(ep);
       const outDir = noUpload || stills ? path.join(os.homedir(), "Desktop") : os.tmpdir();
       const out = path.join(outDir, `longform-${ep.slug}.mp4`);
-      const thumb = path.join(outDir, `longform-${ep.slug}-thumb.jpg`);
-      await withBundle((url) => render(url, made, out, thumb, stills));
+      const thumbs = await withBundle((url) => render(url, made, out, stills));
       if (stills) continue;
       console.log(`rendered ${out} (${(duration(out) / 60).toFixed(1)} min)`);
       if (process.env.LONGFORM_KEEP_DIR) {
         mkdirSync(process.env.LONGFORM_KEEP_DIR, { recursive: true });
         copyFileSync(out, path.join(process.env.LONGFORM_KEEP_DIR, path.basename(out)));
-        copyFileSync(thumb, path.join(process.env.LONGFORM_KEEP_DIR, path.basename(thumb)));
+        for (const t of thumbs) copyFileSync(t, path.join(process.env.LONGFORM_KEEP_DIR, path.basename(t)));
       }
       if (noUpload) continue;
       const publishAt = process.env.LONGFORM_PUBLISH_AT ? new Date(process.env.LONGFORM_PUBLISH_AT) : nextSlot(published);
-      const videoId = await publish(ep, made, out, thumb, publishAt);
+      const videoId = await publish(ep, made, out, thumbs[0], publishAt);
       published.push({
         slug: ep.slug,
         artist: ep.artist,
@@ -527,10 +615,12 @@ async function main() {
         publishAt: publishAt.toISOString(),
         seconds: Math.round(duration(out)),
         uploadedAt: new Date().toISOString(),
+        ...(made.abc ? { thumbnails: THUMB_TEST } : {}),
       });
+      if (made.abc) console.log(`A/B/C thumbnails: A=${THUMB_TEST[0]} is set; add B and C in YouTube Studio → Test & Compare (files in the longform-thumbnails artifact)`);
       writeFileSync(publishedPath, JSON.stringify(published, null, 2) + "\n");
       rmSync(out, { force: true });
-      rmSync(thumb, { force: true });
+      for (const t of thumbs) rmSync(t, { force: true });
       rmSync(path.join(PUBLIC, "longform", ep.slug), { recursive: true, force: true });
     } catch (err) {
       // YouTube blocking the runner is expected now and then; the workflow's

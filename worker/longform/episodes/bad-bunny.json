@@ -72,6 +72,24 @@
       "shirt": "black"
     }
   },
+  "pronounce": {
+    "Benito Antonio Martínez Ocasio": "beh-NEE-toh an-TOH-nee-oh mar-TEE-nez oh-KAH-see-oh",
+    "Benito": "beh-NEE-toh",
+    "Vega Baja": "VAY-gah BAH-hah",
+    "Arecibo": "ah-reh-SEE-boh",
+    "DJ Luian": "D.J. loo-YAHN",
+    "Balvin": "bal-VEEN",
+    "reggaetón": "reh-geh-TOHN",
+    "Mía": "MEE-ah",
+    "Diles": "DEE-less",
+    "Soy Peor": "soy peh-OR",
+    "Un Verano Sin Ti": "oon veh-RAH-noh seen tee",
+    "Yo Hago Lo Que Me Da La Gana": "yoh AH-goh loh keh meh dah lah GAH-nah",
+    "El Último Tour Del Mundo": "el OOL-tee-moh tour del MOON-doh",
+    "Debí Tirar Más Fotos": "deh-BEE tee-RAR mahs FOH-tohs",
+    "Bad Bunny": "Bad Bunny",
+    "I Like It": "I Like It"
+  },
   "upload": {
     "title": "The Story of Bad Bunny: From Grocery Bagger to the Super Bowl",
     "description": "In 2016, Benito Antonio Martínez Ocasio was bagging groceries in Vega Baja, Puerto Rico, and uploading songs to SoundCloud at night. Ten years later he won the Grammy for Album of the Year and headlined the Super Bowl halftime show, almost entirely in Spanish.\n\nThis is the whole story of Bad Bunny, drawn in pencil: the bunny suit behind the name, DJ Luian, I Like It, WrestleMania, Un Verano Sin Ti, Debí Tirar Más Fotos and the biggest stage in American TV.\n\nWhich Bad Bunny song is your favorite? Tell me in the comments.",
@@ -124,7 +142,16 @@
         "y": 0.96,
         "scale": 0.5
       }
-    ]
+    ],
+    "before": {
+      "year": "2016",
+      "label": "GROCERY BAGGER",
+      "prop": "grocerybag"
+    },
+    "after": {
+      "year": "2026",
+      "label": "SUPER BOWL"
+    }
   },
   "titleSong": {
     "title": "DtMF",

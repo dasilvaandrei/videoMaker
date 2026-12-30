@@ -55,10 +55,19 @@ export function checkEpisode(ep) {
   };
   for (const [name, look] of Object.entries(cast)) checkPerson(look, `cast.${name}`);
 
+  // Thumbnails: three styles (A/B/C test) built from a before → after contrast.
   const th = ep.thumbnail ?? {};
-  if (!th.hook || th.hook.length > 36) err("thumbnail.hook missing or over 36 characters");
   if (!th.person) err("thumbnail.person missing");
   else checkPerson(th.person, "thumbnail.person");
+  const b4 = th.before ?? {};
+  const af = th.after ?? {};
+  if (!b4.year || String(b4.year).length > 6) err('thumbnail.before.year missing or over 6 characters (e.g. "2016")');
+  if (!b4.label || b4.label.length > 18) err('thumbnail.before.label missing or over 18 characters (e.g. "GROCERY BAGGER")');
+  if (!b4.prop || !catalog.props.includes(b4.prop)) err(`thumbnail.before.prop "${b4.prop}" isn't a prop (the old life, e.g. "grocerybag")`);
+  if (b4.person) checkPerson(b4.person, "thumbnail.before.person");
+  if (!af.year || String(af.year).length > 6) err('thumbnail.after.year missing or over 6 characters (e.g. "2026")');
+  if (!af.label || af.label.length > 12) err('thumbnail.after.label missing or over 12 characters (e.g. "SUPER BOWL")');
+  if (th.hook && th.hook.length > 36) err("thumbnail.hook over 36 characters");
 
   if (!ep.titleSong?.title) err("titleSong.title missing");
 
@@ -68,6 +77,19 @@ export function checkEpisode(ep) {
   const total = words(narration);
   if (total < 650 || total > 1250) err(`${total} words of narration; aim for 800-1100 (about 5-7 minutes)`);
   if (narration.length > 9500) err(`${narration.length} characters of narration; the voice request takes at most 9500`);
+
+  // Phonetic respellings: the narrator reads these instead of the written names.
+  const pr = ep.pronounce;
+  if (!pr || typeof pr !== "object" || Array.isArray(pr)) err('pronounce missing: an object of { "Name as written": "respelling" } for the artist, album and song names in the narration');
+  else {
+    for (const [k, v] of Object.entries(pr)) {
+      if (typeof v !== "string" || !v.trim() || v.length > 80) err(`pronounce "${k}": the respelling must be a non-empty string under 80 characters`);
+      if (findPhrase(narration, k) < 0) warn(`pronounce "${k}" never appears in the narration`);
+    }
+    const covered = (name) => Object.keys(pr).some((k) => fold(k).includes(fold(name)) || fold(name).includes(fold(k)));
+    const names = [ep.artist, ep.titleSong?.title, ep.outroSong?.title, ...scenes.map((s) => s.song?.title)].filter(Boolean);
+    for (const n of new Set(names)) if (findPhrase(narration, n) >= 0 && !covered(n)) err(`"${n}" is said in the narration but has no pronounce entry; add one (write it as itself if a US narrator can't get it wrong)`);
+  }
   let songs = 0;
   let chapters = 0;
 

@@ -18,11 +18,11 @@ taped onto the page between scenes. They post on **Tuesdays and Fridays at
      The character timestamps say exactly when each `at` phrase is spoken.
    - Each scene's song: the official video, cut to its most-replayed
      stretch (YouTube's heatmap) unless `start` is given.
-   - A render of the `LongForm` composition and the `LongFormThumbnail`
-     still.
+   - A render of the `LongForm` composition and three thumbnails for an
+     A/B/C test (see "Thumbnail test" below).
    - An upload to YouTube as **private with `publishAt`** set to the next
-     free Tue/Fri 9 AM Pacific, at least 3 hours out. Then it sets the
-     thumbnail.
+     free Tue/Fri 9 AM Pacific, at least 3 hours out. Then it sets
+     thumbnail A.
    - A record in `published.json`. The video is also kept as the run's
      `longform-video` artifact for 7 days.
    - Before narrating, it tests one song download. YouTube often blocks
@@ -34,7 +34,24 @@ taped onto the page between scenes. They post on **Tuesdays and Fridays at
      without music.
    - To re-make an episode by hand, run the workflow with `slug`. You
      can also give `publish_at` (ISO UTC) to target a specific slot.
-3. **Review.** Until its publish time the video is private. Watch it in
+3. **Thumbnail test.** Each upload gets three thumbnails, rendered from
+   `thumbnail.before/after/person`:
+   - **A, split:** grey pencil "before" on the left, a torn edge, and the
+     artist on a hot stage on the right.
+   - **B, chalk:** chalkboard, spotlight, the old job crossed out, the
+     peak in glowing yellow.
+   - **C, torn:** the notebook page ripped open onto a stage with the
+     artist bursting out.
+
+   A is set on the video automatically. The YouTube API can't run a
+   thumbnail test, so B and C are added by hand: download the
+   `longform-thumbnails` artifact from the workflow run (kept 30 days),
+   then in YouTube Studio open the video → Thumbnail → **Test & Compare**
+   → upload A, B and C. YouTube splits viewers between them and picks the
+   one with the most watch time. This test runs for The Weeknd, Taylor
+   Swift and Drake (decided 2026-12-30). After that, keep the winning style
+   and set `THUMB_TEST` in `src/jobs/publish-longform.ts` to just it.
+4. **Review.** Until its publish time the video is private. Watch it in
    YouTube Studio (or the artifact). To stop it, change its visibility or
    delete it there.
 
@@ -81,6 +98,20 @@ npx tsx src/jobs/render-artist-history.ts LongFormCatalog2 --frames 0           
   soften it ("one of the biggest…").
 - Write numbers the way they should be spoken: "twenty-two-year-old", "a
   hundred million". Years can stay as digits.
+- **Pronunciation.** Keep names spelled correctly in the narration, and add
+  a `pronounce` entry for **every artist, album and song name the narration
+  says** (and any other name a US narrator could get wrong: people, towns,
+  Spanish or other non-English words). The narrator reads the respelling
+  instead. Write respellings in lowercase syllables joined by hyphens, with
+  the stressed syllable in capitals: `"Benito": "beh-NEE-toh"`,
+  `"Un Verano Sin Ti": "oon veh-RAH-noh seen tee"`,
+  `"The Weeknd": "The Weekend"`, `"DtMF": "D.T.M.F."`. A plain-English name
+  that can't be misread still gets an entry, written as itself
+  (`"Blinding Lights": "Blinding Lights"`). That shows it was checked. Keys
+  match whole words, ignoring case, and the longest key wins, so you can list
+  both `"Benito Antonio Martínez Ocasio"` and `"Benito"`. The checker rejects
+  an episode when the artist's name or a song title appears in the narration
+  without an entry.
 - The last scene ends with the question **"So, which <Artist> song is your
   favorite?"**
 - Narration plays alone, and song clips play after it. Never write "listen
@@ -114,11 +145,23 @@ The page is 1920×1080. Positions are **fractions**: `x` runs 0 (left) to 1
 - `heading` (optional, at most 40 characters) is written across the top of
   the page first, like a notebook title. Keep other elements below `y` 0.14.
 - Natural sizes at `scale` 1: a person is about 450 px tall (42% of the
-  page); most props are 150–300 px. People usually use scale 0.8–1.0;
-  buildings 0.6–1.2; small props 0.4–0.8.
-- Use **3–7 elements per scene** (2–9 allowed). Leave space, and don't stack
-  things on top of each other. Spread across the width, with roughly 0.15
-  between people.
+  page); most props are 150–300 px.
+- **Fill the page. Draw big.** Small drawings on a mostly white page look
+  empty. People use scale **1.0–1.3**, buildings **1.0–1.5**, and props
+  **0.8–1.4**. Don't go under 0.7 for anything that matters. Headline
+  `text` is 110–160. Use the height too: put things above the floor
+  (`y` 0.3–0.6) and avoid a single thin row along the bottom.
+- Use **4–7 elements per scene** (2–9 allowed). Together they should cover
+  most of the page from left to right and top to bottom. Don't stack things
+  on top of each other: keep roughly 0.18 between people.
+- When rendering, each drawing grows on its own (up to 1.5×, or more for
+  small props) until it nearly touches a neighbour or the page edge. That
+  fills any gaps left over. It never moves things into each other, so
+  spacing them evenly lets everything grow the most.
+- **Never a blank page.** The drawing starts while the page is turning, and
+  the first element is drawn straight away whatever its cue. So make
+  element 1 something that fits the scene's opening sentence, and give it an
+  `at` from that sentence.
 - **`at`**: a phrase copied exactly (case doesn't matter) from that scene's
   narration. The element starts drawing as those words are spoken. Give
   almost every element an `at`, in the order they're spoken, so the drawing
@@ -179,10 +222,19 @@ white, gray, brown, gold, teal, tan, silver.
   `<` or `>`. Chapters (from the scenes' `chapter` fields) and the songs
   list are added automatically.
 - `upload.tags`: 8–15 tags.
-- `thumbnail.hook`: at most 36 characters, in capitals, the contrast that
-  makes people click ("FROM GROCERY BAGGER TO SUPER BOWL").
-  `thumbnail.person` is the artist's look, usually with sunglasses or
-  holding a microphone.
+- `thumbnail`: the before → after contrast that makes people click.
+  Three thumbnail styles are built from the same fields (see "Thumbnail
+  test" below).
+  - `person`: the artist now, usually `"expression": "cool"` with
+    sunglasses and/or `"holding": "microphone"`.
+  - `before`: `year` (e.g. `"2016"`), `label` (at most 18 characters, in
+    capitals, e.g. `"GROCERY BAGGER"`), and `prop` (a catalog prop for the
+    old life, e.g. `"grocerybag"`, `"laptop"`, `"car"`). There's an
+    optional `person` for their look back then. By default it's today's
+    look without the mic or sunglasses.
+  - `after`: `year` and `label` (at most 12 characters, in capitals, e.g.
+    `"SUPER BOWL"`, `"#1 IN WORLD"`, `"GRAMMYS"`).
+  - Both labels must be true and checkable, like the narration.
 - Every scene should have a `chapter` (a short title). Scene 1's is
   "Intro".
 
@@ -196,7 +248,12 @@ white, gray, brown, gold, teal, tan, silver.
   "voice": { "id": "IKne3meq5aSn9XLyUdCD", "name": "Charlie" },
   "cast": { "benito": { "skin": "tan", "hair": "buzz", "beard": "stubble", "shirt": "teal" } },
   "upload": { "title": "…", "description": "…", "tags": ["…"] },
-  "thumbnail": { "hook": "FROM GROCERY BAGGER TO SUPER BOWL", "person": { "who": "benito", "expression": "cool", "holding": "microphone" } },
+  "pronounce": { "Benito": "beh-NEE-toh", "Vega Baja": "VAY-gah BAH-hah", "Bad Bunny": "Bad Bunny", "Diles": "DEE-less", "DtMF": "D.T.M.F." },
+  "thumbnail": {
+    "person": { "who": "benito", "expression": "cool", "holding": "microphone", "accessory": "sunglasses" },
+    "before": { "year": "2016", "label": "GROCERY BAGGER", "prop": "grocerybag" },
+    "after": { "year": "2026", "label": "SUPER BOWL" }
+  },
   "titleSong": { "title": "DtMF", "youtubeId": "v9T_MGfzq7I", "start": 84 },
   "scenes": [
     {

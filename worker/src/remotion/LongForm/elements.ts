@@ -165,6 +165,93 @@ function artFor(el: EpisodeElement, k: number, tx: number, ty: number): Art {
   }
 }
 
+// ───────────── filling the page ─────────────
+
+/** The page area a scene's drawings should fill: right of the margin, below the heading. */
+const FILL = { x0: 0.11 * W, x1: 0.97 * W, y0: 0.15 * H, y1: 0.97 * H };
+
+/** Rough page-space bounding box of one element (rotation ignored). */
+function bounds(el: EpisodeElement, k: number): [number, number, number, number] | undefined {
+  const tx = (el.type === "arrow" ? (el.from ?? [0.4, 0.5])[0] : el.x ?? 0.5) * W;
+  const ty = (el.type === "arrow" ? (el.from ?? [0.4, 0.5])[1] : el.y ?? (el.type === "text" || el.type === "bubble" ? 0.5 : 0.85)) * H;
+  const sc = el.type === "arrow" || el.type === "bubble" || el.type === "text" ? 1 : el.scale ?? 1;
+  const art = artFor(el, k, tx, ty);
+  let b = [Infinity, Infinity, -Infinity, -Infinity];
+  const add = (x: number, y: number) => {
+    const px = tx + (el.flip ? -x : x) * sc;
+    const py = ty + y * sc;
+    b = [Math.min(b[0], px), Math.min(b[1], py), Math.max(b[2], px), Math.max(b[3], py)];
+  };
+  for (const m of art.marks) for (const set of m.drawable.sets) for (const op of set.ops) for (let i = 0; i + 1 < op.data.length; i += 2) add(op.data[i], op.data[i + 1]);
+  for (const t of art.texts) {
+    const hw = textWidth(t.text, t.size) / 2;
+    add(t.x - hw, t.y - t.size / 2);
+    add(t.x + hw, t.y + t.size / 2);
+  }
+  if (el.label) add(0, 44 / sc + 46 / sc);
+  return b[0] === Infinity ? undefined : (b as [number, number, number, number]);
+}
+
+/**
+ * Scenes are often written with small drawings that leave most of the page
+ * empty. This grows every person, prop and text in place, a step at a time
+ * and all together, stopping each one when it would bump into a neighbour
+ * it wasn't already touching or leave the page (it slides back onto the
+ * page when it can). Small props may grow the most. Never shrinks anything;
+ * arrows and speech bubbles stay as written.
+ */
+export function fillPage(elements: EpisodeElement[], seed = 1): EpisodeElement[] {
+  type Box = [number, number, number, number];
+  const PAD = 18;
+  const hit = (a: Box, b: Box) => a[0] < b[2] + PAD && b[0] < a[2] + PAD && a[1] < b[3] + PAD && b[1] < a[3] + PAD;
+  const grows = (el: EpisodeElement) => el.type !== "arrow" && el.type !== "bubble";
+  const items = elements.map((el, i) => {
+    const box = el.type === "arrow" ? undefined : bounds(el, seed + i * 1000);
+    const ax = (el.x ?? 0.5) * W;
+    const ay = (el.y ?? (el.type === "text" ? 0.5 : 0.85)) * H;
+    const size = box ? Math.max(box[2] - box[0], box[3] - box[1]) : 0;
+    // people and text up to 1.5x; small props until they're about 300 px, at most 2.2x
+    const cap = !box || !grows(el) ? 1 : el.type === "person" || el.type === "text" ? 1.5 : Math.min(2.2, Math.max(1.5, 300 / Math.max(1, size)));
+    return { el, box, ax, ay, f: 1, dx: 0, dy: 0, cap, done: !box || cap <= 1 };
+  });
+  const placed = (it: (typeof items)[number], f: number): { b: Box; dx: number; dy: number } => {
+    const o = it.box!;
+    let b: Box = [it.ax + (o[0] - it.ax) * f, it.ay + (o[1] - it.ay) * f, it.ax + (o[2] - it.ax) * f, it.ay + (o[3] - it.ay) * f];
+    // slide back onto the page
+    const dx = b[0] < FILL.x0 ? FILL.x0 - b[0] : b[2] > FILL.x1 ? FILL.x1 - b[2] : 0;
+    const dy = b[1] < FILL.y0 ? FILL.y0 - b[1] : b[3] > FILL.y1 ? FILL.y1 - b[3] : 0;
+    b = [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy];
+    return { b, dx, dy };
+  };
+  const current = items.map((it) => (it.box ? placed(it, 1).b : undefined));
+  const touching = items.map((a, i) => items.map((b, j) => i !== j && !!current[i] && !!current[j] && hit(current[i]!, current[j]!)));
+  for (let round = 0; round < 40 && items.some((it) => !it.done); round++) {
+    items.forEach((it, i) => {
+      if (it.done) return;
+      const f = Math.min(it.cap, it.f + 0.04);
+      const p = placed(it, f);
+      const offPage = p.b[0] < FILL.x0 - 1 || p.b[2] > FILL.x1 + 1 || p.b[1] < FILL.y0 - 1 || p.b[3] > FILL.y1 + 1;
+      const bumps = current.some((c, j) => j !== i && c && !touching[i][j] && hit(p.b, c));
+      if (offPage || bumps) {
+        it.done = true;
+        return;
+      }
+      it.f = f;
+      it.dx = p.dx;
+      it.dy = p.dy;
+      current[i] = p.b;
+      if (f >= it.cap) it.done = true;
+    });
+  }
+  return items.map(({ el, f, dx, dy }) => {
+    if (f <= 1.001 && !dx && !dy) return el;
+    const out: EpisodeElement = { ...el, x: (el.x ?? 0.5) + dx / W, y: (el.y ?? (el.type === "text" ? 0.5 : 0.85)) + dy / H };
+    if (el.type === "text") out.size = (el.size ?? 72) * f;
+    else out.scale = (el.scale ?? 1) * f;
+    return out;
+  });
+}
+
 const markFrames = (marks: Mark[]) => (marks.length ? Math.min(54, Math.max(20, 10 + marks.length * 2.2)) : 0);
 const textFrames = (t: string) => Math.min(48, Math.max(10, 6 + t.length * 1.3));
 
@@ -215,7 +302,8 @@ export function buildPage(elements: EpisodeElement[], seed: number, from: number
   const total = (d: Draft) => d.draw + d.write.reduce((a, b) => a + b, 0);
   const schedule = (speed: number) => {
     const starts: number[] = [];
-    let prevEnd = from - 3;
+    // (an element cued before `from`, e.g. drawing under the page turn, may start early)
+    let prevEnd = Math.min(from, desired[0] ?? from) - 3;
     drafts.forEach((d, idx) => {
       const s = Math.max(desired[idx], prevEnd + 3);
       starts.push(s);
