@@ -51,7 +51,14 @@ taped onto the page between scenes. They post on **Tuesdays and Fridays at
    one with the most watch time. This test runs for The Weeknd, Taylor
    Swift and Drake (decided 2026-12-30). After that, keep the winning style
    and set `THUMB_TEST` in `src/jobs/publish-longform.ts` to just it.
-4. **Review.** Until its publish time the video is private. Watch it in
+4. **End screen.** The last 15 seconds (the outro) are laid out for
+   YouTube's end screen: "Watch this next" with an empty box under it on the
+   left, and "Subscribe!" with an empty space under it on the right. The
+   YouTube API can't add end screens, so each upload needs it done once in
+   Studio: open the video → Editor → End screen → **Import from video** → pick
+   the last long-form video, then check that the video box sits under "Watch
+   this next" and the subscribe circle under "Subscribe!" → Save.
+5. **Review.** Until its publish time the video is private. Watch it in
    YouTube Studio (or the artifact). To stop it, change its visibility or
    delete it there.
 

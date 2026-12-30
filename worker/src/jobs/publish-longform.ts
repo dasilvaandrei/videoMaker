@@ -29,7 +29,7 @@ import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { downloadYoutubeSection, ytdlpWithFallback } from "../lib/ytdlp.js";
 import { setYoutubeThumbnail, uploadYoutubeVideo } from "../lib/youtube.js";
-import { layoutLongForm, FPS, type LongFormProps, type LongFormScene, type LongFormSong, type LongFormThumbnailProps } from "../remotion/LongForm/LongForm.js";
+import { layoutLongForm, FPS, OUTRO_SECONDS, type LongFormProps, type LongFormScene, type LongFormSong, type LongFormThumbnailProps } from "../remotion/LongForm/LongForm.js";
 import type { LongFormThumbVariantProps, ThumbVariant } from "../remotion/LongForm/Thumbnails.js";
 import type { EpisodeElement } from "../remotion/LongForm/elements.js";
 import { PERSON_OPTIONS, PROP_NAMES, type PersonOpts } from "../remotion/LongForm/catalog.js";
@@ -349,8 +349,8 @@ async function makeMedia(ep: Episode): Promise<Made> {
     await fetchSong(ep, ep.titleSong, TITLE_SONG_SECONDS, path.join(dir, "title.mp4"), tmp);
     titleSong = { src: `${rel}/title.mp4`, label: ep.titleSong.title, seconds: TITLE_SONG_SECONDS };
     const outroRef = ep.outroSong ?? ep.titleSong;
-    await fetchSong(ep, outroRef, 6, path.join(dir, "outro.mp4"), tmp, ep.outroSong ? 0 : TITLE_SONG_SECONDS);
-    outroSong = { src: `${rel}/outro.mp4`, label: outroRef.title, seconds: 6 };
+    await fetchSong(ep, outroRef, OUTRO_SECONDS, path.join(dir, "outro.mp4"), tmp, ep.outroSong ? 0 : TITLE_SONG_SECONDS);
+    outroSong = { src: `${rel}/outro.mp4`, label: outroRef.title, seconds: OUTRO_SECONDS };
   } catch (err) {
     console.warn(`::warning::title/outro song failed: ${(err as Error).message.slice(0, 300)}`);
   }

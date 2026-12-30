@@ -56,7 +56,10 @@ export interface PageLayout {
 }
 
 const TITLE_FRAMES = 6 * FPS;
-const OUTRO_FRAMES = 6 * FPS;
+// The outro doubles as the YouTube end screen (5-20 s): its middle and
+// lower half stay empty for the "watch next" video and subscribe pop-ups.
+export const OUTRO_SECONDS = 15;
+const OUTRO_FRAMES = OUTRO_SECONDS * FPS;
 
 export function layoutLongForm(p: LongFormProps): { pages: PageLayout[]; total: number } {
   const pages: PageLayout[] = [];
@@ -293,12 +296,19 @@ const titleElements = (artist: string): EpisodeElement[] => [
   { type: "arrow", from: [0.34, 0.68], to: [0.66, 0.68], curve: 0.08 },
 ];
 
+// End screen layout. In YouTube Studio the "video" element goes in the
+// empty box under "Watch this next" (left, x 0.12-0.58, y 0.47-0.92) and the
+// "subscribe" element in the space under "Subscribe!" (right, around x 0.78,
+// y 0.66). Nothing is drawn there.
 const outroElements = (artist: string): EpisodeElement[] => [
-  { type: "text", text: "Thanks for watching!", x: 0.5, y: 0.34, size: 120 },
-  { type: "text", text: `Which ${artist} song is your favorite?`, x: 0.5, y: 0.52, size: 66 },
-  { type: "text", text: "Subscribe for more music stories", x: 0.5, y: 0.66, size: 58, color: "#d94434" },
-  { type: "heart", x: 0.24, y: 0.86, scale: 0.55 },
-  { type: "note", x: 0.76, y: 0.86, scale: 0.6 },
+  { type: "text", text: "Thanks for watching!", x: 0.5, y: 0.13, size: 100 },
+  { type: "text", text: `Which ${artist} song is your favorite?`, x: 0.5, y: 0.25, size: 58 },
+  { type: "text", text: "Watch this next", x: 0.35, y: 0.37, size: 64, color: "#d94434" },
+  { type: "arrow", from: [0.35, 0.405], to: [0.35, 0.46], curve: 0 },
+  { type: "text", text: "Subscribe!", x: 0.78, y: 0.37, size: 64, color: "#d94434" },
+  { type: "arrow", from: [0.78, 0.405], to: [0.78, 0.46], curve: 0 },
+  { type: "note", x: 0.95, y: 0.2, scale: 0.45 },
+  { type: "heart", x: 0.07 + 0.06, y: 0.2, scale: 0.4 },
 ];
 
 const ScenePage: React.FC<{ scene: LongFormScene; layout: PageLayout; index: number; finished?: boolean }> = ({ scene, layout, index, finished }) => {
@@ -359,7 +369,7 @@ export const LongForm: React.FC<LongFormProps> = (props) => {
                 elements={pg.kind === "title" ? title : outro}
                 seed={pg.kind === "title" ? 31 : 37}
                 drawFrom={0}
-                drawUntil={pg.frames - TURN - 30}
+                drawUntil={pg.kind === "title" ? pg.frames - TURN - 30 : 4 * FPS}
                 frames={pg.frames}
                 finished={props.finished}
               >
