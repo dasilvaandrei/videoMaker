@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const words = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
 
-/** Problems with an entry's script (empty when it's fine). */
+/** Problems with an entry's script or title (empty when it's fine). */
 export function checkScript(entry) {
   const errors = [];
   const at = entry.script.indexOf("Congratulations");
@@ -20,9 +20,13 @@ export function checkScript(entry) {
   const shown = before.split(/\s+/).map((w) => entry.display?.[w] ?? w).join(" ");
   const texts = [before, shown].map((t) => ` ${words(t).join(" ")} `);
   const names = words(entry.artist).filter((w) => w.length > 2 && !["the", "lil", "lady", "cat"].includes(w));
-  for (const s of new Set([entry.artist, ...names, ...(entry.secret ?? [])])) {
+  const secrets = new Set([entry.artist, ...names, ...(entry.secret ?? [])]);
+  for (const s of secrets) {
     if (texts.some((t) => t.includes(` ${words(s).join(" ")} `))) errors.push(`says "${s}" before the reveal`);
   }
+  // people see the title while they watch
+  const title = ` ${words(entry.upload.title).join(" ")} `;
+  for (const s of secrets) if (title.includes(` ${words(s).join(" ")} `)) errors.push(`title gives away "${s}"`);
   return errors;
 }
 

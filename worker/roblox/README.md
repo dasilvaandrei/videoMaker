@@ -41,6 +41,8 @@ Writing a queue entry:
   the hometown and real/stage names in `secret`; `node worker/roblox/check.mjs`
   fails if any of them, or the artist's name, is spoken too early. The
   publisher runs the same check before paying for a narration.
+- `upload.title` keeps the secret too: the hook, then `… Guess Who 🎤`. The
+  artist's name goes in the description and tags, for search.
 - It must end `Congratulations, you just made... <Artist>.`
 - `shots[].from` is the phrase the shot starts on (first shot starts at 0,
   the last shot runs to the end, through the song). 4 shots is the norm.
