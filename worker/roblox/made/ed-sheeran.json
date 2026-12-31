@@ -7,5 +7,9 @@
     "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261227_170932_3a40635b-7292-435e-bae5-bb59f8d35f43.mp4",
     "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261227_170933_d3cf70d4-7e13-4034-8dd1-8fbf2bd73309.mp4"
   ],
-  "voiceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261227_170936_cad54760-c594-4ab6-9ecd-d6979cc3d18f.mp3"
+  "voiceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261227_170936_cad54760-c594-4ab6-9ecd-d6979cc3d18f.mp3",
+  "faces": {
+    "before": [0.24, 0.605, 0.08],
+    "after": [0.5, 0.475, 0.035]
+  }
 }

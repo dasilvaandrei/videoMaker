@@ -17,6 +17,7 @@ import { ChannelIcon } from "./ChannelIcon.js";
 import { ChannelBanner } from "./ChannelBanner.js";
 import { BAD_BUNNY_TEST_FRAMES, BadBunnyTest } from "./ArtistHistory/BadBunnyTest.js";
 import { RobloxShort, robloxShortFrames, type RobloxShortProps } from "./RobloxShort/RobloxShort.js";
+import { RobloxThumb, type RobloxThumbProps } from "./RobloxShort/RobloxThumb.js";
 import { badBunnyRoblox } from "./RobloxShort/badBunny.js";
 import { theWeekndRoblox } from "./RobloxShort/theWeeknd.js";
 import {
@@ -194,6 +195,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         durationInFrames={BAD_BUNNY_TEST_FRAMES}
+      />
+      <Composition
+        id="RobloxThumb"
+        component={RobloxThumb}
+        fps={30}
+        width={1080}
+        height={1920}
+        durationInFrames={1}
+        defaultProps={{ before: "", after: "", beforeFace: [0.5, 0.45, 0.08], afterFace: [0.5, 0.47, 0.05], hook: "HOOK", name: "???" } satisfies RobloxThumbProps}
       />
       <Composition
         id="RobloxShort-BadBunny"

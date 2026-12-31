@@ -27,6 +27,9 @@ export function checkScript(entry) {
   // people see the title while they watch
   const title = ` ${words(entry.upload.title).join(" ")} `;
   for (const s of secrets) if (title.includes(` ${words(s).join(" ")} `)) errors.push(`title gives away "${s}"`);
+  const thumb = entry.upload.thumbnail;
+  if (!thumb?.hook) errors.push("upload.thumbnail.hook is missing");
+  else for (const s of secrets) if (` ${words(thumb.hook).join(" ")} `.includes(` ${words(s).join(" ")} `)) errors.push(`thumbnail gives away "${s}"`);
   return errors;
 }
 

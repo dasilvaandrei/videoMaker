@@ -6,5 +6,9 @@
     "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261223_045054_c0f656ca-6eff-404e-9e2b-2781f5b6bb05.mp4",
     "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261223_045051_c8206a8a-a3ba-4ac7-baf8-b9ee8c3a1db0.mp4",
     "https://d8j0ntlcm91z4.cloudfront.net/user_3N7JWnRa7AxqE3Py6yxWCpG8sNN/hf_20261223_045052_7cd3ad14-4b0d-4ebd-abcd-34763931e44b.mp4"
-  ]
+  ],
+  "faces": {
+    "before": [0.265, 0.44, 0.095],
+    "after": [0.503, 0.3, 0.035]
+  }
 }

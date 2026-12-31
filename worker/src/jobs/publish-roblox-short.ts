@@ -18,6 +18,7 @@
 //   npm run publish-roblox-short                        # everything made, not published
 //   npm run publish-roblox-short -- drake               # one slug
 //   npm run publish-roblox-short -- drake --no-upload   # render to ~/Desktop only (local test)
+//   npm run publish-roblox-short -- [slug] --thumbnails # redo the thumbnails of published Shorts
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -25,12 +26,13 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
-import { renderMedia, selectComposition } from "@remotion/renderer";
+import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { getSongSection, WaitingForMacError, type SongSection } from "../lib/robloxSongs.js";
-import { uploadYoutubeVideo } from "../lib/youtube.js";
+import { setYoutubeThumbnail, uploadYoutubeVideo, waitForProcessing } from "../lib/youtube.js";
 import { refreshAccessToken, uploadVideoToInbox } from "../lib/tiktok.js";
 // @ts-ignore — plain JS so the cloud session can run it without installing anything
 import { checkScript } from "../../roblox/check.mjs";
+import type { Face, RobloxThumbProps } from "../remotion/RobloxShort/RobloxThumb.js";
 import type { RobloxShortProps, RobloxShot, RobloxWord } from "../remotion/RobloxShort/RobloxShort.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -56,7 +58,7 @@ interface QueueEntry {
   shots: { from: string }[];
   breakout?: { title: string; youtubeId: string; start: number };
   biggest: { title: string; youtubeId: string; start: number };
-  upload: { title: string; description: string; tags: string[] };
+  upload: { title: string; description: string; tags: string[]; thumbnail: { hook: string; shot: number } };
 }
 
 /** The track under every Short's narration (a Roblox-video staple). */
@@ -72,6 +74,8 @@ interface Manifest {
   madeAt: string;
   clips: string[];
   voiceUrl?: string;
+  /** Where the artist's face is in the thumbnail's two shots (see RobloxThumb.tsx). */
+  faces?: { before: Face; after: Face };
 }
 
 interface PublishedRecord {
@@ -358,7 +362,18 @@ async function makeMedia(entry: QueueEntry, manifest: Manifest, bg: Background):
   return props;
 }
 
-async function render(props: RobloxShortProps, out: string) {
+const thumbProps = (entry: QueueEntry, manifest: Manifest, folder = `roblox/${entry.slug}`): RobloxThumbProps => ({
+  before: `${folder}/shot${entry.upload.thumbnail.shot}.mp4`,
+  after: `${folder}/shot${entry.shots.length - 1}.mp4`,
+  // Without a measurement, assume about the middle, where most shots have it.
+  beforeFace: manifest.faces?.before ?? [0.5, 0.45, 0.08],
+  afterFace: manifest.faces?.after ?? [0.5, 0.47, 0.05],
+  hook: entry.upload.thumbnail.hook,
+  // No point hiding a name that's in the title.
+  name: entry.upload.title.includes(entry.artist) ? entry.artist : "???",
+});
+
+async function withBundle(fn: (serveUrl: string) => Promise<void>) {
   const serveUrl = await bundle({
     entryPoint: path.join(__dirname, "../remotion/index.ts"),
     webpackOverride: (config) => ({
@@ -368,6 +383,20 @@ async function render(props: RobloxShortProps, out: string) {
   });
   // The bundle copies all of public/ into the temp dir, so always remove it.
   try {
+    await fn(serveUrl);
+  } finally {
+    rmSync(serveUrl, { recursive: true, force: true });
+  }
+}
+
+async function renderThumb(serveUrl: string, props: RobloxThumbProps, out: string) {
+  const composition = await selectComposition({ serveUrl, id: "RobloxThumb", inputProps: props });
+  await renderStill({ composition, serveUrl, output: out, inputProps: props, imageFormat: "jpeg", jpegQuality: 88 });
+}
+
+async function render(props: RobloxShortProps, out: string, thumb: RobloxThumbProps, thumbOut: string) {
+  await withBundle(async (serveUrl) => {
+    await renderThumb(serveUrl, thumb, thumbOut);
     const composition = await selectComposition({ serveUrl, id: "RobloxShort", inputProps: props });
     const raw = path.join(os.tmpdir(), "roblox-raw.mp4");
     await renderMedia({ composition, serveUrl, codec: "h264", crf: 20, outputLocation: raw, inputProps: props });
@@ -375,12 +404,35 @@ async function render(props: RobloxShortProps, out: string) {
     sh("ffmpeg", ["-v", "error", "-y", "-i", raw, "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",
       "-c:v", "libx264", "-crf", "20", "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]);
     rmSync(raw, { force: true });
-  } finally {
-    rmSync(serveUrl, { recursive: true, force: true });
-  }
+  });
 }
 
-async function publish(entry: QueueEntry, file: string): Promise<{ videoId: string; tiktok: boolean }> {
+/** Redoes the thumbnails of Shorts that are already up. */
+async function redoThumbnails(jobs: { entry: QueueEntry; manifest: Manifest; videoId: string }[], noUpload: boolean) {
+  // Its own folder, so a local render's media isn't touched.
+  const folderOf = (e: QueueEntry) => `roblox/_thumbs/${e.slug}`;
+  for (const { entry, manifest } of jobs) {
+    const dir = path.join(PUBLIC, folderOf(entry));
+    mkdirSync(dir, { recursive: true });
+    for (const i of new Set([entry.upload.thumbnail.shot, entry.shots.length - 1])) await download(manifest.clips[i], path.join(dir, `shot${i}.mp4`));
+  }
+  await withBundle(async (serveUrl) => {
+    for (const { entry, manifest, videoId } of jobs) {
+      const out = path.join(noUpload ? path.join(os.homedir(), "Desktop") : os.tmpdir(), `roblox-${entry.slug}-thumb.jpg`);
+      await renderThumb(serveUrl, thumbProps(entry, manifest, folderOf(entry)), out);
+      if (noUpload) {
+        console.log(out);
+        continue;
+      }
+      await setYoutubeThumbnail(videoId, readFileSync(out));
+      console.log(`thumbnail set on ${entry.slug} (${videoId})`);
+      rmSync(out, { force: true });
+    }
+  });
+  rmSync(path.join(PUBLIC, "roblox/_thumbs"), { recursive: true, force: true });
+}
+
+async function publish(entry: QueueEntry, file: string, thumb: string): Promise<{ videoId: string; tiktok: boolean }> {
   const video = readFileSync(file);
   const privacyStatus = (process.env.YOUTUBE_UPLOAD_PRIVACY_STATUS || "public") as "public" | "private" | "unlisted";
   const { videoId, actualPrivacyStatus } = await uploadYoutubeVideo(video, {
@@ -392,6 +444,15 @@ async function publish(entry: QueueEntry, file: string): Promise<{ videoId: stri
   });
   console.log(`YouTube: https://youtube.com/shorts/${videoId} (${actualPrivacyStatus})`);
   if (actualPrivacyStatus !== privacyStatus) console.warn(`::warning::asked for ${privacyStatus}, YouTube saved ${actualPrivacyStatus}`);
+
+  try {
+    // One set before processing ends may not stick on a Short.
+    if (!(await waitForProcessing(videoId))) console.warn(`${videoId} still processing after 5 min, setting the thumbnail anyway`);
+    await setYoutubeThumbnail(videoId, readFileSync(thumb));
+    console.log("thumbnail set");
+  } catch (err) {
+    console.warn(`::warning::thumbnail failed for ${entry.slug}: ${(err as Error).message}`);
+  }
 
   let tiktok = false;
   try {
@@ -425,6 +486,17 @@ async function main() {
     .filter((m) => (only ? m.slug === only : !published.some((p) => p.slug === m.slug)))
     .sort((a, b) => a.madeAt.localeCompare(b.madeAt));
 
+  if (args.includes("--thumbnails")) {
+    const jobs = published
+      .filter((p) => !only || p.slug === only)
+      .flatMap((p) => {
+        const entry = queue.find((e) => e.slug === p.slug);
+        const file = path.join(madeDir, `${p.slug}.json`);
+        return entry && existsSync(file) ? [{ entry, manifest: JSON.parse(readFileSync(file, "utf8")) as Manifest, videoId: p.youtubeVideoId }] : [];
+      });
+    return redoThumbnails(jobs, noUpload);
+  }
+
   if (!manifests.length) {
     console.log("Nothing made and unpublished.");
     return;
@@ -445,10 +517,11 @@ async function main() {
       const out = noUpload
         ? path.join(os.homedir(), "Desktop", `roblox-${entry.slug}.mp4`)
         : path.join(os.tmpdir(), `roblox-${entry.slug}.mp4`);
-      await render(props, out);
+      const thumb = out.replace(/\.mp4$/, "-thumb.jpg");
+      await render(props, out, thumbProps(entry, manifest), thumb);
       console.log(`rendered ${out} (${duration(out).toFixed(1)} s)`);
       if (noUpload) continue;
-      const { videoId, tiktok } = await publish(entry, out);
+      const { videoId, tiktok } = await publish(entry, out, thumb);
       published.push({
         slug: entry.slug,
         artist: entry.artist,
@@ -459,6 +532,7 @@ async function main() {
       });
       writeFileSync(publishedPath, JSON.stringify(published, null, 2) + "\n");
       rmSync(out, { force: true });
+      rmSync(thumb, { force: true });
       rmSync(path.join(PUBLIC, "roblox", entry.slug), { recursive: true, force: true });
     } catch (err) {
       if (err instanceof WaitingForMacError) {

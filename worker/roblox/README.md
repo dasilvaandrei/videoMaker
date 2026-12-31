@@ -22,13 +22,17 @@ Files:
 
 - `queue.json`: the researched entries, made in order. Add more at the end;
   the cloud session stops making videos when every entry is made.
-- `made/<slug>.json`: written by the cloud session, `{slug, madeAt, clips[], voiceUrl?}`.
+- `made/<slug>.json`: written by the cloud session, `{slug, madeAt, clips[], voiceUrl?, faces?}`.
 - `published.json`: written by the workflow, one record per upload.
 - Code: `worker/src/jobs/publish-roblox-short.ts`, composition
   `worker/src/remotion/RobloxShort/RobloxShort.tsx` (id `RobloxShort`).
 
 Local test (renders to the Desktop, no upload):
 `npm run publish-roblox-short -- <slug> --no-upload` (from `worker/`).
+
+Redo the thumbnails of published Shorts (no slug = all of them):
+`npm run publish-roblox-short -- [slug] --thumbnails`, add `--no-upload` to
+only save them to the Desktop.
 
 Writing a queue entry:
 
@@ -43,6 +47,9 @@ Writing a queue entry:
   publisher runs the same check before paying for a narration.
 - `upload.title` keeps the secret too: the hook, then `… Guess Who 🎤`. The
   artist's name goes in the description and tags, for search.
+- `upload.thumbnail`: `hook`, two or three words for the life before fame
+  ("COW SUIT"), and `shot`, the shot that shows it (0 = first). The finale and
+  a big "???" are added automatically.
 - It must end `Congratulations, you just made... <Artist>.`
 - `shots[].from` is the phrase the shot starts on (first shot starts at 0,
   the last shot runs to the end, through the song). 4 shots is the norm.
@@ -89,10 +96,17 @@ upload, or edit any other file.
    workflow, not here.)
 8. **Manifest:** write `worker/roblox/made/<slug>.json`:
    ```json
-   { "slug": "<slug>", "madeAt": "<now, UTC ISO-8601>", "clips": ["<clip 1 mp4 URL>", "..."], "voiceUrl": "<mp3 URL, Higgsfield voices only>" }
+   { "slug": "<slug>", "madeAt": "<now, UTC ISO-8601>", "clips": ["<clip 1 mp4 URL>", "..."], "voiceUrl": "<mp3 URL, Higgsfield voices only>",
+     "faces": { "before": [0.27, 0.44, 0.09], "after": [0.5, 0.47, 0.05] } }
    ```
    `clips` has exactly one URL per shot, in shot order (the direct
    `https://…cloudfront.net/…mp4` result URLs).
+   `faces` frames the thumbnail: where the artist's face is in two of your
+   stills, `before` = shot number `entry.upload.thumbnail.shot` (0 is the
+   first) and `after` = the last shot. Each is `[x, y, head]`: the centre of
+   the face from the left and from the top, and the height of the head with
+   hair, all as fractions of the image (0 to 1). Look at the stills again and
+   measure; don't copy the example numbers.
 9. **Push:** commit only that file (`Roblox clips: <Artist>`) and push to
    main. If pushing to main is refused, push it to a new branch
    `claude/roblox-<slug>` instead. The push starts the GitHub workflow that
