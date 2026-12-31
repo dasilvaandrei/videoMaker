@@ -1,11 +1,13 @@
 // Long-form artist stories: turns worker/longform/episodes/<slug>.json
 // into a 16:9 pencil-sketch video and schedules it on YouTube.
 //
-//   1. One ElevenLabs narration take for the whole episode, cut into
+//   1. Every song: the official video, the most replayed stretch (YouTube's
+//      heatmap) cut out, loudness-normalized. If YouTube refuses this
+//      machine, the operator's Mac fetches them and restarts the workflow
+//      (lib/longformSongs.ts).
+//   2. One ElevenLabs narration take for the whole episode, cut into
 //      per-scene clips using the character timestamps (so drawings can
 //      start on the word they illustrate).
-//   2. Each scene's song: the official video found with yt-dlp, the most
-//      replayed stretch (YouTube's heatmap) cut out, loudness-normalized.
 //   3. Render the LongForm composition and the LongFormThumbnail still.
 //   4. Upload private with publishAt = the next free Tuesday/Friday at
 //      9 AM Pacific, set the thumbnail, record it in published.json.
@@ -27,7 +29,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
-import { downloadYoutubeSection, ytdlpWithFallback } from "../lib/ytdlp.js";
+import { getClips, removeClips, type ClipRequest, type ClipSpec } from "../lib/longformSongs.js";
+import { WaitingForMacError } from "../lib/robloxSongs.js";
 import { setYoutubeThumbnail, uploadYoutubeVideo } from "../lib/youtube.js";
 import { layoutLongForm, FPS, OUTRO_SECONDS, type LongFormProps, type LongFormScene, type LongFormSong, type LongFormThumbnailProps } from "../remotion/LongForm/LongForm.js";
 import type { LongFormThumbVariantProps, ThumbVariant } from "../remotion/LongForm/Thumbnails.js";
@@ -194,67 +197,6 @@ function timeAt(align: Alignment, text: string, i: number, end = false): number 
   return end ? align.character_end_times_seconds[idx] : align.character_start_times_seconds[idx];
 }
 
-// ───────────── songs ─────────────
-
-async function ytdlpJson(target: string): Promise<any> {
-  const out = await ytdlpWithFallback(["--no-playlist", "--no-warnings", "-J", target]);
-  const j = JSON.parse(out);
-  return j.entries ? j.entries[0] : j;
-}
-
-/** The most replayed `seconds`-long stretch (YouTube heatmap), skipping the intro. */
-function bestStart(info: any, seconds: number): number {
-  const dur = Number(info.duration) || 200;
-  const heat: { start_time: number; end_time: number; value: number }[] = info.heatmap ?? [];
-  if (heat.length) {
-    let best = -1;
-    let bestAt = dur * 0.3;
-    for (let t = Math.min(20, dur * 0.1); t + seconds < dur - 5; t += 1) {
-      let v = 0;
-      for (const h of heat) {
-        const o = Math.min(t + seconds, h.end_time) - Math.max(t, h.start_time);
-        if (o > 0) v += o * h.value;
-      }
-      if (v > best) {
-        best = v;
-        bestAt = t;
-      }
-    }
-    return Math.round(bestAt);
-  }
-  return Math.round(Math.min(dur * 0.3, Math.max(0, dur - seconds - 5)));
-}
-
-async function fetchSong(ep: Episode, s: SongRef, seconds: number, out: string, tmp: string, offset = 0): Promise<{ youtubeId: string; start: number }> {
-  let info: any;
-  let id = s.youtubeId;
-  if (!id) {
-    info = await ytdlpJson(`ytsearch1:${s.artist ?? ep.artist} ${s.title} official video`);
-    id = info.id as string;
-    console.log(`  "${s.title}" → ${id} (${info.title})`);
-  }
-  let start = s.start;
-  if (start === undefined) {
-    info ??= await ytdlpJson(`https://www.youtube.com/watch?v=${id}`);
-    start = bestStart(info, seconds);
-  }
-  start += offset;
-  const raw = path.join(tmp, `${path.basename(out, ".mp4")}-raw.mp4`);
-  rmSync(raw, { force: true });
-  await downloadYoutubeSection(id!, start, +(start + seconds + 0.6).toFixed(2), raw);
-  ffmpeg([
-    "-i", raw,
-    "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
-    "-af", "loudnorm=I=-16:TP=-1.5",
-    "-c:v", "libx264", "-crf", "23", "-preset", "veryfast",
-    "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
-    "-t", String(seconds + 0.5),
-    out,
-  ]);
-  rmSync(raw, { force: true });
-  return { youtubeId: id!, start };
-}
-
 // ───────────── building the props ─────────────
 
 const withCast = <T extends { who?: string }>(ep: Episode, p: T): T => (p.who && ep.cast?.[p.who] ? { ...ep.cast[p.who], ...p } : p);
@@ -267,20 +209,32 @@ interface Made {
   songs: { scene: number; title: string; youtubeId: string }[];
 }
 
-async function makeMedia(ep: Episode): Promise<Made> {
+async function makeMedia(ep: Episode, clipOpts: { local: boolean; rerun?: ClipRequest["rerun"] }): Promise<Made> {
   const rel = `longform/${ep.slug}`;
   const dir = path.join(PUBLIC, rel);
   mkdirSync(dir, { recursive: true });
-  const tmp = path.join(os.tmpdir(), `longform-${ep.slug}`);
-  mkdirSync(tmp, { recursive: true });
 
-  // Make sure YouTube lets this machine download before spending ElevenLabs
-  // characters on the narration (it blocked every clip on 2026-12-28).
-  const probe = ep.scenes.find((s) => s.song)?.song ?? ep.titleSong;
-  try {
-    await fetchSong(ep, probe, 3, path.join(tmp, "probe.mp4"), tmp);
-  } catch (err) {
-    throw new Error(`YouTube is blocking song downloads from this machine, so nothing was narrated or uploaded; re-run later. ${(err as Error).message.slice(-300)}`);
+  // Every song first, before spending ElevenLabs characters on the
+  // narration. Throws WaitingForMacError if YouTube refuses this machine.
+  const spec = (s: SongRef, seconds: number, offset = 0): ClipSpec => ({
+    artist: s.artist ?? ep.artist, title: s.title, youtubeId: s.youtubeId, start: s.start, seconds, offset,
+  });
+  const outroRef = ep.outroSong ?? ep.titleSong;
+  const withSong = ep.scenes.flatMap((s, i) => (s.song ? [{ i, song: s.song }] : []));
+  const [titleId, outroId, ...sceneIds] = await getClips(
+    ep.slug,
+    [
+      { spec: spec(ep.titleSong, TITLE_SONG_SECONDS), out: path.join(dir, "title.mp4") },
+      { spec: spec(outroRef, OUTRO_SECONDS, ep.outroSong ? 0 : TITLE_SONG_SECONDS), out: path.join(dir, "outro.mp4") },
+      ...withSong.map(({ i, song }) => ({ spec: spec(song, song.seconds ?? SONG_SECONDS), out: path.join(dir, `song-${i}.mp4`) })),
+    ],
+    clipOpts
+  );
+  const songIds = new Map(withSong.map(({ i }, k) => [i, sceneIds[k]]));
+  // The songs are half the video: don't schedule a version without them.
+  const have = sceneIds.filter(Boolean).length;
+  if (have < Math.ceil(withSong.length / 2)) {
+    throw new Error(`only ${have}/${withSong.length} song clips exist; not making "${ep.artist}" without its music. Fix the songs in the episode file.`);
   }
 
   // narration, one take, cut per scene
@@ -329,40 +283,17 @@ async function makeMedia(ep: Episode): Promise<Made> {
       return { ...el, atSec: cueSec(e.at), move: e.move ? { ...e.move, atSec: cueSec(e.move.at) } : undefined };
     });
     let song: LongFormSong | undefined;
-    if (s.song) {
-      const seconds = s.song.seconds ?? SONG_SECONDS;
-      try {
-        const got = await fetchSong(ep, s.song, seconds, path.join(dir, `song-${i}.mp4`), tmp);
-        const label = `${s.song.title} — ${s.song.artist ?? ep.artist}`;
-        song = { src: `${rel}/song-${i}.mp4`, label, seconds };
-        songs.push({ scene: i, title: label, youtubeId: got.youtubeId });
-      } catch (err) {
-        console.warn(`::warning::scene ${i + 1}: couldn't get "${s.song.title}", skipping its clip: ${(err as Error).message.slice(0, 300)}`);
-      }
+    const youtubeId = songIds.get(i);
+    if (s.song && youtubeId) {
+      const label = `${s.song.title} — ${s.song.artist ?? ep.artist}`;
+      song = { src: `${rel}/song-${i}.mp4`, label, seconds: s.song.seconds ?? SONG_SECONDS };
+      songs.push({ scene: i, title: label, youtubeId });
     }
     scenes.push({ heading: s.heading, vo, voSeconds, elements, song });
   }
 
-  let titleSong: LongFormSong | undefined;
-  let outroSong: LongFormSong | undefined;
-  try {
-    await fetchSong(ep, ep.titleSong, TITLE_SONG_SECONDS, path.join(dir, "title.mp4"), tmp);
-    titleSong = { src: `${rel}/title.mp4`, label: ep.titleSong.title, seconds: TITLE_SONG_SECONDS };
-    const outroRef = ep.outroSong ?? ep.titleSong;
-    await fetchSong(ep, outroRef, OUTRO_SECONDS, path.join(dir, "outro.mp4"), tmp, ep.outroSong ? 0 : TITLE_SONG_SECONDS);
-    outroSong = { src: `${rel}/outro.mp4`, label: outroRef.title, seconds: OUTRO_SECONDS };
-  } catch (err) {
-    console.warn(`::warning::title/outro song failed: ${(err as Error).message.slice(0, 300)}`);
-  }
-  rmSync(tmp, { recursive: true, force: true });
-
-  // The songs are half the video. If YouTube blocked most of the downloads
-  // (as it did on 2026-12-28), stop rather than schedule a version without
-  // music; re-running the workflow later retries it.
-  const wanted = ep.scenes.filter((s) => s.song).length;
-  if (wanted && songs.length < Math.ceil(wanted / 2)) {
-    throw new Error(`only ${songs.length}/${wanted} song clips downloaded; not uploading "${ep.artist}" without its music. Re-run the workflow later.`);
-  }
+  const titleSong: LongFormSong | undefined = titleId ? { src: `${rel}/title.mp4`, label: ep.titleSong.title, seconds: TITLE_SONG_SECONDS } : undefined;
+  const outroSong: LongFormSong | undefined = outroId ? { src: `${rel}/outro.mp4`, label: outroRef.title, seconds: OUTRO_SECONDS } : undefined;
 
   const props: LongFormProps = { artist: ep.artist, scenes, titleSong, outroSong };
   const thumb: LongFormThumbnailProps = {
@@ -594,7 +525,11 @@ async function main() {
       continue;
     }
     try {
-      const made = await makeMedia(ep);
+      const made = await makeMedia(ep, {
+        local: noUpload || !!stills,
+        // Without its slug, the Mac's restart would skip an episode that's already published.
+        rerun: published.some((p) => p.slug === ep.slug) ? { publishAt: process.env.LONGFORM_PUBLISH_AT || undefined } : undefined,
+      });
       const outDir = noUpload || stills ? path.join(os.homedir(), "Desktop") : os.tmpdir();
       const out = path.join(outDir, `longform-${ep.slug}.mp4`);
       const thumbs = await withBundle((url) => render(url, made, out, stills));
@@ -633,15 +568,14 @@ async function main() {
         );
       }
       writeFileSync(publishedPath, JSON.stringify(published, null, 2) + "\n");
+      await removeClips(ep.slug).catch((err) => console.warn(`::warning::stored clips not deleted: ${(err as Error).message}`));
       rmSync(out, { force: true });
       for (const t of thumbs) rmSync(t, { force: true });
       rmSync(path.join(PUBLIC, "longform", ep.slug), { recursive: true, force: true });
     } catch (err) {
-      // YouTube blocking the runner is expected now and then; the workflow's
-      // 2-hourly schedule retries it, so warn instead of failing the run
-      // (which would email a failure notice every two hours).
-      if ((err as Error).message.startsWith("YouTube is blocking")) {
-        console.warn(`::warning::${ep.slug} postponed, will retry: ${(err as Error).message.slice(0, 200)}`);
+      if (err instanceof WaitingForMacError) {
+        // Not a failure: fetch-longform-songs.ts starts this workflow again.
+        console.warn(`::warning::${ep.slug} is waiting: ${err.message}`);
         continue;
       }
       console.error(`::error::${ep.slug} failed: ${(err as Error).stack}`);

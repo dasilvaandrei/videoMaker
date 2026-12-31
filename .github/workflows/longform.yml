@@ -12,10 +12,10 @@ on:
   push:
     branches: [main, "claude/**"]
     paths: ["worker/longform/episodes/**"]
-  # Retry: YouTube often blocks the runner's downloads until the Mac's
-  # cookie refresher (every 2 h) pushes fresh cookies, so an episode that
-  # couldn't get its songs is tried again here. The "todo" job makes these
-  # runs nearly free when everything is already scheduled.
+  # Retry: when YouTube refuses the runner's downloads, the Mac fetches the
+  # songs and starts this workflow again (fetch-longform-songs.ts, hourly).
+  # This schedule is the backstop for when the Mac is asleep. The "todo" job
+  # makes these runs nearly free when everything is already scheduled.
   schedule:
     - cron: "47 */2 * * *"
   workflow_dispatch:
@@ -140,6 +140,9 @@ jobs:
           LONGFORM_PUBLISH_AT: ${{ inputs.publish_at }}
           LONGFORM_KEEP_DIR: ${{ runner.temp }}/longform-out
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          # stored song clips (worker/src/lib/longformSongs.ts)
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

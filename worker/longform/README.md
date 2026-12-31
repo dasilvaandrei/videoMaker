@@ -25,13 +25,13 @@ taped onto the page between scenes. They post on **Tuesdays and Fridays at
      thumbnail A.
    - A record in `published.json`. The video is also kept as the run's
      `longform-video` artifact for 7 days.
-   - Before narrating, it tests one song download. YouTube often blocks
-     GitHub's machines until the Mac's cookie refresher pushes fresh
-     cookies. When that happens the episode is postponed with a warning
-     and nothing is spent. The workflow also runs every 2 hours and
-     retries any episode that isn't in `published.json` yet. If most
-     song clips fail mid-run, it also stops rather than upload a video
-     without music.
+   - Songs come first, before the paid narration. If YouTube refuses
+     GitHub's machine, the episode is postponed with a warning and the Mac
+     is asked for the missing songs. Its hourly job
+     (`src/jobs/fetch-longform-songs.ts`) downloads them, keeps them in
+     Supabase until the episode is uploaded, and starts the workflow again.
+     The workflow also retries every 2 hours. A song that fails 3 times on
+     the Mac is left out; if over half are missing, nothing is made.
    - To re-make an episode by hand, run the workflow with `slug`. You
      can also give `publish_at` (ISO UTC) to target a specific slot.
 3. **Thumbnail test.** Each upload gets three thumbnails, rendered from

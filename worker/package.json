@@ -33,6 +33,7 @@
     "render-artist-history": "tsx --env-file=../.env src/jobs/render-artist-history.ts",
     "publish-roblox-short": "tsx --env-file=../.env src/jobs/publish-roblox-short.ts",
     "fetch-roblox-songs": "tsx --env-file=../.env src/jobs/fetch-roblox-songs.ts",
+    "fetch-longform-songs": "tsx --env-file=../.env src/jobs/fetch-longform-songs.ts",
     "publish-longform": "tsx --env-file=../.env src/jobs/publish-longform.ts"
   },
   "dependencies": {
