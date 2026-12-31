@@ -29,6 +29,8 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import { getSongSection, WaitingForMacError, type SongSection } from "../lib/robloxSongs.js";
 import { uploadYoutubeVideo } from "../lib/youtube.js";
 import { refreshAccessToken, uploadVideoToInbox } from "../lib/tiktok.js";
+// @ts-ignore — plain JS so the cloud session can run it without installing anything
+import { checkScript } from "../../roblox/check.mjs";
 import type { RobloxShortProps, RobloxShot, RobloxWord } from "../remotion/RobloxShort/RobloxShort.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -49,6 +51,8 @@ interface QueueEntry {
   voice: { engine: "elevenlabs" | "higgsfield"; id: string; name: string };
   script: string;
   display: Record<string, string>;
+  /** Hometown and real/stage names, never spoken before the reveal. */
+  secret?: string[];
   shots: { from: string }[];
   breakout?: { title: string; youtubeId: string; start: number };
   biggest: { title: string; youtubeId: string; start: number };
@@ -435,6 +439,8 @@ async function main() {
     }
     try {
       console.log(`--- ${entry.artist} (${entry.voice.name}) ---`);
+      const problems: string[] = checkScript(entry);
+      if (problems.length) throw new Error(`script gives the artist away: ${problems.join("; ")}`);
       const props = await makeMedia(entry, manifest, background);
       const out = noUpload
         ? path.join(os.homedir(), "Desktop", `roblox-${entry.slug}.mp4`)

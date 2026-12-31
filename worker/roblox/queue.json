@@ -1,5 +1,5 @@
 {
-  "_readme": "Roblox origin Shorts, made in this order. See worker/roblox/README.md. Each script is spoken as written (respellings included) and must end with 'Congratulations, you just made... <Artist>.' 'display' maps spoken words (exactly as they appear in the script, punctuation included) back to the real spelling for captions. Each shot starts on the word that begins its 'from' phrase; the last shot is the finale and runs to the end. 'background' is the one track that plays quietly under every Short's narration (until 'Congratulations'); 'biggest' starts at the heatmap's most-replayed part and plays 5.5 s. 'breakout' is kept for reference only (no longer played).",
+  "_readme": "Roblox origin Shorts, made in this order. See worker/roblox/README.md. Each script is spoken as written (respellings included) and must end with 'Congratulations, you just made... <Artist>.' 'display' maps spoken words (exactly as they appear in the script, punctuation included) back to the real spelling for captions. Each shot starts on the word that begins its 'from' phrase; the last shot is the finale and runs to the end. 'background' is the one track that plays quietly under every Short's narration (until 'Congratulations'); 'biggest' starts at the heatmap's most-replayed part and plays 5.5 s. 'breakout' is kept for reference only (no longer played). 'secret' lists the hometown and real/stage names: neither those nor the artist's name may be spoken before the reveal (check.mjs).",
   "background": {
     "title": "Backrooms: Dreamcore (Liminal Files, Sad Face Prince)",
     "youtubeId": "kGT2Kr4L72k",
@@ -382,8 +382,14 @@
         "id": "bIHbv24MWmeRgasZH58o",
         "name": "Will"
       },
-      "script": "In this town, Honolulu, there's a four-year-old named Peter doing Elvis impressions in his family's band. At seventeen he moves to LA, signs with Motown, and gets dropped. So he writes hits for other people, until B.o.B lets him sing the hook on Nothin' On You, and it goes number one. Congratulations, you just made... Bruno Mars.",
+      "script": "In this town, there's a four-year-old doing Elvis impressions in his family's band. At seventeen he moves away to chase music, signs with Motown, and gets dropped. So he writes hits for other people, until B.o.B lets him sing the hook on Nothin' On You, and it goes number one. Congratulations, you just made... Bruno Mars.",
       "display": {},
+      "secret": [
+        "Honolulu",
+        "Hawaii",
+        "Peter",
+        "Hernandez"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small charming smile). Light tan skin color. Short black pompadour hair accessory. Colorful Hawaiian shirt texture, black pants, gold watch. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -443,10 +449,14 @@
         "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60",
         "name": "Dylan"
       },
-      "script": "In this town, Redding, Pennsylvania, there's a girl named Taylor growing up on a Christmas tree farm. At fourteen, her family moves near Nashville so she can write songs, and she becomes the youngest songwriter Sony ever signed. A label boss hears her at the Bluebird Cafe, and her first single, Tim McGraw, takes off. Congratulations, you just made... Taylor Swift.",
-      "display": {
-        "Redding,": "Reading,"
-      },
+      "script": "In this town, there's a girl growing up on a Christmas tree farm. At fourteen, her whole family moves states so she can write songs, and she becomes the youngest songwriter Sony ever signed. A label boss hears her at the Bluebird Cafe, and her first single, Tim McGraw, takes off. Congratulations, you just made... Taylor Swift.",
+      "display": {},
+      "secret": [
+        "Reading",
+        "Redding",
+        "Pennsylvania",
+        "Nashville"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small sweet smile). Pale skin color. Long curly blonde hair accessory. White sundress texture with cowboy boots, a small acoustic guitar accessory. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -506,8 +516,12 @@
         "id": "pNInz6obpgDQGcFmaJgB",
         "name": "Adam"
       },
-      "script": "In this town, Atlanta, there's a college dropout named Montero sleeping at his sister's place and running meme accounts all day. He buys a country trap beat online for thirty dollars, records Old Town Road, and memes it himself. TikTok goes crazy, Billy Ray Cyrus jumps on the remix, and it stays number one for nineteen weeks. Congratulations, you just made... Lil Nas X.",
+      "script": "In this town, there's a college dropout sleeping at his sister's place and running meme accounts all day. He buys a country trap beat online for thirty dollars, records Old Town Road, and memes it himself. TikTok goes crazy, Billy Ray Cyrus jumps on the remix, and it stays number one for nineteen weeks. Congratulations, you just made... Lil Nas X.",
       "display": {},
+      "secret": [
+        "Atlanta",
+        "Montero"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small playful smile). Dark brown skin color. Short black hair under a big white cowboy hat accessory. Pink fringe cowboy jacket texture, black jeans, cowboy boots. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -567,8 +581,14 @@
         "id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
         "name": "Benji"
       },
-      "script": "In this town, Detroit, there's a broke kid named Marshall cooking at Gilbert's Lodge for minimum wage and battling rappers at the Hip Hop Shop on weekends. He flies to LA for the Rap Olympics and finishes second. But his tape lands with Dr. Dre, and in their very first session they make My Name Is. Congratulations, you just made... Eminem.",
+      "script": "In this town, there's a broke kid cooking at Gilbert's Lodge for minimum wage and battling rappers at the Hip Hop Shop on weekends. He flies out to the Rap Olympics and finishes second. But his tape lands with Dr. Dre, and in their very first session they make My Name Is. Congratulations, you just made... Eminem.",
       "display": {},
+      "secret": [
+        "Detroit",
+        "Marshall",
+        "Mathers",
+        "Slim Shady"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small serious frown). Pale skin color. Bleached platinum-blond buzz-cut hair accessory. Plain white t-shirt texture, baggy blue jeans, a gray beanie hat accessory. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -584,7 +604,7 @@
           "motion": "Roblox gameplay footage. The R6 avatar raps and jabs one stiff block arm at his opponent while the blocky crowd jumps and waves. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
         },
         {
-          "from": "He flies to LA",
+          "from": "He flies out",
           "character": true,
           "still": "Actual in-game Roblox screenshot, not a render. The R6 avatar from the reference stands on the second step of a low-poly award podium holding a silver trophy, a blocky winner on the higher step, palm trees and a big LA arena behind them. Default Roblox lighting with hard shadows. No text, no letters, no UI, no logos.",
           "motion": "Roblox gameplay footage. The R6 avatar stiffly looks down at the silver trophy and drops his blocky head while confetti parts fall on the winner. Flat face decals never change. Everything stays low-poly plastic Roblox style, no realistic motion."
@@ -635,8 +655,12 @@
         "id": "nPczCjzI2devNBz1zQrb",
         "name": "Brian"
       },
-      "script": "In this town, London, there's a fifteen-year-old named Dua who moved back from Kosovo on her own and works as a restaurant hostess to pay the bills. She models on the side and posts singing covers on YouTube every week. A label finally signs her, and New Rules hits number one in the UK. Congratulations, you just made... Dua Lipa.",
+      "script": "In this town, there's a fifteen-year-old who moved back from overseas on her own and works as a restaurant hostess to pay the bills. She models on the side and posts singing covers on YouTube every week. A label finally signs her, and New Rules hits number one in the UK. Congratulations, you just made... Dua Lipa.",
       "display": {},
+      "secret": [
+        "London",
+        "Kosovo"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small confident smile). Light tan skin color. Long straight black hair accessory. Black crop top texture with a shiny silver jacket, black pants. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -697,8 +721,12 @@
         "id": "1ffcdbb3-078b-5491-959d-359e3021e917",
         "name": "Cody"
       },
-      "script": "In this town, Boca Raton, Florida, there's a girl named Ariana who lands a Broadway musical at fifteen. Then Nickelodeon casts her as Cat, the girl with the red velvet hair on Victorious. On the side she posts Adele and Mariah covers on YouTube, a label signs her, and The Way with Mac Miller goes top ten. Congratulations, you just made... Ariana Grande.",
+      "script": "In this town, there's a girl who lands a Broadway musical at fifteen. Then Nickelodeon casts her as Cat, the girl with the red velvet hair on Victorious. On the side she posts Adele and Mariah covers on YouTube, a label signs her, and The Way with Mac Miller goes top ten. Congratulations, you just made... Ariana Grande.",
       "display": {},
+      "secret": [
+        "Boca Raton",
+        "Florida"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with winged lashes, small sweet smile). Light tan skin color. Very long high ponytail hair accessory, dark brown. Oversized lavender hoodie texture, white thigh-high boots. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -759,8 +787,16 @@
         "id": "iP95p4xoKVk53GoZ742B",
         "name": "Chris"
       },
-      "script": "In this town, New York City, there's an NYU dropout named Stefani playing piano in tiny Lower East Side bars. Def Jam signs her, then drops her after just three months. So she writes songs for Britney Spears, until Akon hears her sing and signs her himself. Just Dance goes to number one. Congratulations, you just made... Lady Gaga.",
+      "script": "In this town, there's a college dropout playing piano in tiny little bars. Def Jam signs her, then drops her after just three months. So she writes songs for Britney Spears, until Akon hears her sing and signs her himself. Just Dance goes to number one. Congratulations, you just made... Lady Gaga.",
       "display": {},
+      "secret": [
+        "New York",
+        "NYU",
+        "Lower East Side",
+        "Stefani",
+        "Germanotta",
+        "Gaga"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small bold smile). Pale skin color. Platinum-blond hair accessory with a big hair bow made of hair on top. Shiny silver sequin dress texture, black boots, dark sunglasses. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -821,8 +857,13 @@
         "id": "b847bc29-f184-583a-8ad9-d1f1e16d1a60",
         "name": "Dylan"
       },
-      "script": "In this town, Holmes Chapel, England, there's a sixteen-year-old named Harry working Saturdays at the village bakery. He tries out for The X Factor alone and gets cut. But the judges put him in a group with four other boys they'd cut. They finish third, and What Makes You Beautiful takes over the world. Congratulations, you just made... Harry Styles.",
+      "script": "In this town, there's a sixteen-year-old working Saturdays at the village bakery. He tries out for The X Factor alone and gets cut. But the judges put him in a group with four other boys they'd cut. They finish third, and What Makes You Beautiful takes over the world. Congratulations, you just made... Harry Styles.",
       "display": {},
+      "secret": [
+        "Holmes Chapel",
+        "England",
+        "One Direction"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small charming smile). Pale skin color. Messy curly brown hair accessory. Flowy patterned pink shirt texture, wide flared white pants, pearl necklace. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -883,10 +924,15 @@
         "id": "TX3LPaxmHKxFdv7VOQHJ",
         "name": "Liam"
       },
-      "script": "In this town, Los Angeles, there's a high school dropout named Amala making beats in her bedroom all day. As a joke, she films a song about being a cow, in a cow suit, with fries up her nose. Mooo goes viral, and a year later, Say So blows up on TikTok. Congratulations, you just made... Doja Cat.",
+      "script": "In this town, there's a high school dropout making beats in her bedroom all day. As a joke, she films a song about being a cow, in a cow suit, with fries up her nose. Mooo goes viral, and a year later, Say So blows up on TikTok. Congratulations, you just made... Doja Cat.",
       "display": {
         "Mooo": "Mooo!"
       },
+      "secret": [
+        "Los Angeles",
+        "LA",
+        "Amala"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes with lashes, small playful smirk). Brown skin color. Long bright pink hair accessory. Black and pink cat-print outfit texture, chunky white sneakers. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -947,10 +993,16 @@
         "id": "e6f9b893-51b1-51d3-afe9-9e0482cb7ac1",
         "name": "Benji"
       },
-      "script": "In this town, Houston, Texas, there's a college dropout named Jock who quits school and moves to New York without telling his parents. They cut him off, so he sleeps on friends' floors making beats. Then Kanye hears his music and signs him as a producer, and Antidote blows up. Congratulations, you just made... Travis Scott.",
-      "display": {
-        "Jock": "Jacques"
-      },
+      "script": "In this town, there's a college kid who quits school and moves across the country without telling his parents. They cut him off, so he sleeps on friends' floors making beats. Then Kanye hears his music and signs him as a producer, and Antidote blows up. Congratulations, you just made... Travis Scott.",
+      "display": {},
+      "secret": [
+        "Houston",
+        "Texas",
+        "New York",
+        "Jacques",
+        "Jock",
+        "Webster"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small cool smirk). Brown skin color. Long black braided hair accessory. Brown cactus-print hoodie texture, camo pants, tall sneakers. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -1011,8 +1063,12 @@
         "id": "bIHbv24MWmeRgasZH58o",
         "name": "Will"
       },
-      "script": "In this town, Temecula, California, there's a girl named Olivia playing the lead on Disney's High School Musical series. She writes her own song for the show, and it charts. Then at seventeen she writes a breakup song about getting her driver's license, and it breaks Spotify records in its very first week. Congratulations, you just made... Olivia Rodrigo.",
+      "script": "In this town, there's a girl playing the lead on Disney's High School Musical series. She writes her own song for the show, and it charts. Then at seventeen she writes a breakup song about getting her driver's license, and it breaks Spotify records in its very first week. Congratulations, you just made... Olivia Rodrigo.",
       "display": {},
+      "secret": [
+        "Temecula",
+        "California"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small shy smile). Light tan skin color. Long straight dark brown hair accessory. Purple plaid skirt and black top texture, chunky black boots. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -1072,8 +1128,13 @@
         "id": "1ffcdbb3-078b-5491-959d-359e3021e917",
         "name": "Cody"
       },
-      "script": "In this town, Compton, California, there's an eight-year-old named Kendrick watching Dr. Dre and Tupac film a music video in his neighborhood. At sixteen he records a mixtape as K-Dot, and a local label signs him. Years later Dr. Dre himself calls, signs him, and Swimming Pools blows up. Congratulations, you just made... Kendrick Lamar.",
+      "script": "In this town, there's an eight-year-old watching Dr. Dre and Tupac film a music video in his neighborhood. At sixteen he records a mixtape, and a local label signs him. Years later Dr. Dre himself calls, signs him, and Swimming Pools blows up. Congratulations, you just made... Kendrick Lamar.",
       "display": {},
+      "secret": [
+        "Compton",
+        "California",
+        "K-Dot"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small focused expression, short beard decal). Brown skin color. Short black braids hair accessory. Plain black hoodie texture, dark jeans. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {
@@ -1134,8 +1195,14 @@
         "id": "cjVigY5qzO86Huf0OWal",
         "name": "Eric"
       },
-      "script": "In this town, Las Vegas, there's a band led by a guy named Dan playing six-hour cover sets in casino lounges just to cover rent. They practice in a garage, sell homemade EPs at their shows, and finally land a record deal. Then Radioactive comes out and stays on the Billboard Hot 100 for a record eighty-seven weeks. Congratulations, you just made... Imagine Dragons.",
+      "script": "In this town, there's a band playing six-hour cover sets in casino lounges just to cover rent. They practice in a garage, sell homemade EPs at their shows, and finally land a record deal. Then Radioactive comes out and stays on the Billboard Hot 100 for a record eighty-seven weeks. Congratulations, you just made... Imagine Dragons.",
       "display": {},
+      "secret": [
+        "Las Vegas",
+        "Vegas",
+        "Dan",
+        "Reynolds"
+      ],
       "character": "Actual in-game screenshot from Roblox, not a render: a classic R6 Roblox avatar standing on a gray baseplate. Perfectly rectangular block torso, block arms and legs, square head with a flat 2D Roblox face decal (two black oval eyes, small intense grin). Pale skin color. Blond hair accessory with shaved sides and a slicked-back top. Black tank top texture, black jeans, a big bass drum accessory beside him. Low-poly, flat smooth plastic, simple default Roblox lighting with hard shadow, light blue default skybox. No text, no letters, no UI, no logos.",
       "shots": [
         {

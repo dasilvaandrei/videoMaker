@@ -35,6 +35,12 @@ Writing a queue entry:
 - `script` is spoken exactly as written, about 55–60 words so the Short stays
   under 30 s. Respell names the voice gets wrong and map them back in
   `display` (key = the word as it appears in the script, punctuation included).
+- **Keep the artist a mystery.** Until the reveal, never say the artist's name
+  (first, real or stage name) or name their town, or any other town or city.
+  Open with "In this town, there's a…" and describe the person instead. List
+  the hometown and real/stage names in `secret`; `node worker/roblox/check.mjs`
+  fails if any of them, or the artist's name, is spoken too early. The
+  publisher runs the same check before paying for a narration.
 - It must end `Congratulations, you just made... <Artist>.`
 - `shots[].from` is the phrase the shot starts on (first shot starts at 0,
   the last shot runs to the end, through the song). 4 shots is the norm.
@@ -51,7 +57,8 @@ upload, or edit any other file.
 1. **Pick the entry.** Read `worker/roblox/queue.json`. Take the first entry
    whose slug has no `worker/roblox/made/<slug>.json` on main and no remote
    branch `claude/roblox-<slug>` (`git ls-remote --heads origin`). If there is
-   none, stop and report "queue is empty, add entries".
+   none, stop and report "queue is empty, add entries". Run
+   `node worker/roblox/check.mjs <slug>`; if it fails, stop and report why.
 2. **Budget.** Call the Higgsfield `balance` tool. If fewer than 60 credits
    are left, stop and report the balance. Call `get_memory` once.
 3. **Character** (only if any shot has `"character": true`): `generate_image`
