@@ -49,6 +49,8 @@ export type RobloxShortProps = {
   bgSrc?: string;
   bgVolume?: number;
   bgUntil?: number;
+  /** Big "GUESS WHO?" over the first two seconds. */
+  guessWho?: boolean;
 };
 
 /** Total frames: the song ends the video, plus a short tail. */
@@ -161,6 +163,25 @@ const TitleReveal: React.FC<{ title: string; songLabel: string }> = ({ title, so
   );
 };
 
+const GUESS_SECONDS = 2;
+
+const GuessWho: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // Readable from the very first frame: that's when people decide to swipe.
+  const pop = spring({ frame, fps, from: 0.85, to: 1, config: { damping: 7, stiffness: 180 } });
+  const out = interpolate(frame, [s2f(GUESS_SECONDS) - 6, s2f(GUESS_SECONDS)], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
+      <div style={{ fontFamily, fontSize: 230, lineHeight: 0.92, color: "#fff", textShadow: STROKE, textAlign: "center", opacity: out, transform: `scale(${pop * (0.8 + 0.2 * out)}) rotate(-4deg)` }}>
+        GUESS
+        <br />
+        <span style={{ color: "#ffe14d" }}>WHO?</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const RobloxShort: React.FC<RobloxShortProps> = (p) => {
   const total = robloxShortFrames(p);
   const songLen = s2f(p.songSeconds);
@@ -183,6 +204,11 @@ export const RobloxShort: React.FC<RobloxShortProps> = (p) => {
               })
             }
           />
+        </Sequence>
+      ) : null}
+      {p.guessWho ? (
+        <Sequence durationInFrames={s2f(GUESS_SECONDS)}>
+          <GuessWho />
         </Sequence>
       ) : null}
       <Captions words={p.words} stopAt={p.titleAt} />

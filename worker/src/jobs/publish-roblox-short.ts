@@ -296,6 +296,7 @@ function buildProps(entry: QueueEntry, words: RobloxWord[], clipDurations: numbe
     songAt,
     songSeconds: SONG_SECONDS,
     songLabel: entry.biggest.title,
+    guessWho: !entry.upload.title.includes(entry.artist),
     bgSrc: `roblox/${entry.slug}/bg.m4a`,
     bgVolume: bg.volume,
     bgUntil: +Math.max(1, words[congratsIdx].s - 0.1).toFixed(2),

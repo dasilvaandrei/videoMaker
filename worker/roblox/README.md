@@ -1,7 +1,8 @@
 # Roblox origin Shorts pipeline
 
 Short (≤30 s, 9:16) Roblox-style artist origin stories on the YouTube channel:
-"In this town, …" → what the artist did before fame → "Congratulations, you
+the wildest moment of their story, with "GUESS WHO?" on screen → what the
+artist did before fame → "Congratulations, you
 just made… <Artist>" → their biggest song (by Spotify streams). The same
 Roblox-video track ("Backrooms: Dreamcore", queue.json's `background`) plays
 quietly under every Short until "Congratulations". Voices rotate between
@@ -39,9 +40,15 @@ Writing a queue entry:
 - `script` is spoken exactly as written, about 55–60 words so the Short stays
   under 30 s. Respell names the voice gets wrong and map them back in
   `display` (key = the word as it appears in the script, punctuation included).
+- **Open on the wildest moment**, not the setup: "She puts on a cow suit,
+  sticks fries up her nose, and hits record." On the Billie Eilish Short 74% of
+  viewers swiped away during "In this town, there's a…" (2026-12-31), so that
+  opening is gone. The first sentence is under 20 words, true, and makes you
+  want the rest; the first shot shows exactly that, with the character big and
+  close to the camera. "GUESS WHO?" is added over the first 2 seconds.
 - **Keep the artist a mystery.** Until the reveal, never say the artist's name
   (first, real or stage name) or name their town, or any other town or city.
-  Open with "In this town, there's a…" and describe the person instead. List
+  Describe the person instead ("this burger cook"). List
   the hometown and real/stage names in `secret`; `node worker/roblox/check.mjs`
   fails if any of them, or the artist's name, is spoken too early. The
   publisher runs the same check before paying for a narration.

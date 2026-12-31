@@ -27,6 +27,16 @@ export function checkScript(entry) {
   // people see the title while they watch
   const title = ` ${words(entry.upload.title).join(" ")} `;
   for (const s of secrets) if (title.includes(` ${words(s).join(" ")} `)) errors.push(`title gives away "${s}"`);
+  if (/^in this (town|world)/i.test(entry.script)) errors.push('opens with "In this town"; open on the wildest moment instead');
+  // every shot's cue must be in the script, in order
+  const spoken = ` ${words(entry.script).join(" ")} `;
+  let pos = 0;
+  for (const s of entry.shots) {
+    const i = spoken.indexOf(` ${words(s.from).join(" ")} `, pos);
+    if (i < 0) errors.push(`shot cue "${s.from}" isn't in the script (in order)`);
+    else pos = i + 1;
+  }
+  if (!entry.shots[entry.upload.thumbnail?.shot]) errors.push("upload.thumbnail.shot isn't one of the shots");
   const thumb = entry.upload.thumbnail;
   if (!thumb?.hook) errors.push("upload.thumbnail.hook is missing");
   else for (const s of secrets) if (` ${words(thumb.hook).join(" ")} `.includes(` ${words(s).join(" ")} `)) errors.push(`thumbnail gives away "${s}"`);
