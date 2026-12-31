@@ -46,5 +46,13 @@
     "youtubeVideoId": "4EmVOhvzy-A",
     "tiktokDraft": true,
     "publishedAt": "2026-12-30T19:54:28.549Z"
+  },
+  {
+    "slug": "bruno-mars",
+    "artist": "Bruno Mars",
+    "voice": "Will",
+    "youtubeVideoId": "u0M-A7jwDkc",
+    "tiktokDraft": false,
+    "publishedAt": "2026-12-31T18:36:40.533Z"
   }
 ]
